@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "purpose": "Mycelial threads :: which glossary terms echo inside each instrument's moments. Terms must exist in active-insights-glossary.json (term name).",
+    "version": "1.0.0",
+    "updated": "2026-12-04",
+    "anchors": "bloom :: face:<1-12> | card:<CARD_NAME>"
+  },
+  "echoes": {
+    "bloom": {
+      "face:1":  ["Bora Basketry", "Original Frequency", "Creative Intelligence"],
+      "face:2":  ["Sekala / Niskala", "Creative Awareness"],
+      "face:3":  ["Somatic Tether", "Bora Basketry"],
+      "face:4":  ["AMUCHMA", "Place as Active Collaborator"],
+      "face:5":  ["Twin Flames of Expression", "Origami"],
+      "face:6":  ["Tri Hita Karana", "Guide", "Openness as Creative Velocity"],
+      "face:7":  ["I Ching", "The Archer", "The Sand Mandala"],
+      "face:8":  ["Gene Key 27", "Alienation as Creative Intelligence", "The Dual Vortex"],
+      "face:9":  ["UNION", "Reflectionary", "Mapping Your Mosaic"],
+      "face:10": ["Bora Basketry", "Generational Healing as North Star", "Steeping as Time Design"],
+      "face:11": ["Gene Key 27", "Economy of Energy"],
+      "face:12": ["The Sand Mandala", "Generational Healing as North Star"],
+
+      "card:AVERAGE": ["The Daily Rhythm Question"],
+      "card:BLOOM EQUATION": ["UNION"],
+      "card:BORA WEAVE": ["Bora Basketry", "Somatic Tether"],
+      "card:COUNTIF": ["Phi-Level Threads"],
+      "card:EXPERIENTIAL PARALLELOGRAM": ["Somatic Tether", "Openness as Creative Velocity"],
+      "card:FIBONACCI": ["Origami"],
+      "card:FORGER'S LOOP": ["The arc is the angle of change."],
+      "card:I CHING 64-BIT": ["I Ching"],
+      "card:IF": ["Permission Structure"],
+      "card:INFINITE MIRROR": ["The Mirror Ball", "Reflectionary"],
+      "card:LEN": ["VesselVerse Editorial Protocol"],
+      "card:MATHEMATICS OF NOURISHMENT": ["Gene Key 27"],
+      "card:METCALFE": ["Openness as Creative Velocity"],
+      "card:NESTED IF": ["Reflectionary"],
+      "card:PHI": ["Phi-Level Threads"],
+      "card:POWER": ["Time at Temperature"],
+      "card:SEKALA/NISKALA": ["Sekala / Niskala"],
+      "card:SUM": ["Economy of Energy"],
+      "card:SUMIF": ["Bonsai"],
+      "card:TRANSFORMATION RATIO": ["The arc is the angle of change."],
+      "card:TRI HITA KARANA": ["Tri Hita Karana", "Place as Active Collaborator"],
+      "card:TRUST FLYWHEEL": ["Life as Dojo"],
+      "card:VLOOKUP": ["Field Notes", "Reflectionary"],
+      "card:WEIGHT EQUATION": ["Scholar"]
+    }
+  }
+}

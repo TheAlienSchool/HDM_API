@@ -1,8 +1,8 @@
 {
   "meta": {
     "project": "THE ÅLïEN SCõÖL :: Active Insights",
-    "version": "1.2.0",
-    "updated": "2026-05-19",
+    "version": "1.3.0",
+    "updated": "2026-12-04",
     "editorial_law": "Name the mechanism. Keep the magic.",
     "recommended_display": "Plain language first. Symbolic language second.",
     "source_site": "https://scoolreport2026.vercel.app"
@@ -624,6 +624,90 @@
       "expanded": "Imagination and creativity were historically dislocated, with creativity reduced to commercial careers and imagination left aimless. Re-lassoing them angles insights upwards towards transformative and harmonious possibility.",
       "why_it_matters": "Creativity without imagination creates into the void of the mind; imagination without creativity infinitizes the loop of considering worst-case scenarios. Their balance produces magic.",
       "source": "https://scoolreport2026.vercel.app/"
+    },
+    {
+      "id": "bora-basketry",
+      "term": "Bora Basketry",
+      "aliases": ["Bora", "Bora weave", "Bora basket"],
+      "category": "lineage",
+      "tooltip": "Woven geometry from the Bora people of the Amazon, read as mathematics held in the hands.",
+      "expanded_title": "Bora Basketry :: Geometry in the Hands",
+      "expanded": "BLOOM reads the Bora weaver's spiral through ethnomathematics, the field Paulus Gerdes helped shape by documenting the geometry living inside woven craft. The pattern lives in the maker's hands before anyone writes it down.",
+      "why_it_matters": "Your body may already hold the theorem your mind is still naming. BLOOM's Seed, Vitality and Stewardship faces begin from that trust.",
+      "source": "https://en.wikipedia.org/wiki/Paulus_Gerdes",
+      "status": "seed"
+    },
+    {
+      "id": "sekala-niskala",
+      "term": "Sekala / Niskala",
+      "aliases": ["Sekala", "Niskala", "Sekala/Niskala", "SEKALA/NISKALA"],
+      "category": "lineage",
+      "tooltip": "The Balinese pairing of the seen world (sekala) and the unseen world (niskala), held as equally real.",
+      "expanded_title": "Sekala / Niskala :: Seen and Unseen",
+      "expanded": "In Balinese Hindu life, sekala names what can be seen and measured, and niskala names what is felt, energetic and unseen. Daily offerings tend both at once. BLOOM borrows the pairing for the moment a feeling first becomes noticeable.",
+      "why_it_matters": "Noticing begins before proof. Honoring the unseen side of a stone gives the first PING somewhere to land.",
+      "source": "https://en.wikipedia.org/wiki/Balinese_Hinduism",
+      "status": "seed"
+    },
+    {
+      "id": "tri-hita-karana",
+      "term": "Tri Hita Karana",
+      "aliases": ["TRI HITA KARANA", "Pawongan", "Parahyangan", "Palemahan"],
+      "category": "lineage",
+      "tooltip": "A Balinese philosophy of wellbeing through three harmonies: with the divine, with people, with the land.",
+      "expanded_title": "Tri Hita Karana :: Three Causes of Wellbeing",
+      "expanded": "Tri Hita Karana holds wellbeing as three harmonies: Parahyangan (with the divine), Pawongan (among people) and Palemahan (with the land). It shapes the subak, Bali's shared water system for rice terraces, recognized by UNESCO as a living cultural landscape.",
+      "why_it_matters": "Wellbeing becomes a structure you can tend from three sides at once. BLOOM's Relationship face begins in Pawongan, the human harmony.",
+      "source": "https://en.wikipedia.org/wiki/Tri_Hita_Karana",
+      "status": "seed"
+    },
+    {
+      "id": "i-ching",
+      "term": "I Ching",
+      "aliases": ["Book of Changes", "hexagram", "64 hexagrams", "I CHING 64-BIT"],
+      "category": "lineage",
+      "tooltip": "The ancient Chinese Book of Changes: 64 six-line figures mapping the movement of change.",
+      "expanded_title": "I Ching :: The Book of Changes",
+      "expanded": "Each hexagram stacks six lines, each one whole or broken, which yields 2⁶ = 64 figures. That binary structure is why BLOOM speaks of a 64-bit architecture. The book has guided reflection on change for close to three thousand years.",
+      "why_it_matters": "Change has structure. Seeing the structure lets a threshold feel like a doorway.",
+      "source": "https://en.wikipedia.org/wiki/I_Ching",
+      "status": "seed"
+    },
+    {
+      "id": "gene-key-27",
+      "term": "Gene Key 27",
+      "aliases": ["27th Gene Key", "Gene Keys", "Mathematics of Nourishment"],
+      "category": "lineage",
+      "tooltip": "In Richard Rudd's Gene Keys, the 27th Key moves from Selfishness (Shadow) to Altruism (Gift) to Selflessness (Siddhi).",
+      "expanded_title": "Gene Key 27 :: The Mathematics of Nourishment",
+      "expanded": "The Gene Keys map 64 Keys, each with a Shadow, a Gift and a Siddhi. BLOOM draws on the 27th for its Shadow-work and Generativity faces and for the card MATHEMATICS OF NOURISHMENT: giving as a flow that enlarges the whole.",
+      "why_it_matters": "The shadow face becomes honest accounting. What was held tight can become nourishment, and the giving feeds the giver too.",
+      "source": "https://genekeys.com",
+      "status": "seed"
+    },
+    {
+      "id": "amuchma",
+      "term": "AMUCHMA",
+      "aliases": ["African mathematics history", "African Mathematical Union"],
+      "category": "lineage",
+      "tooltip": "The African Mathematical Union's Commission on the History of Mathematics in Africa.",
+      "expanded_title": "AMUCHMA :: Mathematics as Lived Intelligence",
+      "expanded": "AMUCHMA gathers and shares research on mathematical ideas across African cultures, from counting systems to design and architecture. Paulus Gerdes was among its leading voices.",
+      "why_it_matters": "Structure can grow from the ground up, built by the people who live inside it. BLOOM's Forming face learns from that.",
+      "source": "https://en.wikipedia.org/wiki/Paulus_Gerdes",
+      "status": "seed"
+    },
+    {
+      "id": "union",
+      "term": "UNION",
+      "aliases": ["Unified Nonidentical Intelligences Operating Naturally"],
+      "category": "principle",
+      "tooltip": "Unified Nonidentical Intelligences Operating Naturally: difference held inside coherence.",
+      "expanded_title": "UNION :: Unified Nonidentical Intelligences Operating Naturally",
+      "expanded": "UNION names a coherence that keeps every difference intact. Two awarenesses meet as one field, and each thread stays its own brilliant color.",
+      "why_it_matters": "Integration keeps you whole. BLOOM's Integration face and the BLOOM EQUATION rest on it.",
+      "source": "https://www.thealienschool.com/",
+      "status": "seed"
     }
   ]
 }

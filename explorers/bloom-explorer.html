@@ -514,6 +514,27 @@
       margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
+    /* Glossary echoes :: terms that resonate with this face and card */
+    .chamber-echoes {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 6px 8px; margin-bottom: 12px;
+    }
+    .chamber-echoes[hidden] { display: none; }
+    .echo-label {
+      font-family: monospace; font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--terra); opacity: 0.8;
+      margin-right: 2px;
+    }
+    .echo-chip {
+      font: inherit; font-size: 12px; letter-spacing: 0.04em;
+      color: #F5EDE0; background: rgba(196, 140, 80, 0.08);
+      border: 1px solid rgba(196, 140, 80, 0.35); border-radius: 999px;
+      padding: 5px 12px; min-height: 32px; cursor: help;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .echo-chip:hover, .echo-chip:focus-visible {
+      border-color: var(--terra); background: rgba(196, 98, 45, 0.15); outline: none;
+    }
     .reflection-box {
       width: 100%; height: 90px;
       padding: 14px 16px;
@@ -830,6 +851,7 @@
       
       <!-- ── REFLECTION PORTAL ── -->
       <div id="reflection-portal" class="reflection-portal-container" style="display: none; opacity: 0;">
+        <div id="chamber-echoes" class="chamber-echoes" aria-label="Glossary echoes for this chamber" hidden></div>
         <div id="prompt-block" class="prompt-anchor">
           Click the deck to draw guidance before reflecting...
         </div>
@@ -883,6 +905,7 @@
 
   <!-- GSAP CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="js/honest-framing-system.js"></script>
 
   <!-- APP ENGINE AND INTEGRATION MODULE -->
   <script type="module">
@@ -935,6 +958,8 @@
           global: { headers: { 'x-bloom-token': bloomToken } }
         });
         console.log(":: Supabase initialized successfully.");
+        // The glossary speaks beside each chamber :: Honest Framing tooltips
+        if (window.HonestFramingSystem) window.HonestFramingSystem.initialize(supabase);
       } catch (err) {
         console.warn(":: Supabase client could not be loaded dynamically. Offline mode active.", err);
       }
@@ -947,6 +972,7 @@
     let databaseCards = [];
     let databaseFaces = [];
     let databaseHarvests = [];
+    let databaseEchoes = new Map(); // 'face:N' | 'card:NAME' -> [glossary terms]
     let activeCard = null;
     
     // Particle Engine Variables
@@ -1159,6 +1185,16 @@
         databaseHarvests = harvestsRes.data || [];
         
         console.log(`:: Database synced. Cards: ${databaseCards.length}, Faces: ${databaseFaces.length}, Harvests: ${databaseHarvests.length}`);
+
+        // Glossary echoes :: which terms resonate with each face and card
+        const echoesRes = await supabase.from('glossary_echoes')
+          .select('anchor, term, sort_order').eq('instrument', 'bloom').order('sort_order');
+        databaseEchoes = new Map();
+        (echoesRes.data || []).forEach(({ anchor, term }) => {
+          if (!databaseEchoes.has(anchor)) databaseEchoes.set(anchor, []);
+          databaseEchoes.get(anchor).push(term);
+        });
+        renderChamberEchoes();
       } catch (err) {
         console.warn(":: Database query failed. Falling back to offline seeds.", err);
         databaseCards = FALLBACK_CARDS;
@@ -1509,6 +1545,7 @@
       
       const promptBlock = document.getElementById('prompt-block');
       promptBlock.textContent = "Face 07 honors the silence. No cards surface here. Observe your breathing.";
+      renderChamberEchoes();
       
       const input = document.getElementById('reflection-input');
       input.value = "";
@@ -1553,6 +1590,35 @@
     }
 
     // ── DECK LOGIC AND ORACLE DRAWS ────────────────────────────
+    // ── GLOSSARY ECHOES ────────────────────────────────────────
+    // The face's echoes on arrival; the drawn card's echoes join them.
+    // Each chip opens its glossary entry through Honest Framing.
+    function renderChamberEchoes() {
+      const host = document.getElementById('chamber-echoes');
+      if (!host) return;
+      const names = [];
+      const add = list => (list || []).forEach(t => { if (!names.includes(t)) names.push(t); });
+      add(databaseEchoes.get(`face:${currentChamber}`));
+      const cardShown = document.getElementById('active-card').style.display === 'block';
+      if (activeCard && cardShown) add(databaseEchoes.get(`card:${activeCard.card_name}`));
+
+      host.replaceChildren();
+      if (!names.length) { host.hidden = true; return; }
+      const label = document.createElement('span');
+      label.className = 'echo-label';
+      label.textContent = 'Echoes ::';
+      host.appendChild(label);
+      names.slice(0, 5).forEach(term => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'echo-chip';
+        chip.dataset.guardrail = term;
+        chip.textContent = term;
+        host.appendChild(chip);
+      });
+      host.hidden = false;
+    }
+
     function resetDrawDeck() {
       document.getElementById('deck-draw-pile').style.display = 'flex';
       document.getElementById('active-card').style.display = 'none';
@@ -1561,6 +1627,7 @@
       document.getElementById('reflection-input').value = "";
       document.getElementById('reflection-input').disabled = true;
       document.getElementById('submit-reflection-btn').style.display = 'none';
+      renderChamberEchoes();
     }
 
     window.drawOracleCard = function() {
@@ -1599,7 +1666,8 @@
       document.getElementById('card-invitation').textContent = activeCard.embrace_growth_invitation;
       document.getElementById('card-math').textContent = activeCard.formula;
       document.getElementById('card-prose').innerHTML = "";
-      
+      renderChamberEchoes();
+
       triggerAcousticChime(288);
       
       // Card Flip Animation after delay
