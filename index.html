@@ -983,6 +983,7 @@
 </head>
 
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <div class="breathing-bg-overlay"></div>
 
@@ -2072,6 +2073,7 @@
 
       // ── Game State ────────────────────────────────────────────────────────────
       var G = null;
+      var sidecar = {}; // stable home for sidecar hooks :: survives initGame()
 
       var threeScene = null, threeCamera = null, threeRenderer = null;
       var dodecahedronMesh = null, tesseractMesh = null;
@@ -2360,7 +2362,7 @@
         G.selFace = null; G.selPiece = null; G.validMoves = [];
 
         // Auto switch tab to Log to show active movements and play-by-play progress
-        if (G.setActiveTab) G.setActiveTab('log');
+        if (sidecar.setActiveTab) sidecar.setActiveTab('log');
 
         if (BLOOM.every(function (bf) { return (G.pieces[bf] || []).some(function (p) { return p.f === G.turn; }); })) {
           G.winner = G.turn;
@@ -2443,7 +2445,7 @@
         }
 
         // Render the Sidecar to sync logs, skeletal board and lesson details
-        if (G.renderSidecar) G.renderSidecar();
+        if (sidecar.renderSidecar) sidecar.renderSidecar();
       }
 
       function handleClick(fid) {
@@ -2682,8 +2684,8 @@
         tabGuide.addEventListener('click', function () { activeTab = 'guide'; renderSidecar(); });
         tabLog.addEventListener('click', function () { activeTab = 'log'; renderSidecar(); });
 
-        G.renderSidecar = renderSidecar;
-        G.setActiveTab = function(t) { activeTab = t; };
+        sidecar.renderSidecar = renderSidecar;
+        sidecar.setActiveTab = function(t) { activeTab = t; };
         
         renderSidecar();
         initThreeJS();

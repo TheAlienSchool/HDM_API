@@ -37,8 +37,10 @@ export default async function handler(req, res) {
     }
 
     const payload = {
-      model: "claude-3-5-sonnet-20241022",
-      max_tokens: 1000,
+      model: "claude-opus-5-5",
+      max_tokens: 16000, // thinking is always on for this model :: leave room for it
+      output_config: { effort: "medium" },
+      fallbacks: "default", // re-runs on a fallback model if a safety classifier declines
       system: systemPrompt,
       messages: [
         {
@@ -63,7 +65,8 @@ export default async function handler(req, res) {
       headers: {
         "Content-Type": "application/json",
         "x-api-key": API_KEY,
-        "anthropic-version": "2023-06-01"
+        "anthropic-version": "2023-06-01",
+        "anthropic-beta": "server-side-fallback-2026-07-01"
       },
       body: JSON.stringify(payload)
     });
@@ -74,7 +77,10 @@ export default async function handler(req, res) {
     }
 
     const data = await response.json();
-    const text = data.content?.[0]?.text || "No response generated.";
+    // Thinking blocks arrive before the text :: read only the text blocks
+    const text = data.stop_reason === "refusal"
+      ? ":: The reviewer paused on this one. Consider a fresh angle and invite it again. ::"
+      : (data.content || []).filter(b => b.type === "text").map(b => b.text).join("") || "No response generated.";
 
     return res.status(200).json({ text });
 

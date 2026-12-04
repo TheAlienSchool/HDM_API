@@ -914,13 +914,26 @@
 
     // Remote Supabase credentials
     let supabase = null;
+    // Each browser holds one private session key :: the database opens a player's
+    // stone and reflections only to the request that carries it (x-bloom-token).
+    let bloomToken = null;
+    function resolveBloomToken() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('bloom_current_session_v1') || 'null');
+        if (saved && typeof saved.session_token === 'string' && saved.session_token.length >= 32) return saved.session_token;
+      } catch (e) {}
+      return `bloom-${crypto.randomUUID()}`;
+    }
 
     async function initSupabase() {
       try {
         const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
         const supabaseUrl = 'https://zkjobgypxihqpkhigsjr.supabase.co';
         const supabaseAnonKey = 'sb_publishable_D4-FAVTH9dLJixlB5MALEw_QNkA1ukt';
-        supabase = createClient(supabaseUrl, supabaseAnonKey);
+        bloomToken = resolveBloomToken();
+        supabase = createClient(supabaseUrl, supabaseAnonKey, {
+          global: { headers: { 'x-bloom-token': bloomToken } }
+        });
         console.log(":: Supabase initialized successfully.");
       } catch (err) {
         console.warn(":: Supabase client could not be loaded dynamically. Offline mode active.", err);
@@ -1215,7 +1228,7 @@
         return;
       }
       
-      const sessionToken = `bloom-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const sessionToken = bloomToken || `bloom-${crypto.randomUUID()}`;
       
       const sessionData = {
         session_token: sessionToken,
