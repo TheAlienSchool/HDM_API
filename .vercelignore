@@ -1,0 +1,46 @@
+# .vercelignore :: what stays in the repository and off the live site
+# The Surface, the Currents and the files pages actually load are served.
+# The Deep and the Seabed (see REPO_MAP.md) stay home. Same syntax as .gitignore.
+# Before adding a folder here, search the pages for links to it.
+
+# :: The Seabed :: older copies
+HDM/
+Dodeca_insight/*
+!Dodeca_insight/Open_Mars_Zine_2026_Transcribed.md
+scratch/
+testing/
+patches/
+vault/HDM Exploratorium*.html
+
+# :: The Deep :: source waters, read by no page
+canon/
+research/
+scar_wash/
+magnetism/
+Crumble/
+planning/
+studio/
+Phi to Explore/
+VESSELVERSE SESSION PRIMER
+
+# :: The Harbor :: tools and database work
+scripts/
+tools/
+supabase/
+magnetite_forge.py
+*.sql
+.env.example
+.claude/
+.vscode/
+
+# :: Root briefs (PHASE_STATE_ARCHITECTURE.md stays: the Phase-State page links it)
+/*.md
+!/PHASE_STATE_ARCHITECTURE.md
+
+# :: Documents and private media that no page loads
+*.pdf
+*.docx
+*.xlsx
+assets/audio/New Recording 18.m4a
+assets/hdm_Imagery/HDM_Bordeaux/SIC_B08.mov
+assets/hdm_Imagery/HDM_Bordeaux/AZR-KzA-Remastered.mp3

@@ -17,10 +17,14 @@
 #   python scripts/riddler_scan.py                 # whole site, ranked
 #   python scripts/riddler_scan.py path/to/page.html [more...]
 #   python scripts/riddler_scan.py --min 4         # stricter threshold
+#   python scripts/riddler_scan.py --all           # include the archive folders
+#   python scripts/riddler_scan.py canon/*.md      # markdown too
+#   echo "draft text" | python scripts/riddler_scan.py -   # a draft, before it ships
 # ============================================================
 import html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARCHIVE_DIRS = {'HDM', 'Dodeca_insight', 'Phi to Explore', 'Crumble', 'scar_wash'}  # older copies; --all includes them
 SKIP_DIRS = {'node_modules', '.git', 'scratch', 'testing', 'patches', 'large_assets', 'research', 'planning', 'studio'}
 
 CANON = [
@@ -41,6 +45,19 @@ ETHERIC = {
     1: ['authentic', 'genuine', 'deeper', 'profound', 'sophisticated', 'living system', 'creative potential',
         'intelligence', 'becoming', 'invites', 'invitation', 'journey', 'presence', 'flow', 'pattern'],
 }
+# Shapes the Wizard uses even with concrete nouns in the sentence:
+# a paradox pair, a vague referent, an abstraction given a will.
+#   "Recall a room held in place by something everyone knew and nobody said."
+SHAPES = [
+    (3, 'paradox pair', re.compile(r"\b(everyone|everybody|everything|all)\b.{0,60}\b(nobody|no one|nothing|none)\b"
+                                   r"|\b(nobody|no one|nothing|none)\b.{0,60}\b(everyone|everybody|everything|all)\b", re.I)),
+    (2, 'vague referent', re.compile(r"\b(something|somehow|somewhere)\b", re.I)),
+    (2, 'abstraction with a will', re.compile(
+        r"\b(room|space|silence|field|water|moment|body|land|truth|work|current|ocean|sphere|universe|meeting|story)\s+"
+        r"(held|holds|knows|remembers|answers|speaks|listens|waits|awaits|calls|asks|wants|breathes|runs itself|responds|carries|chooses)\b", re.I)),
+    (2, 'held by an unnamed force', re.compile(r"\bheld (in place|together|open|still) by\b", re.I)),
+    (2, 'equation of abstractions', re.compile(r"\bare the same thing\b|\bis the same as\b", re.I)),
+]
 # Anchors a reader can hold: numbers, units, bodies, verbs of doing, named places on the page.
 ANCHOR = re.compile(
     r"\d|\bHz\b|%|\bminutes?\b|\bseconds?\b|\bdays?\b|\bweeks?\b|\bhours?\b|"
@@ -69,6 +86,22 @@ def sentences(text):
                 yield s
 
 
+# Sentences reviewed and kept on purpose live in riddler_kept.txt:
+#   fragment of the sentence | why it stays
+def load_kept():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'riddler_kept.txt')
+    kept = []
+    if os.path.exists(path):
+        for line in open(path, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                kept.append(line.split('|')[0].strip())
+    return kept
+
+
+KEPT = load_kept()
+
+
 def score(s):
     t = s
     for c in CANON:
@@ -80,27 +113,48 @@ def score(s):
             if re.search(r'(?<![a-z])' + re.escape(word) + r'(?![a-z])', low):
                 pts += w
                 hits.append(word)
+    for w, label, rx in SHAPES:
+        if rx.search(t):
+            pts += w
+            hits.append(label)
     anchors = len(ANCHOR.findall(t))
     return pts - min(anchors, 3), hits
 
 
+def markdown_text(raw):
+    raw = re.sub(r'(?s)```.*?```', ' ', raw)
+    raw = re.sub(r'`[^`]*`', ' ', raw)
+    raw = re.sub(r'(?m)^\s*([#>*|-]+|\d+\.)\s*', '', raw)
+    return raw.replace('**', '').replace('*', '')
+
+
+def read_text(path):
+    raw = sys.stdin.read() if path == '-' else open(path, encoding='utf-8', errors='ignore').read()
+    if path.endswith(('.html', '.htm')) or '<p' in raw[:4000]:
+        return visible_text(raw)
+    return markdown_text(raw)
+
+
 def scan(path, threshold):
-    with open(path, encoding='utf-8', errors='ignore') as f:
-        text = visible_text(f.read())
+    text = read_text(path)
     out = []
     for s in sentences(text):
+        if any(k and k in s for k in KEPT):
+            continue
         p, hits = score(s)
         if p >= threshold:
             out.append((p, s, hits))
     return sorted(out, key=lambda x: -x[0])
 
 
-def pages(args):
+def pages(args, include_archive=False):
     if args:
         return args
     found = []
     for d, dirs, files in os.walk(ROOT):
-        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith('.')]
+        top = os.path.relpath(d, ROOT) == '.'
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not x.startswith('.')
+                   and (include_archive or not (top and x in ARCHIVE_DIRS))]
         for f in files:
             if f.endswith('.html'):
                 found.append(os.path.join(d, f))
@@ -115,11 +169,13 @@ def main():
         i = argv.index('--min')
         threshold = int(argv[i + 1])
         del argv[i:i + 2]
+    include_archive = '--all' in argv
+    argv = [a for a in argv if a != '--all']
     results = []
-    for p in pages(argv):
+    for p in pages(argv, include_archive):
         r = scan(p, threshold)
         if r:
-            results.append((sum(x[0] for x in r), os.path.relpath(p, ROOT), r))
+            results.append((sum(x[0] for x in r), (p if p == '-' else os.path.relpath(p, ROOT)), r))
     results.sort(key=lambda x: -x[0])
     total = sum(len(r[2]) for r in results)
     print(f":: RIDDLER SCAN :: {total} sentences across {len(results)} pages (threshold {threshold})\n")

@@ -1,0 +1,53 @@
+# Sentences the Riddler Scan flags that stay on purpose.
+# fragment of the sentence | why it stays
+# Review this list whenever the scan runs; a line leaves when its reason ends.
+
+# :: Awaiting KzA's register sheet (the five variables' meaning is his to write)
+aligned with the deepest frequency of the person | Creative Resonance definition; replaced by KzA's four registers
+when our story and our pattern align, something moves | Creative Resonance gloss in the Exploratorium; replaced by KzA's registers
+when your story and your pattern align, something moves | same, archive copy
+
+# :: Guest voice (the Intelligence Linguist transmission on Atmospheric Records)
+The Field Knows What It Is Asking For | guest author's heading
+something wants to exist here, and the wanting has already begun | guest author
+A resonance system is an interactive acknowledgment | guest author
+until something more permanent can take its place | guest author
+Intelligence Linguist Transmission | title of the guest piece
+A transmission from an accomplished intelligence linguist | credit line for the guest piece
+The verb to be makes a claim about essence | guest author, linguistics (E-Prime)
+In a bloomified environment, resonance functions | guest author
+
+# :: Physics and science, stated with their terms
+Resonance, in physics, is the tendency | textbook definition
+known in physics as the threshold voltage | semiconductor physics
+is the precise scientific term for the voltage level | semiconductor physics
+Quasiparticles called anyons | Fibonacci anyons, topological quantum computing
+the literal capacity multiplier of quantum information | quantum dimension of the Fibonacci anyon is φ
+At this resonance frequency, the breath acts | resonance breathing and HRV (about 6 breaths a minute)
+In alchemy and chemistry, a catalyst | historical term beside the chemical one
+Sudden awakening in Zen Buddhism | satori, a defined term
+The pattern event only becomes self-notifying when Thought Momentum reaches threshold T | PING equation, threshold is a variable
+
+# :: Canon names, titles and anchored lines
+Mapping the Terminal Edge of the Infinite | title of Euclidiating in Finity; the page explains it
+Mapping the terminal edge of the infinite | same title on the explorers index
+The earliest architects understood that the infinite | anchored by Euclid in the next sentences
+The infinite will fit inside it | closing line after the construction it names
+Welcome to the deeper current | anchored by the Creative Oceanographer sentence that follows
+Three Steeping Notes for the deeper current | trilogy title
+CONTINUE :: THE VISCERAL RESONANCE FIELD | link to the page of that name
+The visceral resonance field is | the page's own term, defined in place
+resonance field :: see where our development state lands | Exploratorium simulation, described in the same line
+A resonance field · regenerative | name of the collective's simulation
+Sacred Mathematics · Harmonic Boundary Condition | chamber label
+Community PING | PING course level names
+Cosmic PING | PING course level names
+FOR is the mathematical operator of cosmic orientation | We FOR Each Other, canon equation
+folds naturally into the unseen dynamics beneath (the Niskala) | Balinese Sekala/Niskala, named in the line
+This is the journey of integration | chamber summary, anchored by the map
+Resonance :: layered frequencies | Architecture of Resonance, sound layering
+Time :: how long a signal, a pattern, a resonance persists | Stoneware equation term T, defined
+When you enter a room and feel its history before anyone speaks | three concrete examples of resonance
+To distinguish the PING (genuine signal from the field) | PING defined against noise in the same line
+In both cases, X awaits resolution | X as an unknown, mathematically literal
+The center point awaits :: that place within us | Center Point Awareness, defined in the same line
