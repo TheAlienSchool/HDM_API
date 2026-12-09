@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * Platonic Solids Audio Engine — Tone.js Edition
  * ═══════════════════════════════════════════════════════════════
  * 
@@ -8,9 +10,26 @@
  * Tetrahedron = Fire (triangle = 3 sides = frequency × 1.5)
  * Cube = Earth (4 sides/square base = frequency × 4/3)
  * Octahedron = Air (8 faces = frequency × 2)
- * Icosahedron = Water (20 faces = frequency ÷ 1.25)
+ * Icosahedron = Water (20 faces = frequency × 5/6, a just minor third below)
  * Dodecahedron = Ether (12 faces = base frequency)
  */
+
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
 
 class PlatonicSolidsAudioEngineTone {
     constructor(options = {}) {
@@ -47,7 +66,7 @@ class PlatonicSolidsAudioEngineTone {
                 name: 'Icosahedron',
                 element: 'Water',
                 sides: 20,
-                frequencyRatio: 0.8, // 1 ÷ 1.25
+                frequencyRatio: 5 / 6, // 432 → 360 on the HIA lattice (was ÷ 1.25)
                 color: '#1E90FF',
                 oscillatorType: 'sine'
             },
@@ -101,10 +120,11 @@ class PlatonicSolidsAudioEngineTone {
     /**
      * Play a platonic solid tone
      * @param {string} solidName - Key from PLATONIC_SOLIDS (tetrahedron, cube, etc)
-     * @param {number} baseFreq - Base frequency in Hz (e.g., 440 for A4)
+     * @param {number} baseFreq - Base frequency in Hz (432 on the HIA lattice)
      */
-    async playSolidTone(solidName, baseFreq = 440) {
+    async playSolidTone(solidName, baseFreq = 432) {
         if (!this.soundEnabled) return;
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
 
         const now = performance.now();
         if (now - this.lastToneTime < 100) return; // Throttle
@@ -119,7 +139,7 @@ class PlatonicSolidsAudioEngineTone {
         }
 
         // Calculate frequency based on solid's harmonic ratio
-        const playFreq = baseFreq * solid.frequencyRatio;
+        const playFreq = window.latticeHz(baseFreq * solid.frequencyRatio);
 
         // Get envelope spec for this solid
         const envelope = this.ENVELOPE_SPECS[solidName.toLowerCase()];
@@ -146,7 +166,7 @@ class PlatonicSolidsAudioEngineTone {
     /**
      * Play sequence of all 5 solids (demonstration)
      */
-    async playSequence(baseFreq = 440) {
+    async playSequence(baseFreq = 432) {
         await this.initialize();
 
         const solidOrder = ['tetrahedron', 'cube', 'octahedron', 'icosahedron', 'dodecahedron'];
@@ -174,7 +194,7 @@ class PlatonicSolidsAudioEngineTone {
             name: solid.name,
             element: solid.element,
             sides: solid.sides,
-            frequency: 440 * solid.frequencyRatio,
+            frequency: window.latticeHz(432 * solid.frequencyRatio),
             color: solid.color,
             oscillatorType: solid.oscillatorType,
             envelope: this.ENVELOPE_SPECS[solidName.toLowerCase()]

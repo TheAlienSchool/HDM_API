@@ -396,8 +396,9 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
         freqDisplay.style.color = 'var(--terra)';
         lockLabel.style.opacity = '1';
 
-        // Post-lock: Solfeggio chord :: one breath, then silence
-        [396, 528, 639].forEach(freq => {
+        // Post-lock: lattice chord :: one breath, then silence
+        // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md (Solfeggio 396 · 528 · 639 → 360 · 576 · 648)
+        ((window.HDMComfort && window.HDMComfort.quiet) ? [] : [360, 576, 648]).forEach(freq => {
           const osc  = analyzerCtx.createOscillator();
           const gain = analyzerCtx.createGain();
           osc.type = 'sine';
@@ -466,8 +467,8 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
       freqDisplay.style.color = 'var(--terra)';
       lockLabel.style.opacity = '1';
 
-      // Play Solfeggio sound cascade
-      [396, 528, 639].forEach(freq => {
+      // Play lattice sound cascade (Solfeggio 396 · 528 · 639 → 360 · 576 · 648)
+      ((window.HDMComfort && window.HDMComfort.quiet) ? [] : [360, 576, 648]).forEach(freq => {
         const osc  = analyzerCtx.createOscillator();
         const gain = analyzerCtx.createGain();
         osc.type = 'sine';

@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * GLOBAL GROOVE REFERENCE LAYER
  * 
  * The shared infrastructure that all audio engines tap into.
@@ -12,6 +14,22 @@
  * 
  * "The pocket is where the groove lives."
  */
+
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
 
 if (!window.GrooveReferenceLayer) {
 window.GrooveReferenceLayer = class GrooveReferenceLayer {
@@ -100,8 +118,8 @@ window.GrooveReferenceLayer = class GrooveReferenceLayer {
     // 5. TENSION/RESOLUTION HARMONIC PIVOT (The Jazz Algorithm)
     // Will be referenced by TwelveFacesAudioTone
     this.harmonicFunction = {
-      lastChordRoot: 261.63,         // Last played chord root (C4)
-      tonalCenter: 261.63,           // Drifting tonal center
+      lastChordRoot: 288,            // Last played chord root (lattice 288, was C4)
+      tonalCenter: 288,              // Drifting tonal center
       harmonicDistance: 0,           // Semitones between chord A and B
       insertAltered: false           // Should we insert a passing tone?
     };
@@ -393,9 +411,9 @@ window.GrooveReferenceLayer = class GrooveReferenceLayer {
    */
   getPassingTone() {
     // Insert a diminished or altered dominant between the chords
-    // For now, return a tone 6 semitones (tritone) from tonal center
+    // A tritone away from tonal center, landed on the nearest lattice tone
     const tritoneRatio = Math.pow(2, 6 / 12); // 6 semitones = tritone
-    return this.harmonicFunction.tonalCenter * tritoneRatio;
+    return window.latticeHz(this.harmonicFunction.tonalCenter * tritoneRatio);
   }
 
   // ========================================
@@ -613,7 +631,7 @@ window.GrooveReferenceLayer = class GrooveReferenceLayer {
     const energy = this.getCurrentEnergy();
     // Low energy = lower octaves, high energy = higher octaves
     const transposition = Math.round(energy * 12); // 0-12 semitones
-    return baseFreq * Math.pow(2, transposition / 12);
+    return window.latticeHz(baseFreq * Math.pow(2, transposition / 12));
   }
 
   /**

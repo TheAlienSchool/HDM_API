@@ -280,7 +280,7 @@
                 SEED GEOMETRY: 41ST EMANATION<br>
                 MATRIX: THE SYNTHESIS WEB<br>
                 <div class="pulse-text" id="status-indicator">SOMATIC STATE: HARMONIC CONVERGENCE</div>
-                <button id="audio-btn">Connect Audio (528Hz)</button>
+                <button id="audio-btn">Connect Audio (576Hz)</button>
             </div>
         </div>
 
@@ -332,7 +332,9 @@
     <script>
         // --- SONNET AUDIO ENGINE ---
         let audioCtx = null; let mainGain = null; let isAudioEnabled = false;
-        const pentatonicFrequencies = [528, 594, 660, 792, 891]; 
+        // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+        // Whole instrument moves from a 528 root to the 576 lattice root (same just pentatonic shape)
+        const pentatonicFrequencies = [576, 648, 720, 864, 960]; // was 528 · 594 · 660 · 792 · 891
         let droneOsc = null; let droneGain = null;
 
         function initAudio() {
@@ -356,7 +358,7 @@
                 droneOsc = audioCtx.createOscillator(); 
                 droneGain = audioCtx.createGain(); 
                 droneOsc.type = 'sine'; 
-                droneOsc.frequency.value = 132;
+                droneOsc.frequency.value = 144; // was 132
                 droneGain.gain.value = 0; 
                 droneOsc.connect(droneGain); 
                 droneGain.connect(mainGain); 
@@ -373,7 +375,7 @@
         });
 
         function playPing() {
-            if (isAudioEnabled === false) { return; }
+            if (isAudioEnabled === false || (window.HDMComfort && window.HDMComfort.quiet)) { return; }
             const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
             osc.frequency.value = pentatonicFrequencies[Math.floor(Math.random() * pentatonicFrequencies.length)]; osc.type = 'sine'; osc.connect(gain); gain.connect(mainGain); osc.start();
             gain.gain.setValueAtTime(0, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.05); 
@@ -381,8 +383,8 @@
         }
 
         function playTransitionChime() {
-            if (isAudioEnabled === false) { return; }
-            [528, 792, 1056].forEach((freq, idx) => {
+            if (isAudioEnabled === false || (window.HDMComfort && window.HDMComfort.quiet)) { return; }
+            [576, 864, 1152].forEach((freq, idx) => { // was 528 · 792 · 1056
                 setTimeout(() => {
                     const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.frequency.value = freq; osc.type = 'sine'; osc.connect(gain); gain.connect(mainGain); osc.start();
                     gain.gain.setValueAtTime(0, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.3);
@@ -392,14 +394,14 @@
         }
 
         function playScrollRhythm() {
-            if (isAudioEnabled === false) { return; }
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.frequency.value = 264; osc.type = 'triangle'; osc.connect(gain); gain.connect(mainGain); osc.start();
+            if (isAudioEnabled === false || (window.HDMComfort && window.HDMComfort.quiet)) { return; }
+            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.frequency.value = 288; osc.type = 'triangle'; osc.connect(gain); gain.connect(mainGain); osc.start();
             gain.gain.setValueAtTime(0, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.05, audioCtx.currentTime + 0.05); gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.2); 
             setTimeout(() => { osc.stop(); }, 300);
         }
 
         function toggleDrone(active) {
-            if (isAudioEnabled === false) { return; }
+            if (isAudioEnabled === false || (window.HDMComfort && window.HDMComfort.quiet)) { return; }
             if (active) { droneGain.gain.cancelScheduledValues(audioCtx.currentTime); droneGain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 2.0); } 
             else { droneGain.gain.cancelScheduledValues(audioCtx.currentTime); droneGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5); }
         }

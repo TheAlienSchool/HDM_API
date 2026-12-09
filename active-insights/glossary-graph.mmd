@@ -1,0 +1,55 @@
+flowchart LR
+  accTitle: The HIA glossary nervous system
+  accDescr: The four registers live in the four movements; the five HDM variables enter through a movement, live as instruments, and echo one another.
+  register_felt{{"I · Felt"}}
+  move_notice["Notice · 144 Hz"]
+  register_named{{"II · Named"}}
+  move_name["Name · 180 Hz"]
+  register_measured{{"III · Measured"}}
+  move_measure["Measure · 216 Hz"]
+  register_lived{{"IV · Lived"}}
+  move_live["Live · 288 Hz"]
+  term_crystal_silo_effect(["Crystal Silo Effect"])
+  term_trust_velocity(["Trust Velocity"])
+  term_surface_tension(["Surface Tension"])
+  term_creative_resonance(["Creative Resonance"])
+  term_center_point_awareness(["Center Point Awareness"])
+  inst_explorers_pain_creates_stories_html["Pain Creates Stories"]
+  inst_vault_HDM_Silent_Treatment_index_html["The Silent Treatment"]
+  term_organizational_orrery["Organizational Orrery"]
+  inst_explorers_becoming_an_action_figure_html["Becoming an Åction Figure"]
+  term_union["UNION"]
+  inst_explorers_conscious_pause_timeline_html["Conscious Pause Timeline"]
+  register_felt -.-> move_notice
+  register_named -.-> move_name
+  register_measured -.-> move_measure
+  register_lived -.-> move_live
+  register_felt --> register_named
+  register_named --> register_measured
+  register_measured --> register_lived
+  register_lived -- opens the next --> register_felt
+  term_crystal_silo_effect --> move_name
+  term_trust_velocity --> move_measure
+  term_surface_tension --> move_notice
+  term_creative_resonance --> move_live
+  term_center_point_awareness --> move_notice
+  term_crystal_silo_effect -- lives as --> inst_explorers_pain_creates_stories_html
+  term_crystal_silo_effect -- lives as --> inst_vault_HDM_Silent_Treatment_index_html
+  term_crystal_silo_effect -. echoes .-> term_surface_tension
+  term_crystal_silo_effect -. echoes .-> term_center_point_awareness
+  term_trust_velocity -. echoes .-> term_surface_tension
+  term_trust_velocity -. echoes .-> term_organizational_orrery
+  term_surface_tension -- lives as --> inst_explorers_becoming_an_action_figure_html
+  term_surface_tension -- lives as --> inst_vault_HDM_Silent_Treatment_index_html
+  term_surface_tension -. echoes .-> term_crystal_silo_effect
+  term_surface_tension -. echoes .-> term_trust_velocity
+  term_creative_resonance -. echoes .-> term_union
+  term_creative_resonance -. echoes .-> term_center_point_awareness
+  term_center_point_awareness -- lives as --> inst_vault_HDM_Silent_Treatment_index_html
+  term_center_point_awareness -- lives as --> inst_explorers_conscious_pause_timeline_html
+  term_center_point_awareness -. echoes .-> term_crystal_silo_effect
+  term_center_point_awareness -. echoes .-> term_creative_resonance
+  click inst_explorers_becoming_an_action_figure_html href "explorers/becoming-an-action-figure.html"
+  click inst_explorers_conscious_pause_timeline_html href "explorers/conscious-pause-timeline.html"
+  click inst_explorers_pain_creates_stories_html href "explorers/pain-creates-stories.html"
+  click inst_vault_HDM_Silent_Treatment_index_html href "vault/HDM_Silent_Treatment/index.html"

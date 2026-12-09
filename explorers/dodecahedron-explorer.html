@@ -382,18 +382,18 @@
     // CANONICAL FACE DATA  (source of truth: dodecahedral-capstones.html)
     // ═══════════════════════════════════════════════════════════════
     var FACES = [
-        { num: 'I',    name: 'Seed',             steep: 'Steep 1',   label: 'Entering',       freq: 261.63, desc: 'The latent potential, resting before the catalyst. Pure, unactivated civilizational memory waiting for the soil.' },
-        { num: 'II',   name: 'Awakening',         steep: 'Steep 2',   label: 'Sensing',         freq: 293.66, desc: 'The rupture of the shell. Awareness stretches out toward light :: the historical moment of collective philosophical realization.' },
-        { num: 'III',  name: 'Vitality',          steep: 'Steep 3',   label: 'Full Heat',       freq: 329.63, desc: 'The violent, unbridled surge of creative energy. A renaissance of chaotic expansion and raw systemic power.' },
-        { num: 'IV',   name: 'Forming',           steep: 'Steep 4',   label: 'Form',            freq: 349.23, desc: 'The structuring of raw vitality into institutions, laws, and boundaries. The architecture of containment.' },
-        { num: 'V',    name: 'Imagination',       steep: 'Steep 5',   label: 'Refinement',      freq: 392.00, desc: 'The collective capacity to dream beyond established forms, synthesizing poetry, science, and the impossible.' },
-        { num: 'VI',   name: 'Relationship',      steep: 'Steep 6',   label: 'Integration',     freq: 440.00, desc: 'The recognition of the Other. Moving beyond isolated expansion into the realization of ecosystems and empathy.' },
-        { num: 'VII',  name: 'Initiation',        steep: 'Steep 7',   label: 'The Threshold',   freq: 493.88, desc: 'The crucible. The civilization is tested by a challenge that requires a new level of consciousness to meet.' },
-        { num: 'VIII', name: 'Shadow-work',       steep: 'Dimension', label: 'Depth',           freq: 466.16, desc: 'The agonizing descent. The society must face the horrors we have created :: our violence, extractions, and lies.' },
-        { num: 'IX',   name: 'Integration',       steep: 'Dimension', label: 'Wholeness',       freq: 523.25, desc: 'The synthesis of light and shadow. We accept our full history and move forward with grounded maturity.' },
-        { num: 'X',    name: 'Stewardship',       steep: 'Dimension', label: 'Tending',         freq: 587.33, desc: 'The shift from consumption to care. Our collective organizes entirely around the protection of the whole.' },
-        { num: 'XI',   name: 'Generativity',      steep: 'Dimension', label: 'Legacy',          freq: 659.25, desc: 'We now build unconditionally for the benefit of future lineages and epochs, gifting our wisdom to the horizon.' },
-        { num: 'XII',  name: 'Harvest & Release', steep: 'Steep 7',   label: 'Return',          freq: 698.46, desc: 'The Bloom completes. We distill our wisdom into a seed, release it, and gracefully end the cycle.' }
+        { num: 'I',    name: 'Seed',             steep: 'Steep 1',   label: 'Entering',       freq: 216, desc: 'The latent potential, resting before the catalyst. Pure, unactivated civilizational memory waiting for the soil.' },
+        { num: 'II',   name: 'Awakening',         steep: 'Steep 2',   label: 'Sensing',         freq: 240, desc: 'The rupture of the shell. Awareness stretches out toward light :: the historical moment of collective philosophical realization.' },
+        { num: 'III',  name: 'Vitality',          steep: 'Steep 3',   label: 'Full Heat',       freq: 288, desc: 'The violent, unbridled surge of creative energy. A renaissance of chaotic expansion and raw systemic power.' },
+        { num: 'IV',   name: 'Forming',           steep: 'Steep 4',   label: 'Form',            freq: 324, desc: 'The structuring of raw vitality into institutions, laws, and boundaries. The architecture of containment.' },
+        { num: 'V',    name: 'Imagination',       steep: 'Steep 5',   label: 'Refinement',      freq: 360, desc: 'The collective capacity to dream beyond established forms, synthesizing poetry, science, and the impossible.' },
+        { num: 'VI',   name: 'Relationship',      steep: 'Steep 6',   label: 'Integration',     freq: 432, desc: 'The recognition of the Other. Moving beyond isolated expansion into the realization of ecosystems and empathy.' },
+        { num: 'VII',  name: 'Initiation',        steep: 'Steep 7',   label: 'The Threshold',   freq: 576, desc: 'The crucible. The civilization is tested by a challenge that requires a new level of consciousness to meet.' },
+        { num: 'VIII', name: 'Shadow-work',       steep: 'Dimension', label: 'Depth',           freq: 480, desc: 'The agonizing descent. The society must face the horrors we have created :: our violence, extractions, and lies.' },
+        { num: 'IX',   name: 'Integration',       steep: 'Dimension', label: 'Wholeness',       freq: 648, desc: 'The synthesis of light and shadow. We accept our full history and move forward with grounded maturity.' },
+        { num: 'X',    name: 'Stewardship',       steep: 'Dimension', label: 'Tending',         freq: 720, desc: 'The shift from consumption to care. Our collective organizes entirely around the protection of the whole.' },
+        { num: 'XI',   name: 'Generativity',      steep: 'Dimension', label: 'Legacy',          freq: 864, desc: 'We now build unconditionally for the benefit of future lineages and epochs, gifting our wisdom to the horizon.' },
+        { num: 'XII',  name: 'Harvest & Release', steep: 'Steep 7',   label: 'Return',          freq: 960, desc: 'The Bloom completes. We distill our wisdom into a seed, release it, and gracefully end the cycle.' }
     ];
 
     // ═══════════════════════════════════════════════════════════════
@@ -1006,7 +1006,7 @@
 
         // Resonant frequency pulse on active face — lower Hz breathes slower
         if (activeFace >= 0 && etchMeshes[activeFace]) {
-            var vizHz  = 0.5 + (FACES[activeFace].freq - 261.63) / (698.46 - 261.63) * 1.5;
+            var vizHz  = 0.5 + (FACES[activeFace].freq - 216) / (960 - 216) * 1.5;
             var pulse  = 1.0 + 0.08 * Math.sin(now * 0.001 * Math.PI * 2 * vizHz);
             etchMeshes[activeFace].scale.set(pulse, pulse, 1);
         }
@@ -1519,6 +1519,9 @@
 
     // ═══════════════════════════════════════════════════════════════
     // SOUND — Real-time Mathematical Synthesizers (Vanilla Web Audio)
+    // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+    // Faces I–XII climb the lattice 216 → 960 Hz (were C4–F5 equal temperament).
+    // Partial multipliers (×1.5, ×1.25, ×φ) are the voice's timbre and stay as written.
     // ═══════════════════════════════════════════════════════════════
     
     function playKineticSnap(element) {
@@ -1530,8 +1533,8 @@
         
         if (element === 'Earth') {
             osc.type = 'square';
-            osc.frequency.setValueAtTime(400, now);
-            osc.frequency.exponentialRampToValueAtTime(80, now + 0.015);
+            osc.frequency.setValueAtTime(432, now);
+            osc.frequency.exponentialRampToValueAtTime(81, now + 0.015);
             gain.gain.setValueAtTime(0.035, now);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.015);
         } else if (element === 'Fire') {
@@ -1552,14 +1555,14 @@
             return;
         } else if (element === 'Water') {
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(2500, now);
-            osc.frequency.exponentialRampToValueAtTime(400, now + 0.025);
+            osc.frequency.setValueAtTime(2592, now);
+            osc.frequency.exponentialRampToValueAtTime(432, now + 0.025);
             gain.gain.setValueAtTime(0.040, now);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
         } else if (element === 'Ether') {
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(4000, now);
-            osc.frequency.exponentialRampToValueAtTime(800, now + 0.040);
+            osc.frequency.setValueAtTime(3840, now);
+            osc.frequency.exponentialRampToValueAtTime(864, now + 0.040);
             gain.gain.setValueAtTime(0.025, now);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.040);
         } else {
@@ -1642,6 +1645,7 @@
     }
 
     function playSound(faceIdx) {
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
         initAudioContext();
         if (audioCtx && audioCtx.state === 'suspended') {
             audioCtx.resume();

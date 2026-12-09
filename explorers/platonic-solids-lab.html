@@ -315,7 +315,7 @@
 
   <!-- TONE.JS AUDIO ENGINE -->
   <script src="js/tone.js"></script>
-  <script src="js/platonic-solids-audio-engine-tone.js"></script>
+  <script src="../js/platonic-solids-audio-engine-tone.js"></script>
 
 
 <!-- ── FRAGMENTARY NAVIGATION & STILLNESS NODE ── -->
@@ -554,7 +554,7 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
     async function playElementalTone(solidKey) {
         if (!soundEnabled) return;
         await initAudio();
-        await solidsAudioEngine.playSolidTone(solidKey, 440);
+        await solidsAudioEngine.playSolidTone(solidKey, 432);
     }
 
     // Initialize audio on first any interaction (not just click :: keyboard too)

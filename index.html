@@ -971,14 +971,12 @@
     }
 
   </style>
-  <!-- TONE.JS AUDIO ENGINE -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"
-    integrity="sha512-jduERlz7En1IUZR54bqzpNI64AbffZWR//KJgF71SJ8D8/liKFZ+s1RxmUmB+bhCnIfzebdZsULwOrbVB5f3nQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- TONE.JS loads on the first touch: js/app.js ensureAudioReady() → loadToneJS() -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script src="js/hia-ping-engine-tone.js"></script>
   <script src="js/sonnet-engine-tone.js"></script>
   <script src="js/groove-reference-layer.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- three.js (r128) loads on demand, the first time DODECA-FIELD opens -->
 
   <style id="hia-entry-styles">
     /* ══ HIA ENTRY :: four movements, three questions (2026-12-08) ══ */
@@ -1098,6 +1096,8 @@
     /* ── The four movements ── */
     .hia-movement { margin-top: 128px; scroll-margin-top: 24px; }
     .hia-movement-verb { font-style: italic; color: var(--terra); }
+    .hia-record-link { display: inline-block; margin-top: 10px; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #C48C50; text-decoration: none; border-bottom: 1px solid rgba(196, 140, 80, 0.35); }
+    .hia-record-link:hover, .hia-record-link:focus-visible { color: #F0EAD8; border-color: #F0EAD8; }
     .hia-movement-trace {
       display: block; min-height: 1em; margin-top: 14px;
       font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240, 234, 216, 0.5);
@@ -1575,6 +1575,7 @@
         <h2 class="hia-movement-title" id="live-title"><span class="hia-movement-verb">Live</span> the pattern as ordinary life.</h2>
         <p class="hia-movement-line">Knowledge settles when a pattern runs as ordinary life. The instruments in this movement hold practice, time and the long view.</p>
         <span class="hia-movement-trace" data-trace-for="live"></span>
+        <a class="hia-record-link" href="the-crossover.html#journey-record">Gather your record of the journey →</a>
       </header>
       <div class="hub-grid">
       <a href="explorers/bloom-explorer.html" class="hub-card" data-tone-index="0" data-element="Fire" style="border-color: rgba(196, 98, 45, 0.3);">
@@ -1608,6 +1609,14 @@
         <div class="card-title">Two Portals, One Field</div>
         <div class="card-desc">The plan that joins the Exploratorium and the Digital Songline: how the Seven Octaves organize the glossary, and five phases toward a living ecosystem that keeps a record of each traveler&rsquo;s journey.</div>
         <div class="card-arrow">ENTER THE SYNTHESIS →</div>
+      </a>
+      <a href="explorers/architecture-of-resonance.html" class="hub-card" data-tone-index="8" data-element="Fire">
+        <span class="face-glyph" title="Face III · Vitality">◈</span>
+        <span class="card-tag">Kitchen Architecture</span>
+        <span class="card-kind">Read &middot; Touch &middot; Listen &middot; 9 min</span>
+        <div class="card-title">The Martian Stone Fruit Crumble</div>
+        <div class="card-desc">An exercise &AElig;ssay on mathematical flexibility, written as a recipe that bloomed from whatever the kitchen held. Scale the servings, start the acoustic score, and take the Tea on the Moon pause. Inside waits Marstastic Mode, the algorave edition for Mars&nbsp;&rsquo;27.</div>
+        <div class="card-arrow">ENTER THE KITCHEN →</div>
       </a>
       </div>
     </section>
@@ -1646,7 +1655,8 @@
       }
       if (!window.__hiaTraceBound) {
         window.__hiaTraceBound = true;
-        document.addEventListener('click', function (e) {
+        // Bound once for the whole visit, so it uses the listener app.js leaves in place across page swaps
+        (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(document, 'click', function (e) {
           var a = e.target.closest && e.target.closest('#instruments a.hub-card, .hia-path-link');
           if (!a || !trackable(a)) return;
           var v = load();
@@ -1743,32 +1753,41 @@
 
     window.sonnetEngine = new SonnetEngineTone(window.grooveLayer);
 
+    // Its own flag: app.js marks _hasPinged on any first touch, which used to
+    // leave the hub's ping and Sonnet Engine asleep unless the gate came first.
     window.triggerThresholdUnlock = function() {
-      if (window._hasPinged) return;
+      if (window._hubUnlocked) return;
+      window._hubUnlocked = true;
       window._hasPinged = true;
 
-      // Ensure app's audio context is unlocked
-      if (window.hdmApp && typeof window.hdmApp.ensureAudioReady === 'function') {
-        window.hdmApp.ensureAudioReady();
-      }
+      // Ensure app's audio context is unlocked (this also fetches Tone.js on first touch)
+      var ready = (window.hdmApp && typeof window.hdmApp.ensureAudioReady === 'function')
+        ? Promise.resolve(window.hdmApp.ensureAudioReady()).catch(function () {}) : Promise.resolve();
 
-      if (portalPingEngine && typeof portalPingEngine.triggerGlobalPing === 'function') {
-        portalPingEngine.triggerGlobalPing();
-      }
+      ready.then(function () {
+        if (typeof Tone === 'undefined') return;
+        if (portalPingEngine && typeof portalPingEngine.triggerGlobalPing === 'function') {
+          portalPingEngine.triggerGlobalPing();
+        }
 
-      // Bloom the dodecahedron upon threshold touch
+        // Awaken the Sonnet Engine and its GrooveReferenceLayer together
+        window.sonnetEngine.initialize().then(function () {
+          if (window.grooveLayer) window.grooveLayer.initialize();
+          // After the portal ping settles, the room begins breathing
+          setTimeout(function () {
+            window.sonnetEngine.startAmbientBiotexture();
+          }, 5500);
+        });
+      });
+
+      // Bloom the dodecahedron upon threshold touch (visual, immediate)
       const canvas = document.getElementById('dodecahedron-canvas');
       if (canvas) canvas.style.opacity = '0.4';
-
-      // Awaken the Sonnet Engine and its GrooveReferenceLayer together
-      window.sonnetEngine.initialize().then(function () {
-        if (window.grooveLayer) window.grooveLayer.initialize();
-        // After the portal ping settles, the room begins breathing
-        setTimeout(function () {
-          window.sonnetEngine.startAmbientBiotexture();
-        }, 5500);
-      });
     };
+    // The first touch anywhere on the hub is the threshold
+    if (!window._hubUnlocked) {
+      document.addEventListener('pointerdown', function () { window.triggerThresholdUnlock(); }, { once: true });
+    }
   </script>
 
   <!-- HUB CARD SONIFICATION — The 14 Instruments of the Piano -->
@@ -2392,10 +2411,8 @@
       var faceSpheres = [];
 
       function initThreeJS() {
-        if (typeof THREE === 'undefined') {
-          console.warn(":: Three.js not found. 3D/4D visual engine inactive.");
-          return;
-        }
+        if (typeof THREE === 'undefined') return;   // fetched on first open (see openGame)
+        if (threeScene) return;
 
         var canvas = document.getElementById('df-canvas-3d');
         if (!canvas) return;
@@ -2518,6 +2535,9 @@
           requestAnimationFrame(animate);
 
           var delta = clock.getDelta();
+          // Draw only while the field is open: the hub stays light underneath
+          var field = document.getElementById('dodeca-field');
+          if (!field || !field.classList.contains('active')) return;
 
           if (dodecahedronMesh) {
             dodecahedronMesh.rotation.x += 0.08 * delta;
@@ -2720,6 +2740,13 @@
             (G.selFace === fid ? ' selected' : '') +
             (G.validMoves.indexOf(fid) !== -1 ? ' valid-move' : '');
           var cell = mk('div', cls);
+          cell.setAttribute('role', 'button');
+          cell.tabIndex = 0;
+          cell.dataset.fid = fid;
+          var here = (G.pieces[fid] || []).map(function (p) { return (p.f === 'weaver' ? 'Weaver ' : 'Shaper ') + PDEFS[p.t].name; }).join(', ');
+          cell.setAttribute('aria-label', 'Face ' + fid + ', ' + face.terrain + ', ' + face.name + (isBloom ? ', a BLOOM face' : '') +
+            (here ? '. Pieces: ' + here : '. Empty') + (G.selFace === fid ? '. Selected' : '') + (G.validMoves.indexOf(fid) !== -1 ? '. A valid move' : ''));
+          if (G.kbFid === fid) setTimeout(function () { cell.focus(); }, 0);
 
           var hdr = mk('div', 'df-face-header', String(fid).padStart(2, '0') + ' · ' + face.terrain + (isBloom ? ' ◆' : ''));
           var gl = mk('div', 'df-face-glyph', face.glyph);
@@ -2734,7 +2761,8 @@
 
           cell.appendChild(hdr); cell.appendChild(gl); cell.appendChild(nm); cell.appendChild(ps);
 
-          cell.addEventListener('click', (function (id) { return function () { handleClick(id); }; })(fid));
+          cell.addEventListener('click', (function (id) { return function (ev) { G.kbFid = (ev && ev.detail === 0) ? id : null; handleClick(id); }; })(fid));
+          cell.addEventListener('focus', function () { cell.dispatchEvent(new Event('mouseenter')); });
           cell.addEventListener('mouseenter', (function (f, ib) {
             return function () {
               var lore = document.getElementById('df-lore');
@@ -2811,6 +2839,19 @@
         var o = document.getElementById('dodeca-field'); if (!o) return;
         initGame(); o.classList.add('active'); render();
         document.addEventListener('keydown', gameKeys);
+        setTimeout(function () { var f = o.querySelector('.df-face[role="button"]'); if (f) f.focus(); }, 60);
+        ensureThree();
+      }
+      var threeLoading = false;
+      function ensureThree() {
+        if (typeof THREE !== 'undefined') { initThreeJS(); return; }
+        if (threeLoading) return;
+        threeLoading = true;
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        s.onload = function () { threeLoading = false; initThreeJS(); };
+        s.onerror = function () { threeLoading = false; };
+        document.head.appendChild(s);
       }
       function closeGame() {
         var o = document.getElementById('dodeca-field'); if (o) o.classList.remove('active');
@@ -2822,6 +2863,7 @@
         var overlay = mk('div', ''); overlay.id = 'dodeca-field';
 
         var closeBtn = mk('div', 'df-close', '⟨ ESC · CLOSE ⟩');
+        closeBtn.setAttribute('role', 'button'); closeBtn.tabIndex = 0; closeBtn.setAttribute('aria-label', 'Close DODECA-FIELD');
         closeBtn.addEventListener('click', closeGame);
         overlay.appendChild(closeBtn);
 
@@ -2884,6 +2926,7 @@
         banner.appendChild(mk('div', 'df-win-text', ''));
         banner.appendChild(mk('div', 'df-win-sub', ''));
         var ret = mk('div', '', '⟨ Return to Portal ⟩');
+        ret.setAttribute('role', 'button'); ret.tabIndex = 0;
         ret.style.cssText = 'margin-top:28px;font-size:10px;letter-spacing:0.3em;color:var(--ink-light);cursor:pointer;text-transform:uppercase';
         ret.addEventListener('click', closeGame);
         banner.appendChild(ret);
@@ -3390,6 +3433,58 @@
 
 
   <!-- TRUE APPLICATION ROOT :: PJAX & Global Audio Context -->
+
+  <!-- KEYBOARD BRIDGE :: every hand instrument playable with keys alone -->
+  <script>
+  (function () {
+    function key(e, fn) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) fn(); } }
+    // Thinking with Your Hands :: each strand is a button
+    [['strand-mind', 'Mind strand, 144 hertz'], ['strand-body', 'Body strand, 216 hertz'], ['strand-spirit', 'Spirit strand, 288 hertz']].forEach(function (p) {
+      var el = document.getElementById(p[0]); if (!el || el.hasAttribute('tabindex')) return;
+      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', p[1]);
+      el.addEventListener('keydown', function (e) { key(e, function () { el.dispatchEvent(new MouseEvent('click', { bubbles: true })); }); });
+    });
+    // Metronome of Safety :: hold Space (or Enter) to hold the spiral
+    var m = document.getElementById('metronome-canvas');
+    if (m && !m.hasAttribute('tabindex')) {
+      m.setAttribute('tabindex', '0'); m.setAttribute('role', 'button');
+      m.setAttribute('aria-label', 'Metronome of Safety. Hold Space to gather the points and breathe with the ten-second rhythm.');
+      m.addEventListener('keydown', function (e) { key(e, function () { m.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); }); });
+      m.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') m.dispatchEvent(new MouseEvent('mouseup', { bubbles: true })); });
+      m.addEventListener('blur', function () { m.dispatchEvent(new MouseEvent('mouseup', { bubbles: true })); });
+    }
+    // The Conscious Pause :: the handle is a slider; arrows move 0.5%, Shift moves 5%
+    var track = document.getElementById('pause-slider-track'), handle = document.getElementById('pause-slider-handle');
+    if (track && handle && !handle.hasAttribute('tabindex')) {
+      var pct = 0;
+      handle.setAttribute('tabindex', '0'); handle.setAttribute('role', 'slider');
+      handle.setAttribute('aria-label', 'Conscious Pause ratio'); handle.setAttribute('aria-valuemin', '0'); handle.setAttribute('aria-valuemax', '100');
+      function setTo(p) {
+        pct = Math.max(0, Math.min(100, p));
+        var r = track.getBoundingClientRect(), x = r.left + r.width * pct / 100;
+        track.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: x, clientY: r.top + 2 }));
+        document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: x }));
+        var shown = document.getElementById('pause-ratio-text'); handle.setAttribute('aria-valuenow', pct.toFixed(1)); handle.setAttribute('aria-valuetext', (shown ? shown.textContent : pct.toFixed(1) + '%').replace('%', ' percent'));
+      }
+      handle.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 5 : 0.5, map = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: 10, PageDown: -10 };
+        if (e.key in map) { e.preventDefault(); setTo(pct + map[e.key]); }
+        else if (e.key === 'Home') { e.preventDefault(); setTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); setTo(100); }
+      });
+      track.addEventListener('mousedown', function (e) { if (e.isTrusted) { var r = track.getBoundingClientRect(); pct = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); handle.setAttribute('aria-valuenow', pct.toFixed(1)); } });
+    }
+    // φ / ψ switch :: name it and show its focus
+    var t = document.getElementById('pref-toggle');
+    if (t) t.setAttribute('aria-label', 'Switch between φ and ψ');
+  })();
+  </script>
+  <style>
+    #pref-toggle:focus-visible + .switch-slider { outline: 2px solid #E8B04B; outline-offset: 3px; }
+    .df-face[role="button"]:focus-visible { outline: 2px solid #E8B04B; outline-offset: 2px; }
+    #metronome-canvas:focus-visible, #pause-slider-handle:focus-visible { outline: 2px solid #E8B04B; outline-offset: 3px; }
+    #braid-svg path:focus-visible { outline: none; stroke-width: 7; }
+  </style>
   <script src="js/app.js?v=1.61803"></script>
 
 

@@ -826,7 +826,9 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
 
     // ── CONSCIOUS PAUSE PING ────────────────────────────────────────────────────
     // Solfeggio tones mark each stage of the four-part pause: PAUSE · BREATHE · OBSERVE · CHOOSE
-    const PAUSE_STAGE_FREQS = [396, 432, 528, 639]; // caring → unity → healing → connection
+    // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+    // Solfeggio → lattice: 396→360 · 432 · 528→576 · 639→648 · 963→960
+    const PAUSE_STAGE_FREQS = [360, 432, 576, 648]; // caring → unity → healing → connection
     let stageIdx = 0;
     const rings = [];
     let synthsToDispose = [];
@@ -837,12 +839,13 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
     function playPausePing(stageIdx) {
         try {
             if (typeof Tone === 'undefined') return; // guard: Tone not loaded
+            if (window.HDMComfort && window.HDMComfort.quiet) return;
             
             Tone.start().then(function () {
                 try {
                     if (stageIdx === 5) {
-                        // Stage V: Solfeggio cascade chord sweep (396, 432, 528, 639, 963 Hz)
-                        const freqs = [396, 432, 528, 639, 963];
+                        // Stage V: cascade chord sweep on the lattice (360, 432, 576, 648, 960 Hz)
+                        const freqs = [360, 432, 576, 648, 960];
                         freqs.forEach((freq, i) => {
                             setTimeout(() => {
                                 try {

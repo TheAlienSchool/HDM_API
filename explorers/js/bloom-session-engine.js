@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * HIA BLOOM :: SESSION ENGINE & SONIFICATION SCAFFOLD
  * 
  * Manages the single-player developmental journey through the 12 faces.
@@ -745,13 +747,17 @@ window.BLOOM_ENGINE = (() => {
           textIndex++;
 
           // Sonify the keystroke pluck
-          if (typeof toneSynth === 'function') {
+          // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+          if (window.HDMComfort && window.HDMComfort.quiet) {
+            // quiet :: the letters arrive in silence
+          } else if (typeof toneSynth === 'function') {
             try {
               toneSynth(currentDelay);
             } catch(e) {}
           } else if (toneSynth) {
             // Accelerate pitch slightly as typing accelerates
-            const pitchScale = 144 + (Math.max(0, 100 - currentDelay) * 2);
+            // (stepping up the HIA lattice: 144 · 162 · 180 · 216 · 240 · 288 · 324)
+            const pitchScale = (window.latticeHz || Number)(144 + (Math.max(0, 100 - currentDelay) * 2));
             try {
               toneSynth.triggerAttackRelease(pitchScale, "32n");
             } catch(e) {}

@@ -1,4 +1,9 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *   Aligned (> 0.3): both voices land on lattice tones. Misaligned: the
+ *   practitioner stays on the lattice and the client voice leaves it
+ *   (the dissonant intervals are the message, so they stay as written).
+ *
  * Sonification Engine — Tone.js Edition
  * ═══════════════════════════════════════════════════════════════
  * 
@@ -18,6 +23,22 @@
  *  - Tone.js architecture (automatic memory management, Transport integration)
  */
 
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
 class SonificationEngineTone {
     constructor(options = {}) {
         // Initialization flag
@@ -26,7 +47,7 @@ class SonificationEngineTone {
 
         // Core parameters
         this.masterVolume = options.masterVolume || 0.15;
-        this.baseFrequency = options.baseFrequency || 110;
+        this.baseFrequency = window.latticeHz(options.baseFrequency || 108);
         this.frequencyMultiplier = options.frequencyMultiplier || 4;
         this.biotextureAmount = options.biotextureAmount || 0.05;
         this.biotextureFrequency = options.biotextureFrequency || 3.5;
@@ -161,6 +182,7 @@ class SonificationEngineTone {
      */
     async start() {
         if (this.isPlaying) return this;
+        if (window.HDMComfort && window.HDMComfort.quiet) return this;
 
         await this.initialize();
 
@@ -230,7 +252,7 @@ class SonificationEngineTone {
         // ═══════════════════════════════════════════════════════════════
 
         // Base frequency follows alignment exponentially
-        const freqA = this.baseFrequency * Math.pow(normalized + 0.5, 2);
+        const freqA = window.latticeHz(this.baseFrequency * Math.pow(normalized + 0.5, 2));
 
         // Interval selection based on alignment state
         const intervalsConsonant = [1.0, 1.125, 1.25, 1.33, 1.5, 1.67, 2.0];
@@ -242,7 +264,7 @@ class SonificationEngineTone {
             // CONSONANT territory: harmonic intervals
             const intervalIndex = Math.floor(normalized * intervalsConsonant.length) % intervalsConsonant.length;
             const interval = intervalsConsonant[intervalIndex];
-            freqB = freqA * interval;
+            freqB = window.latticeHz(freqA * interval);
         } else {
             // DISSONANT territory: tritone and dissonant intervals
             const dissonanceIntensity = Math.max(0, 1 - normalized);

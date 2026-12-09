@@ -1,4 +1,9 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *   Aligned (> 0.3): both voices land on lattice tones. Misaligned: the
+ *   practitioner stays on the lattice and the client voice leaves it
+ *   (the dissonant intervals are the message, so they stay as written).
+ *
  * Sonification Engine
  * ═══════════════════════════════════════════════════════════════
  * 
@@ -16,6 +21,22 @@
  *  - Stereo separation (practitioner L, client R)
  *  - Fade-in/fade-out (no electronic clicks)
  */
+
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
 
 class SonificationEngine {
     constructor(options = {}) {
@@ -62,7 +83,7 @@ class SonificationEngine {
         // State
         this.isPlaying = false;
         this.currentAlignment = 0;
-        this.baseFrequency = options.baseFrequency || 110;
+        this.baseFrequency = window.latticeHz(options.baseFrequency || 108);
         this.frequencyMultiplier = options.frequencyMultiplier || 4;
         this.biotextureAmount = options.biotextureAmount || 0.05;
 
@@ -119,6 +140,7 @@ class SonificationEngine {
      */
     start() {
         if (this.isPlaying) return this;
+        if (window.HDMComfort && window.HDMComfort.quiet) return this;
 
         this.isPlaying = true;
 
@@ -155,7 +177,7 @@ class SonificationEngine {
         const normalized = (alignment + 1) / 2; // 0..1
 
         // Base frequency follows alignment exponentially
-        const freqA = this.baseFrequency * Math.pow(normalized + 0.5, 2);
+        const freqA = window.latticeHz(this.baseFrequency * Math.pow(normalized + 0.5, 2));
 
         // Second voice creates interval based on alignment
         // Consonant intervals when aligned
@@ -168,7 +190,7 @@ class SonificationEngine {
             // Consonant territory
             intervalIndex = Math.floor(normalized * intervalsConsonant.length) % intervalsConsonant.length;
             const interval = intervalsConsonant[intervalIndex];
-            this.clientFreqTarget = freqA * interval;
+            this.clientFreqTarget = window.latticeHz(freqA * interval);
         } else {
             // Dissonant territory (including tritone ~ 1.41)
             const dissonanceIntensity = Math.max(0, 1 - normalized);

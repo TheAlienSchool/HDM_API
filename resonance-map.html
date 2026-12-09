@@ -480,6 +480,27 @@
       line-height: 1.5;
       color: var(--sand-dim);
     }
+  
+    /* ── ATLAS OF CONSCIOUS TOOLS ── */
+    .atlas-index { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 48px; }
+    .atlas-index a { padding: 8px 14px; border: 1px solid var(--charcoal-light); border-radius: 20px; color: var(--sand-dim); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em; }
+    .atlas-index a:hover { border-color: var(--gold); color: var(--sand); }
+    .atlas-region { margin: 0 0 64px; scroll-margin-top: 24px; }
+    .atlas-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 22px; font-family: var(--font-header, 'Playfair Display', serif); font-weight: 400; font-size: 1.6rem; color: var(--sand); }
+    .atlas-head span { font-family: Inter, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); }
+    .atlas-head em { color: var(--terra); }
+    .atlas-card { padding: 26px; display: flex; flex-direction: column; }
+    .atlas-card .card-title { font-size: 1.25rem; margin: 10px 0 10px; color: var(--sand); }
+    .atlas-card p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--sand-dim); }
+    .atlas-kind { align-self: flex-start; padding: 3px 9px; border: 1px solid rgba(240,234,216,0.18); border-radius: 3px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand-dim); }
+    .atlas-find { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--charcoal-light); color: var(--sand) !important; }
+    .atlas-find span { display: block; margin-bottom: 4px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); }
+    .atlas-find kbd { display: inline-block; min-width: 1.5em; padding: 1px 6px; margin: 0 1px; border: 1px solid var(--charcoal-light); border-radius: 3px; background: rgba(0,0,0,0.25); font: 0.8rem/1.4 monospace; text-align: center; color: var(--gold); }
+    .atlas-glyph { color: var(--gold); }
+    .atlas-play { padding: 36px; border: 1px solid rgba(196, 140, 80, 0.25); border-radius: 14px; background: radial-gradient(circle at 0% 0%, rgba(0, 184, 196, 0.05), transparent 50%), radial-gradient(circle at 100% 100%, rgba(200, 0, 200, 0.04), transparent 50%); }
+    .atlas-play-lead { margin: -8px 0 26px; max-width: 640px; color: var(--sand-dim); }
+    .atlas-held { border-style: dashed; }
+    @media (max-width: 900px) { .atlas-play { padding: 22px 16px; } }
   </style>
 </head>
 <body>
@@ -602,7 +623,7 @@
           <div class="card-meta">Phi Connection: φ = 1 + 1/φ</div>
         </a>
 
-        <a href="index.html#somatic-pause" class="wisdom-card face-card" data-index="1">
+        <a href="index.html#pause-card" class="wisdom-card face-card" data-index="1">
           <div class="card-glyph">⟁</div>
           <h3 class="card-title">2. Awakening</h3>
           <p><strong>Brief Title:</strong> Emergence</p>
@@ -875,39 +896,70 @@
       </div>
     </section>
 
-    <section id="somatic-explorers">
-      <h2 class="section-title">HIA Interactive Explorers</h2>
-      <p class="grimoire-intro">The academy hosts a collection of custom-built interactive instruments. These files run complex mathematics and audio-somatic loops directly in the browser:</p>
-      
-      <div class="grid-2">
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="explorers/bloom-explorer.html">BLOOM: An Inner Game</a></h3>
-          <p>A digital contemplative game. Draw grimoire cards, examine the 12 faces of your stone, and log written reflections. Integrates keyboard typing waves and audio-oscillator chimes.</p>
+    <section id="atlas" aria-labelledby="atlas-title">
+      <h2 class="section-title" id="atlas-title">The Atlas of Conscious Tools</h2>
+      <p class="grimoire-intro">Every instrument built in the HDM Insights Academy, placed on one map. The four movements of the hub organize the atlas: Notice, Name, Measure and Live. A fifth region holds the tools hidden in play. Each entry says what the tool asks of you: <strong>Read</strong>, <strong>Touch</strong>, <strong>Listen</strong> or <strong>Keep</strong>.</p>
+      <nav class="atlas-index" aria-label="Atlas regions">
+        <a href="#atlas-notice">I · Notice</a><a href="#atlas-name">II · Name</a><a href="#atlas-measure">III · Measure</a><a href="#atlas-live">IV · Live</a><a href="#atlas-play">V · Hidden in Play</a>
+      </nav>
+      <div class="atlas-region" id="atlas-notice">
+        <h3 class="atlas-head"><span>Movement I</span><em>Notice</em> the pattern in your body</h3>
+        <div class="grid-3 atlas-grid">
+          <a class="wisdom-card atlas-card" href="explorers/becoming-an-action-figure.html"><span class="atlas-kind">Read · Touch · Keep</span><h3 class="card-title">Becoming an &Aring;ction Figure</h3><p>Six facets of Humanity in Action. Each facet asks for one small move and lights one joint of your figure; together the moves become an &Aring;ction Card you carry into your day.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/visceral-resonance-field.html"><span class="atlas-kind">Read</span><h3 class="card-title">The Visceral Resonance Field</h3><p>How the body registers a signal before the mind can explain it, with the Signal Function and the Tea on the Moon stillness practice.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/ping-tm-course-v4.html"><span class="atlas-kind">Read · Keep</span><h3 class="card-title">PING&trade;: An Introductory Course</h3><p>Six chapters on the flash of recognition that arrives before reasoning. Your reflections stay in your browser and download as one archive.</p></a>
+          <a class="wisdom-card atlas-card" href="index.html#pause-card"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Hub&rsquo;s Hand Instruments</h3><p>Five instruments on the hub itself: the Conscious Pause slider, three braided strands, the Metronome of Safety, a shadow of a richer structure and the &phi;&thinsp;/&thinsp;&psi; switch. Each one answers as you play.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/magnet-theater.html"><span class="atlas-kind">Touch</span><h3 class="card-title">Magnetism Theater</h3><p>Seven guides, each knowing magnetism from a different angle, entered through a sixty-second pause you will use again inside.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/conscious-pause-timeline.html"><span class="atlas-kind">Touch · Keep</span><h3 class="card-title">Conscious Pause Timeline</h3><p>A radial bloom of the four-step pause: pause, breathe, observe, choose. The loop closes with a Receipt of Conscious Presence to download.</p></a>
         </div>
-
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="explorers/dodecahedron-explorer.html">Dodecahedron 3D Explorer</a></h3>
-          <p>A physics-based interactive instrument playing pentatonic chimes, tracing traversed paths, and archiving somatic reflections in a tactile 3D model.</p>
+      </div>
+      <div class="atlas-region" id="atlas-name">
+        <h3 class="atlas-head"><span>Movement II</span><em>Name</em> the pattern in words</h3>
+        <div class="grid-3 atlas-grid">
+          <a class="wisdom-card atlas-card" href="explorers/pain-creates-stories.html"><span class="atlas-kind">Read</span><h3 class="card-title">Pain Creates Stories</h3><p>Why the nervous system builds a story around every wound, and the Crystal Silo Effect written as an equation.</p></a>
+          <a class="wisdom-card atlas-card" href="vault/HDM_Silent_Treatment/index.html"><span class="atlas-kind">Read · Listen</span><h3 class="card-title">The Silent Treatment</h3><p>Withdrawal between people as relational geometry, in four steps, closing with a generative sound piece.</p></a>
+          <a class="wisdom-card atlas-card" href="resonance-library.html"><span class="atlas-kind">Touch · Read</span><h3 class="card-title">The Resonance Library</h3><p>Ten thinking logs, one for each recurring HDM variable, arranged as a ten-pointed star.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/atmospheric-records.html"><span class="atlas-kind">Read</span><h3 class="card-title">Atmospheric Records</h3><p>Confusion and hunger as one event seen from two moments in time, with bloom points built into the reading.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/sovereign-modes.html"><span class="atlas-kind">Read</span><h3 class="card-title">The Sovereign Modes</h3><p>Poetic, symbolic, mathematical and empirical truth, and the Research Forge bibliography. The key to every claim in the Academy.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/twelve-faces.html"><span class="atlas-kind">Read</span><h3 class="card-title">The 12 Faces</h3><p>A reference guide to the twelve faces of the dodecahedron as modes of consciousness, all twelve present in a single day.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/euclidiating-in-finity.html"><span class="atlas-kind">Read</span><h3 class="card-title">How to Euclidiate in Finity</h3><p>A Steeping Note on infinity as an invitation to inhabit Finity, the bounded and the lived.</p></a>
         </div>
-
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="resonance-library.html">Resonance Library</a></h3>
-          <p>A conceptual sanctuary containing files, transcripts, and calculations on the physics of attunement, ethnomathematics, and school history.</p>
+      </div>
+      <div class="atlas-region" id="atlas-measure">
+        <h3 class="atlas-head"><span>Movement III</span><em>Measure</em> the pattern as a variable</h3>
+        <div class="grid-3 atlas-grid">
+          <a class="wisdom-card atlas-card" href="exploratorium-v4.html"><span class="atlas-kind">Read · Touch · Keep</span><h3 class="card-title">The Exploratorium</h3><p>The founding white paper, traced through the Sona, the Litema and the Kolam. Set your Development State Profile and read your Surface Tension Index.</p></a>
+          <a class="wisdom-card atlas-card" href="phase-state-laboratory.html"><span class="atlas-kind">Read · Touch</span><h3 class="card-title">The Phase-State Observatory</h3><p>How people and systems change state, through the De Jong attractor, four lenses and the Mars Walk PING.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/dodecahedron-explorer.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Dodecahedron Explorer</h3><p>Twelve faces on one solid, each tuned to a pentatonic tone, with paths traced and reflections kept.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/phi-explorer.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The &phi; Ocean</h3><p>The golden ratio taught by hand: the Phi-String Abacus, eight chambers and the Lineage Hall of sound and healing.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/platonic-solids-lab.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Transformation Lyre</h3><p>Five Platonic solids as five strings, each dual to another, with Euler&rsquo;s V &minus; E + F counted live.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/dejong-attractor-explorer.html"><span class="atlas-kind">Touch</span><h3 class="card-title">The De Jong Attractor</h3><p>Four hidden parameters carve a whole landscape of attraction. Move the sliders and watch the chaos settle into form.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/laboratory.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Resonance Laboratory</h3><p>The dodecahedron and the De Jong attractor as a pair: a visible phase state beside its invisible parameters.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/frequency-resonance-mandala.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Frequency Resonance Mandala</h3><p>Session 5, the face of Imagination. Answer &ldquo;Who do I think I am?&rdquo; and, if you choose, let your microphone sound the steep.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/fractal-insights-explorer.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Fractal Insights Explorer</h3><p>An oxygen tank for deep-sea diving: orbit the tree of the Synthesis Index and touch its nodes to pause, listen and learn.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/disengendered-mathematics.html"><span class="atlas-kind">Read</span><h3 class="card-title">Disengendered Mathematics</h3><p>Who was kept out of mathematics, and why X&nbsp;=&nbsp;&Aring; and UNION make the equation more precise.</p></a>
         </div>
-
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="phase-state-laboratory.html">Phase-State Laboratory</a></h3>
-          <p>An interactive canvas designed to track somatic states, showing attractor maps and Platonic solid transformations under mathematical physics.</p>
+      </div>
+      <div class="atlas-region" id="atlas-live">
+        <h3 class="atlas-head"><span>Movement IV</span><em>Live</em> the pattern as ordinary life</h3>
+        <div class="grid-3 atlas-grid">
+          <a class="wisdom-card atlas-card" href="explorers/bloom-explorer.html"><span class="atlas-kind">Touch · Keep</span><h3 class="card-title">BLOOM: An Inner Game</h3><p>A contemplative game across twelve chambers. Name a tension as your stone, draw Oracle cards, and download your Somatic Alignment Journal.</p></a>
+          <a class="wisdom-card atlas-card" href="dodecahedral-capstones.html"><span class="atlas-kind">Read · Touch</span><h3 class="card-title">Dodecahedral Capstones</h3><p>Humanity&rsquo;s maturation on twelve faces, from Seed to Harvest.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/stoneware-builder.html"><span class="atlas-kind">Touch · Keep</span><h3 class="card-title">The Stoneware Builder</h3><p>Session 7. Assemble the final four faces of the dodecahedron and secure your blueprint.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/time-is-a-bloom.html"><span class="atlas-kind">Read</span><h3 class="card-title">Time is a Bloom</h3><p>Time as a blooming shape, with Surface Tension as the turbulence at the edge of each change of phase.</p></a>
+          <a class="wisdom-card atlas-card" href="the-crossover.html"><span class="atlas-kind">Read</span><h3 class="card-title">Two Portals, One Field</h3><p>The plan that joins the Exploratorium and the Digital Songline, toward a living record of each traveler&rsquo;s journey.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/architecture-of-resonance.html"><span class="atlas-kind">Read · Touch · Listen</span><h3 class="card-title">The Martian Stone Fruit Crumble</h3><p>Mathematical flexibility as a recipe. Scale it, score it and steep in it. Marstastic Mode waits inside.</p></a>
         </div>
-
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="explorers/phi-explorer.html">The φ Ocean Explorer</a></h3>
-          <p>An immersive chamber explorer illustrating the golden ratio ($\Phi$) as a wave generator, connecting biological growth to acoustic intervals.</p>
-        </div>
-
-        <div class="wisdom-card">
-          <h3 class="card-title"><a href="explorers/dejong-attractor-explorer.html">De Jong Attractor Laboratory</a></h3>
-          <p>A mathematical canvas showing strange attractors generated by quadratic equations, allowing the user to map chaos into beautiful, stable patterns.</p>
+      </div>
+      <div class="atlas-region atlas-play" id="atlas-play">
+        <h3 class="atlas-head"><span>Region V</span><em>Hidden</em> in play</h3>
+        <p class="atlas-play-lead">The Academy is a grounding structure for a playful life. These tools wait inside other pages, found by curiosity.</p>
+        <div class="grid-2 atlas-grid">
+          <a class="wisdom-card atlas-card" href="index.html"><span class="atlas-kind">Play · Two players</span><h3 class="card-title">DODECA-FIELD</h3><p>A territory game on the twelve faces of the dodecahedron for two players at one keyboard: Weavers against Shapers, four kinds of piece, and a BLOOM win for whoever holds the Seed, Relationship, Integration and Harvest faces at once.</p><p class="atlas-find"><span>How to find it</span>On the hub, type <kbd>&uarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&darr;</kbd><kbd>P</kbd><kbd>M</kbd>. Press <kbd>F</kbd> inside the game for Flow Mode.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/architecture-of-resonance.html#marstastic"><span class="atlas-kind">Play · Listen · Mars &rsquo;27</span><h3 class="card-title">Marstastic Mode</h3><p>The algorave edition of the Martian Crumble. The recipe becomes the DODECA-FIELD grid, the twelve faces become twelve terrains and the score lifts to 144&nbsp;BPM. Return to Earth restores the recipe.</p><p class="atlas-find"><span>How to find it</span>Press Enter Marstastic Mode on the Crumble, type <kbd>&uarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&darr;</kbd><kbd>P</kbd><kbd>M</kbd> there, or follow this card.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/visceral-resonance-field.html"><span class="atlas-kind">Pause · Listen</span><h3 class="card-title">Tea on the Moon</h3><p>Sixty seconds of stillness under a low drone. The page waits with you, then returns.</p><p class="atlas-find"><span>How to find it</span>Tap the <span class="atlas-glyph">&#x2299;</span> in the upper corner of many pages.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/phi-mirror.html"><span class="atlas-kind">Held in trust</span><h3 class="card-title">Chamber 09 · The &phi; Mirror</h3><p>A chamber past the eighth &phi; chamber, held open for the moment a scholar recognizes themself as the system the eight formulas describe.</p><p class="atlas-find"><span>How to find it</span>Steep through the eight chambers of the &phi; Ocean; the mirror waits at the edge.</p></a>
+          <div class="wisdom-card atlas-card atlas-held"><span class="atlas-kind">Held for graduates</span><h3 class="card-title">The M&aring;GNET School</h3><p>A school within the Academy for the graduates of the real-world semester with KzA, where scholars learn to Become an &Aring;ction Figure and navigate the Surface Tensions of life in real time. Each graduate carries one M&aring;GNET: ELLIAN, CLOPS or GLEAM.</p><p class="atlas-find"><span>How to find it</span>The semester itself is the key.</p></div>
         </div>
       </div>
     </section>
@@ -1081,6 +1133,7 @@
       
       playTone(freq, type = 'sine', duration = '16n') {
         if (!window.Tone || Tone.context.state !== 'running') return;
+        if ((window.HDMComfort && window.HDMComfort.quiet)) return;
         try {
           const synth = new window.Tone.Synth({
             oscillator: { type: type },
@@ -1096,11 +1149,18 @@
           try {
             window.sonnetEngine.playHoverBell(idx);
           } catch(e) {
-            this.playTone(288 + idx * 36, 'triangle');
+            this.playTone(this.latticeStep(idx), 'triangle');
           }
         } else {
-          this.playTone(288 + idx * 36, 'triangle');
+          this.playTone(this.latticeStep(idx), 'triangle');
         }
+      },
+
+      // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+      // Fallback bells climb the lattice from 288 (was 288 + 36 Hz per face)
+      latticeStep(idx) {
+        const steps = [288, 324, 360, 432, 480, 576, 648, 720, 864, 960, 1152, 1296];
+        return steps[(idx || 0) % steps.length];
       }
     };
 
@@ -1126,7 +1186,7 @@
 
     // Hook up Grimoire Cards hover audio
     document.querySelectorAll('#grimoire-cards .wisdom-card').forEach(card => {
-      const freqs = [432, 486, 540, 576, 648, 720]; // Major 6th series
+      const freqs = [432, 480, 576, 648, 720, 864]; // lattice pentatonic from 432 (was 432 · 486 · 540 · 576 · 648 · 720)
       card.addEventListener('mouseenter', () => {
         const randFreq = freqs[Math.floor(Math.random() * freqs.length)];
         mapAudioController.playTone(randFreq, 'sine', '16n');
@@ -1134,7 +1194,7 @@
     });
 
     // Hook up Somatic Explorers hover audio
-    document.querySelectorAll('#somatic-explorers .wisdom-card').forEach(card => {
+    document.querySelectorAll('#atlas .wisdom-card').forEach(card => {
       card.addEventListener('mouseenter', () => {
         mapAudioController.playTone(360, 'sine', '8n');
       });

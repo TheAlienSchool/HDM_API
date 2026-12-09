@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * LAB UTILITY TONE ENGINE
  * 
  * The Foundation Audio Engine
@@ -24,6 +26,22 @@
  * "Each tool is a conversation. The system listens and responds with intention."
  */
 
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
 if (!window.LabUtilityTone) {
 window.LabUtilityTone = class LabUtilityTone {
   constructor(grooveLayer = null) {
@@ -38,11 +56,11 @@ window.LabUtilityTone = class LabUtilityTone {
     // === TOOL VOICES (each tool has a harmonic signature) ===
     this.toolVoices = {
       // Example tools (customize for actual lab.html)
-      'analyzer': { root: 261.63, waves: [1.0, 0.3], character: 'analytical' },
-      'generator': { root: 293.66, waves: [1.0, 0.5, 0.25], character: 'creative' },
-      'mapper': { root: 329.63, waves: [1.0, 0.4], character: 'precise' },
-      'explorer': { root: 349.23, waves: [1.0, 0.6, 0.2], character: 'expansive' },
-      'transformer': { root: 392.00, waves: [1.0, 0.5, 0.333], character: 'fluid' }
+      'analyzer': { root: 240, waves: [1.0, 0.3], character: 'analytical' },
+      'generator': { root: 288, waves: [1.0, 0.5, 0.25], character: 'creative' },
+      'mapper': { root: 324, waves: [1.0, 0.4], character: 'precise' },
+      'explorer': { root: 360, waves: [1.0, 0.6, 0.2], character: 'expansive' },
+      'transformer': { root: 432, waves: [1.0, 0.5, 0.333], character: 'fluid' }
     };
     
     // === PERFORMANCE STATE ===
@@ -112,6 +130,7 @@ window.LabUtilityTone = class LabUtilityTone {
    */
   activateTool(toolName, element) {
     if (!this.isInitialized) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     
     // Record interaction with GrooveLayer
     const now = Date.now();
@@ -182,6 +201,7 @@ window.LabUtilityTone = class LabUtilityTone {
     if (energy > 0.6) {
       chord.push(root * 2);    // Octave
     }
+    chord = chord.map(window.latticeHz); // land every voice on the HIA lattice
 
     // === AUDITOR'S CODE: Sample Craft (Attack Delay) ===
     // Micro-delay based on dwell time (how intentional was the click?)
@@ -224,6 +244,7 @@ window.LabUtilityTone = class LabUtilityTone {
    */
   mapNumericInputToPitch(value, velocity = 0, element = null) {
     if (!this.isInitialized || !this.currentTool) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     
     // Record interaction
     if (element) {
@@ -239,7 +260,8 @@ window.LabUtilityTone = class LabUtilityTone {
     // Logarithmic mapping (feels more natural)
     const normalized = (value - minVal) / (maxVal - minVal);
     const logNorm = Math.log(normalized + 0.01) / Math.log(1.01); // Compress range
-    const freq = minFreq * Math.pow(maxFreq / minFreq, Math.max(0, Math.min(1, normalized)));
+    // Quantized: the glide (portamento) still slides, landing on lattice tones
+    const freq = window.latticeHz(minFreq * Math.pow(maxFreq / minFreq, Math.max(0, Math.min(1, normalized))));
     
     // Portamento (glide speed based on interaction energy)
     const portamento = this.groove.getSuggestedPortamento();
@@ -279,6 +301,7 @@ window.LabUtilityTone = class LabUtilityTone {
    */
   playExecutionFeedback(success = true, element = null) {
     if (!this.isInitialized || !this.currentTool) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     
     // Record interaction
     if (element) {
@@ -307,7 +330,7 @@ window.LabUtilityTone = class LabUtilityTone {
         root * 1.25,   // Third
         root * 1.5,    // Fifth
         root * 1.875,  // Seventh (if high energy)
-      ];
+      ].map(window.latticeHz);
       
       // Play ascending sequence
       const now = Tone.now();
@@ -321,7 +344,7 @@ window.LabUtilityTone = class LabUtilityTone {
       
       // Also play a harmonic accompaniment
       this.harmonySynth.triggerAttackRelease(
-        [root, root * 1.5, root * 2],
+        [root, root * 1.5, root * 2].map(window.latticeHz),
         '0.8',
         now + 0.4
       );
@@ -337,7 +360,7 @@ window.LabUtilityTone = class LabUtilityTone {
         root,
         root * 1.2,   // Minor third-ish
         root * 1.5    // Fifth
-      ];
+      ].map(window.latticeHz);
       
       const now = Tone.now();
       this.feedbackSynth.triggerAttackRelease(chord, '0.6', now);
@@ -365,16 +388,18 @@ window.LabUtilityTone = class LabUtilityTone {
    */
   playValidationError(message = '', element = null) {
     if (!this.isInitialized) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     
     if (element) {
       this.groove.recordInteraction(element, 'error', { velocity: 50 });
     }
     
     // Tritone or diminished chord (indicates dissonance/error, but musically)
-    const baseFreq = 440;
+    // Lattice has no tritone :: the tightest rub available is the 10/9 whole tone
+    const baseFreq = 432;
     const errorChord = [
       baseFreq,
-      baseFreq * 1.414,    // Tritone (augmented 4th)
+      480,                 // 10/9 above 432 (was a tritone on 440)
     ];
     
     const now = Tone.now();
@@ -384,8 +409,8 @@ window.LabUtilityTone = class LabUtilityTone {
     
     // Gentle resolution downward
     const resolutionChord = [
-      baseFreq * 0.93,
-      baseFreq * 1.25
+      360,                 // one lattice step below 432 (was 440 × 0.93)
+      576                  // (was 440 × 1.25)
     ];
     this.feedbackSynth.triggerAttackRelease(resolutionChord, '0.4', now + 0.2);
   }

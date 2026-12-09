@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * The Interactive AEquation Theater Resonance Engine
  * ═══════════════════════════════════════════════════════════════
  * 
@@ -17,6 +19,23 @@
  *   - Double colon (::) transition hinges
  *   - Spelling markers: Å and ï
  */
+
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
 
 (function() {
     'use strict';
@@ -317,9 +336,9 @@
         this.panners.drone.connect(this.mixGainNode);
         
         // ── 2. CRYSTAL BOWL BELLS & WOODEN MARIMBA (Clarity Layer)
-        // High-pitched soft chimes (880Hz / 1080Hz) representing leverage
+        // High-pitched soft chimes (864Hz on the lattice) representing leverage
         this.synths.chime = new Tone.MetalSynth({
-            frequency: 880,
+            frequency: 864,
             envelope: { attack: 0.005, decay: 1.2, release: 1.5 },
             resonance: 8000,
             harmonicity: 5.1
@@ -509,12 +528,13 @@
      */
     playClarityChime(freqMultiplier = 1.0) {
         if (!this.initializedAudio) return;
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
         
         const now = Tone.now();
-        const baseFreq = 440 * freqMultiplier;
+        const baseFreq = window.latticeHz(432 * freqMultiplier); // clarity picks a lattice tone
         
         // Play wooden marimba notes
-        this.synths.marimba.triggerAttackRelease([baseFreq, baseFreq * 1.5], "8n", now);
+        this.synths.marimba.triggerAttackRelease([baseFreq, window.latticeHz(baseFreq * 1.5)], "8n", now);
         
         // Strike the metal chime
         this.synths.chime.frequency.setValueAtTime(baseFreq * 2, now);
@@ -615,7 +635,9 @@
         // Play major resolution chord
         if (this.initializedAudio) {
             const now = Tone.now();
-            this.synths.marimba.triggerAttackRelease([220, 330, 440, 660], "2n", now);
+            if (!(window.HDMComfort && window.HDMComfort.quiet)) {
+                this.synths.marimba.triggerAttackRelease([216, 324, 432, 648], "2n", now);
+            }
             this.triggerInteractionActivity(1.0);
         }
         

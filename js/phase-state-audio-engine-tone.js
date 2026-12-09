@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * PHASE STATE AUDIO ENGINE (Tone.js)
  * 
  * Observable Resonance: Hover Actions Make Sound
@@ -10,6 +12,23 @@
  * 
  * This is the sound of reality responding to observation.
  */
+
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
 
 class PhaseStateAudioEngineTone {
   constructor() {
@@ -29,10 +48,11 @@ class PhaseStateAudioEngineTone {
    * @param {number} frequency - The element's frequency (Hz)
    */
   async playObservationTone(frequency = 144) {
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     await this.initialize();
 
     // Ensure frequency is valid
-    const freq = Math.max(20, Math.min(20000, parseFloat(frequency) || 144));
+    const freq = window.latticeHz(Math.max(20, Math.min(20000, parseFloat(frequency) || 144)));
 
     // Create a rich, bell-like FMSynth to avoid the flat "error beep" of a pure sine wave,
     // - Gentle attack (avoid zero-crossing clicks)

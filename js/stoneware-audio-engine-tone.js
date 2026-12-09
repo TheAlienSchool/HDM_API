@@ -1,14 +1,17 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * Stoneware Builder Audio Engine — Tone.js Edition
  * ═══════════════════════════════════════════════════════════════
  * 
  * Consciousness crystallization through harmonic piece assembly.
  * Element-based tones: Stewardship, Communion, Legacy, Bloom
  * 
- * Stewardship (396Hz):  Care for continuation
- * Communion (528Hz):    Unity without merger
- * Legacy (639Hz):       Generation received from generation
- * Bloom (432/648/864):  All capacities illuminated in harmony
+ * Stewardship (360Hz):      Care for continuation          (was 396)
+ * Communion (576/864Hz):   Unity without merger           (was 528/792)
+ * Legacy (648/864Hz):      Generation received from generation (was 639/852)
+ * Bloom (432/648/864):     All capacities illuminated in harmony
+ * Bloom chord 360→432→576→648 :: each piece's fundamental, in order
  */
 
 class StonewareAudioEngineTone {
@@ -20,14 +23,14 @@ class StonewareAudioEngineTone {
         this.PIECES = {
             stewardship: {
                 name: 'Stewardship',
-                freq: 396,
+                freq: 360,
                 type: 'sine',
                 duration: 1.3,
                 gain: 0.2
             },
             communion: {
                 name: 'Communion',
-                frequencies: [528, 792],  // 528 + hidden 792
+                frequencies: [576, 864],  // 576 + hidden 864
                 types: ['triangle', 'sine'],
                 durations: [1.4, 0.8],
                 gains: [0.2, 0.07],
@@ -35,7 +38,7 @@ class StonewareAudioEngineTone {
             },
             legacy: {
                 name: 'Legacy',
-                frequencies: [639, 852],
+                frequencies: [648, 864],
                 types: ['sine', 'sine'],
                 durations: [1.6, 1.0],
                 gains: [0.2, 0.06],
@@ -51,7 +54,7 @@ class StonewareAudioEngineTone {
         };
 
         // Bloom chord (polyphonic crystallization)
-        this.BLOOM_CHORD = [396, 432, 528, 639];
+        this.BLOOM_CHORD = [360, 432, 576, 648];
 
         // Master output
         this.masterGain = null;
@@ -85,6 +88,7 @@ class StonewareAudioEngineTone {
      */
     async playTone(frequency, type = 'sine', duration = 1.0, gain = 0.2) {
         if (!this.soundEnabled) return;
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
         await this.initialize();
 
         const synth = new Tone.Synth({
@@ -155,10 +159,11 @@ class StonewareAudioEngineTone {
 
     /**
      * Trigger full bloom crystallization (polyphonic chord cascade)
-     * 396→432→528→639 over 560ms with 140ms spacing
+     * 360→432→576→648 over 560ms with 140ms spacing
      */
     async triggerBloom() {
         if (!this.soundEnabled) return;
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
         await this.initialize();
 
         const bloomNotes = this.BLOOM_CHORD;

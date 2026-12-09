@@ -469,10 +469,11 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
     // Math: G4 (Precise, clear)
     // Science: C5 (High, verified)
     const modeData = {
-      'poetry': { note: 'C4', color: 'rgba(196, 98, 45, 0.05)', pan: -0.5 },
-      'myth': { note: 'D4', color: 'rgba(201, 168, 76, 0.05)', pan: -0.2 },
-      'math': { note: 'G4', color: 'rgba(100, 150, 200, 0.05)', pan: 0.2 },
-      'empiricism': { note: 'C5', color: 'rgba(150, 150, 150, 0.05)', pan: 0.5 }
+      // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md :: C · D · G · C → 288 · 324 · 432 · 576
+      'poetry': { note: 288, color: 'rgba(196, 98, 45, 0.05)', pan: -0.5 },
+      'myth': { note: 324, color: 'rgba(201, 168, 76, 0.05)', pan: -0.2 },
+      'math': { note: 432, color: 'rgba(100, 150, 200, 0.05)', pan: 0.2 },
+      'empiricism': { note: 576, color: 'rgba(150, 150, 150, 0.05)', pan: 0.5 }
     };
 
     async function initAudio() {
@@ -504,6 +505,7 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
         glow.style.background = `radial-gradient(circle, ${data.color} 0%, rgba(10,8,6,1) 60%)`;
         panner.pan.rampTo(data.pan, 0.5);
         
+        if ((window.HDMComfort && window.HDMComfort.quiet)) return;
         activeNote = data.note;
         synth.triggerAttack(activeNote);
       });

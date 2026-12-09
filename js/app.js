@@ -150,6 +150,18 @@ if (!window._hdmTransientListeners) {
 }
 
 
+// ── HIA COMFORT LAYER :: load js/comfort.js beside this file, once ──
+(function () {
+    if (window.HDMComfort || window.__hdmComfortLoading) return;
+    window.__hdmComfortLoading = true;
+    var me = document.currentScript && document.currentScript.src;
+    ['comfort.js', 'sonic-field.js'].forEach(function (file) {
+        var s = document.createElement('script');
+        s.src = me ? me.replace(/app\.js(\?.*)?$/, file) : '/js/' + file;
+        (document.head || document.documentElement).appendChild(s);
+    });
+})();
+
 class EcosystemApp {
     constructor() {
         this.audioCtx = null;
@@ -165,7 +177,8 @@ class EcosystemApp {
         this.mouseY = window.innerHeight / 2;
 
         this.initPjax();
-        this.initSupabase();
+        // The database client (~100 KB) loads only on pages that carry the Honest Framing System
+        if (window.HonestFramingSystem) this.initSupabase();
         this.injectMagnetStyles();
         console.log(":: Ecosystem Root Initialized");
 
@@ -356,10 +369,12 @@ class EcosystemApp {
         console.log(":: Semantic Acoustic Chamber Active");
         this.bindGlobalSonics();
         this.tuneAcousticChamber();
+        if (window.HIASonic) window.HIASonic.attach(this);
     }
 
     tuneAcousticChamber() {
         if (!this.toneReady || !this.hoverChime) return;
+        if (window.HIASonic) { window.HIASonic.retune(); return; }
 
         const path = window.location.pathname.toLowerCase();
         let targetFreq = 288; // Default Root Octave
@@ -394,29 +409,44 @@ class EcosystemApp {
 
         const INTERACTIVES = 'a, button, input, select, [role="button"], .explorer-card, .equation-block, .cycler-btn, .audio-trigger, .control-btn, .lens-select, .resonance-link';
 
-        // Global Event Delegation natively supports PJAX page swaps
-        document.body.addEventListener('mouseover', (e) => {
-            if (e.target.closest(INTERACTIVES)) {
-                const currentFreq = this.hoverChime ? this.hoverChime.frequency.value : 288;
-                if (this.hoverChime) this.hoverChime.triggerAttackRelease(currentFreq, "4n");
+        // Bound through the untracked original: app.js purges ordinary body listeners
+        // on every page swap, which silenced these after the first navigation.
+        const bind = (type, fn) => (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(document.body, type, fn);
+        const quiet = () => !!(window.HDMComfort && window.HDMComfort.quiet);
+
+        bind('mouseover', (e) => {
+            const hit = e.target.closest(INTERACTIVES);
+            if (hit) {
+                // Position becomes pitch: left to right climbs the movement's pentatonic scale
+                if (this.hoverChime && !quiet() && (!window.HIASonic || window.HIASonic.allowHover())) {
+                    const f = window.HIASonic ? window.HIASonic.hoverHz(hit) : (this.hoverChime.frequency.value || 288);
+                    try { this.hoverChime.triggerAttackRelease(f, "4n"); } catch (err) {}
+                }
                 if (this.globalFilterLFO) this.globalFilterLFO.max = 500;
                 if (this.globalDrone) this.globalDrone.volume.rampTo(-30, 0.5);
             }
         });
 
-        document.body.addEventListener('mouseout', (e) => {
+        bind('mouseout', (e) => {
             if (e.target.closest(INTERACTIVES)) {
                 if (this.globalFilterLFO) this.globalFilterLFO.max = 300;
                 if (this.globalDrone) this.globalDrone.volume.rampTo(-34, 2);
             }
         });
 
-        document.body.addEventListener('mousedown', (e) => {
-            if (e.target.closest(INTERACTIVES)) {
-                if (this.navPing) this.navPing.triggerAttackRelease("C2", "8n");
+        bind('mousedown', (e) => {
+            const hit = e.target.closest(INTERACTIVES);
+            if (hit) {
+                // A link pings the root of the movement it opens: you hear where you are going
+                if (this.navPing && !quiet()) {
+                    const f = window.HIASonic ? window.HIASonic.pingHz(hit) : "C2";
+                    try { this.navPing.triggerAttackRelease(f, "8n"); } catch (err) {}
+                }
                 if (this.globalFilter) {
-                    this.globalFilter.frequency.rampTo(800, 0.1);
-                    setTimeout(() => this.globalFilter.frequency.rampTo(200, 2), 100);
+                    // Pages that load their own Tone.js can leave this filter on a
+                    // context with no valid range; the click still works without the sweep.
+                    try { this.globalFilter.frequency.rampTo(800, 0.1); } catch (err) {}
+                    setTimeout(() => { try { this.globalFilter.frequency.rampTo(200, 2); } catch (err) {} }, 100);
                 }
             }
         });
@@ -425,7 +455,8 @@ class EcosystemApp {
         let sliderTimeout;
 
         // Dynamically bind to ALL functional sliders across the HIA
-        document.body.addEventListener('input', (e) => {
+        let lastGolden = false;
+        bind('input', (e) => {
             if (e.target.matches('input[type="range"]')) {
                 if (!this.sliderSweepSynth) return;
 
@@ -435,8 +466,15 @@ class EcosystemApp {
                 let percent = (val - min) / (max - min);
                 if (isNaN(percent)) percent = 0.5;
 
-                // Map 0-1 spatially across the double harmonic octave (144Hz - 576Hz)
-                const hz = 144 + (percent * (576 - 144));
+                // Map 0-1 across two octaves of the lattice (144 Hz - 576 Hz), stepping by scale degree
+                const hz = window.HIASonic ? window.HIASonic.sliderHz(percent) : 144 + (percent * (576 - 144));
+
+                // The golden point sings: crossing 61.8% sounds the movement root × φ
+                const golden = Math.abs(percent - 0.618) < 0.012;
+                if (golden && !lastGolden && this.hoverChime && window.HIASonic && !quiet()) {
+                    try { this.hoverChime.triggerAttackRelease(window.HIASonic.goldenHz(), "2n"); } catch (err) {}
+                }
+                lastGolden = golden;
 
                 // Smoothly modulate pitch as the slider is dragged
                 this.sliderSweepSynth.frequency.rampTo(hz, 0.05);
@@ -767,7 +805,7 @@ class EcosystemApp {
         const headNodes = Array.from(doc.head.children);
 
         Array.from(document.head.querySelectorAll('style, link[rel="stylesheet"]')).forEach(el => {
-            if (el.id === 'ping-radar-style' || el.id === 'magnetic-personalities-global') return;
+            if (el.id === 'ping-radar-style' || el.id === 'magnetic-personalities-global' || el.id === 'hdm-comfort-css' || el.id === 'hdm-comfort-font') return;
             if (el.href && el.href.includes("fonts")) return;
             el.remove();
         });
@@ -781,7 +819,8 @@ class EcosystemApp {
         });
 
         // Load external head scripts in order
-        const headScripts = headNodes.filter(n => n.tagName === 'SCRIPT' && n.src);
+        const isToneLib = src => /\/tone(\.min)?\.js(\?|$)/i.test(src || '');
+        const headScripts = headNodes.filter(n => n.tagName === 'SCRIPT' && n.src && !(isToneLib(n.src) && window.Tone));
         await Promise.all(headScripts.map(scriptNode => {
             const alreadyLoaded = Array.from(document.querySelectorAll('script[src]'))
                 .some(el => el.src === scriptNode.src);
@@ -799,7 +838,9 @@ class EcosystemApp {
         document.body.className = doc.body.className;
         
         // Synced doc body/html classes, explicitly clearing Lenis locks
+        const comfortClasses = Array.from(document.documentElement.classList).filter(c => /^c-/.test(c));
         document.documentElement.className = doc.documentElement.className || '';
+        comfortClasses.forEach(c => document.documentElement.classList.add(c));
         document.documentElement.style.cssText = doc.documentElement.style.cssText || '';
         
         document.body.classList.remove('lenis', 'lenis-stopped', 'lenis-scrolling');
@@ -855,8 +896,10 @@ class EcosystemApp {
                     .forEach(r => { if (r.initiatorType === 'script') loaded.add(fileOf(r.name)); });
                 document.querySelectorAll('script[src]').forEach(el => loaded.add(fileOf(el.src)));
                 const wanted = fileOf(oldScript.src);
-                let alreadyLoaded = false;
-                if (loaded.has(wanted)) {
+                // Every Tone.js copy (local or CDN) is one library: a second copy would
+                // split the sound into two audio engines that cannot hear each other.
+                let alreadyLoaded = !!(window.Tone && /\/tone(\.min)?\.js$/i.test(wanted));
+                if (!alreadyLoaded && loaded.has(wanted)) {
                     // Skip a repeat only when running the file again would throw anyway
                     // (top-level class/const/let). Page-init scripts still re-run per visit.
                     try {
@@ -908,7 +951,9 @@ class EcosystemApp {
         document.dispatchEvent(new Event("hdm:page-loaded"));
         this.tuneAcousticChamber();
 
-        if (window.HonestFramingSystem && this.supabase) {
+        if (window.HonestFramingSystem && !this.supabase) {
+            this.initSupabase();
+        } else if (window.HonestFramingSystem && this.supabase) {
             window.HonestFramingSystem.initialize(this.supabase);
             window.HonestFramingSystem.scanAndBind();
         }
@@ -1778,7 +1823,7 @@ class EcosystemApp {
             const dz = document.createElement('div');
             dz.id = 'artifact-dropzone';
             dz.innerHTML = `
-                <div class="artifact-crucible" style="cursor: pointer;">
+                <div class="artifact-crucible" role="button" tabindex="0" style="cursor: pointer;">
                   <div class="artifact-text">Draw the MåGNET</div>
                   <div class="artifact-subtext" id="artifact-status">AWAITING ARTIFACT<br><span style="font-size: 8px; opacity: 0.6; letter-spacing: 0.1em; display: block; margin-top: 8px;">⟨ OR TAP TO CHOOSE FILE ⟩</span></div>
                 </div>

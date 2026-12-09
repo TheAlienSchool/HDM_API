@@ -1,0 +1,1235 @@
+{
+  "meta": {
+    "generated": "2026-12-09",
+    "by": "tools/glossary/build-graph.mjs",
+    "counts": {
+      "movement": 4,
+      "register": 4,
+      "instrument": 32,
+      "term": 63,
+      "variable": 5,
+      "edges": 98
+    }
+  },
+  "nodes": [
+    {
+      "id": "move:notice",
+      "type": "movement",
+      "label": "Notice",
+      "register": "felt",
+      "hz": 144
+    },
+    {
+      "id": "move:name",
+      "type": "movement",
+      "label": "Name",
+      "register": "named",
+      "hz": 180
+    },
+    {
+      "id": "move:measure",
+      "type": "movement",
+      "label": "Measure",
+      "register": "measured",
+      "hz": 216
+    },
+    {
+      "id": "move:live",
+      "type": "movement",
+      "label": "Live",
+      "register": "lived",
+      "hz": 288
+    },
+    {
+      "id": "register:felt",
+      "type": "register",
+      "label": "I · Felt"
+    },
+    {
+      "id": "register:named",
+      "type": "register",
+      "label": "II · Named"
+    },
+    {
+      "id": "register:measured",
+      "type": "register",
+      "label": "III · Measured"
+    },
+    {
+      "id": "register:lived",
+      "type": "register",
+      "label": "IV · Lived"
+    },
+    {
+      "id": "inst:explorers/becoming-an-action-figure.html",
+      "type": "instrument",
+      "label": "Becoming an Åction Figure",
+      "href": "explorers/becoming-an-action-figure.html",
+      "kind": "Read · Touch · Keep",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:explorers/visceral-resonance-field.html",
+      "type": "instrument",
+      "label": "The Visceral Resonance Field",
+      "href": "explorers/visceral-resonance-field.html",
+      "kind": "Read",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:explorers/ping-tm-course-v4.html",
+      "type": "instrument",
+      "label": "PING™: An Introductory Course",
+      "href": "explorers/ping-tm-course-v4.html",
+      "kind": "Read · Keep",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:index.html#pause-card",
+      "type": "instrument",
+      "label": "The Hub’s Hand Instruments",
+      "href": "index.html#pause-card",
+      "kind": "Touch · Listen",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:explorers/magnet-theater.html",
+      "type": "instrument",
+      "label": "Magnetism Theater",
+      "href": "explorers/magnet-theater.html",
+      "kind": "Touch",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:explorers/conscious-pause-timeline.html",
+      "type": "instrument",
+      "label": "Conscious Pause Timeline",
+      "href": "explorers/conscious-pause-timeline.html",
+      "kind": "Touch · Keep",
+      "movement": "notice"
+    },
+    {
+      "id": "inst:explorers/pain-creates-stories.html",
+      "type": "instrument",
+      "label": "Pain Creates Stories",
+      "href": "explorers/pain-creates-stories.html",
+      "kind": "Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:vault/HDM_Silent_Treatment/index.html",
+      "type": "instrument",
+      "label": "The Silent Treatment",
+      "href": "vault/HDM_Silent_Treatment/index.html",
+      "kind": "Read · Listen",
+      "movement": "name"
+    },
+    {
+      "id": "inst:resonance-library.html",
+      "type": "instrument",
+      "label": "The Resonance Library",
+      "href": "resonance-library.html",
+      "kind": "Touch · Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:explorers/atmospheric-records.html",
+      "type": "instrument",
+      "label": "Atmospheric Records",
+      "href": "explorers/atmospheric-records.html",
+      "kind": "Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:explorers/sovereign-modes.html",
+      "type": "instrument",
+      "label": "The Sovereign Modes",
+      "href": "explorers/sovereign-modes.html",
+      "kind": "Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:explorers/twelve-faces.html",
+      "type": "instrument",
+      "label": "The 12 Faces",
+      "href": "explorers/twelve-faces.html",
+      "kind": "Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:explorers/euclidiating-in-finity.html",
+      "type": "instrument",
+      "label": "How to Euclidiate in Finity",
+      "href": "explorers/euclidiating-in-finity.html",
+      "kind": "Read",
+      "movement": "name"
+    },
+    {
+      "id": "inst:exploratorium-v4.html",
+      "type": "instrument",
+      "label": "The Exploratorium",
+      "href": "exploratorium-v4.html",
+      "kind": "Read · Touch · Keep",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:phase-state-laboratory.html",
+      "type": "instrument",
+      "label": "The Phase-State Observatory",
+      "href": "phase-state-laboratory.html",
+      "kind": "Read · Touch",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/dodecahedron-explorer.html",
+      "type": "instrument",
+      "label": "The Dodecahedron Explorer",
+      "href": "explorers/dodecahedron-explorer.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/phi-explorer.html",
+      "type": "instrument",
+      "label": "The φ Ocean",
+      "href": "explorers/phi-explorer.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/platonic-solids-lab.html",
+      "type": "instrument",
+      "label": "The Transformation Lyre",
+      "href": "explorers/platonic-solids-lab.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/dejong-attractor-explorer.html",
+      "type": "instrument",
+      "label": "The De Jong Attractor",
+      "href": "explorers/dejong-attractor-explorer.html",
+      "kind": "Touch",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/laboratory.html",
+      "type": "instrument",
+      "label": "The Resonance Laboratory",
+      "href": "explorers/laboratory.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/frequency-resonance-mandala.html",
+      "type": "instrument",
+      "label": "The Frequency Resonance Mandala",
+      "href": "explorers/frequency-resonance-mandala.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/fractal-insights-explorer.html",
+      "type": "instrument",
+      "label": "The Fractal Insights Explorer",
+      "href": "explorers/fractal-insights-explorer.html",
+      "kind": "Touch · Listen",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/disengendered-mathematics.html",
+      "type": "instrument",
+      "label": "Disengendered Mathematics",
+      "href": "explorers/disengendered-mathematics.html",
+      "kind": "Read",
+      "movement": "measure"
+    },
+    {
+      "id": "inst:explorers/bloom-explorer.html",
+      "type": "instrument",
+      "label": "BLOOM: An Inner Game",
+      "href": "explorers/bloom-explorer.html",
+      "kind": "Touch · Keep",
+      "movement": "live"
+    },
+    {
+      "id": "inst:dodecahedral-capstones.html",
+      "type": "instrument",
+      "label": "Dodecahedral Capstones",
+      "href": "dodecahedral-capstones.html",
+      "kind": "Read · Touch",
+      "movement": "live"
+    },
+    {
+      "id": "inst:explorers/stoneware-builder.html",
+      "type": "instrument",
+      "label": "The Stoneware Builder",
+      "href": "explorers/stoneware-builder.html",
+      "kind": "Touch · Keep",
+      "movement": "live"
+    },
+    {
+      "id": "inst:explorers/time-is-a-bloom.html",
+      "type": "instrument",
+      "label": "Time is a Bloom",
+      "href": "explorers/time-is-a-bloom.html",
+      "kind": "Read",
+      "movement": "live"
+    },
+    {
+      "id": "inst:the-crossover.html",
+      "type": "instrument",
+      "label": "Two Portals, One Field",
+      "href": "the-crossover.html",
+      "kind": "Read",
+      "movement": "live"
+    },
+    {
+      "id": "inst:explorers/architecture-of-resonance.html",
+      "type": "instrument",
+      "label": "The Martian Stone Fruit Crumble",
+      "href": "explorers/architecture-of-resonance.html",
+      "kind": "Read · Touch · Listen",
+      "movement": "live"
+    },
+    {
+      "id": "inst:index.html",
+      "type": "instrument",
+      "label": "DODECA-FIELD",
+      "href": "index.html",
+      "kind": "Play · Two players",
+      "movement": "live"
+    },
+    {
+      "id": "inst:explorers/architecture-of-resonance.html#marstastic",
+      "type": "instrument",
+      "label": "Marstastic Mode",
+      "href": "explorers/architecture-of-resonance.html#marstastic",
+      "kind": "Play · Listen · Mars ’27",
+      "movement": "live"
+    },
+    {
+      "id": "inst:explorers/phi-mirror.html",
+      "type": "instrument",
+      "label": "Chamber 09 · The φ Mirror",
+      "href": "explorers/phi-mirror.html",
+      "kind": "Held in trust",
+      "movement": "live"
+    },
+    {
+      "id": "term:organizational-orrery",
+      "type": "term",
+      "label": "Organizational Orrery",
+      "category": "CONCEPT"
+    },
+    {
+      "id": "term:tas",
+      "type": "term",
+      "label": "tÅs",
+      "category": "front-door"
+    },
+    {
+      "id": "term:creative-intelligence",
+      "type": "term",
+      "label": "Creative Intelligence",
+      "category": "front-door"
+    },
+    {
+      "id": "term:creative-maverick",
+      "type": "term",
+      "label": "Creative Maverick",
+      "category": "audience"
+    },
+    {
+      "id": "term:scholar",
+      "type": "term",
+      "label": "Scholar",
+      "category": "front-door"
+    },
+    {
+      "id": "term:guide",
+      "type": "term",
+      "label": "Guide",
+      "category": "methodology"
+    },
+    {
+      "id": "term:reflationary-lab",
+      "type": "term",
+      "label": "Reflationary Lab",
+      "category": "methodology"
+    },
+    {
+      "id": "term:reflectionary",
+      "type": "term",
+      "label": "Reflectionary",
+      "category": "methodology"
+    },
+    {
+      "id": "term:school-of-thought-in-formation",
+      "type": "term",
+      "label": "School of Thought in Formation",
+      "category": "methodology"
+    },
+    {
+      "id": "term:field-notes",
+      "type": "term",
+      "label": "Field Notes",
+      "category": "archive"
+    },
+    {
+      "id": "term:proof-of-field",
+      "type": "term",
+      "label": "Proof of Field",
+      "category": "archive"
+    },
+    {
+      "id": "term:vesselverse-editorial-protocol",
+      "type": "term",
+      "label": "VesselVerse Editorial Protocol",
+      "category": "editorial"
+    },
+    {
+      "id": "term:elevation-codex",
+      "type": "term",
+      "label": "Elevation Codex",
+      "category": "methodology"
+    },
+    {
+      "id": "term:elevation-move",
+      "type": "term",
+      "label": "Elevation Move",
+      "category": "methodology"
+    },
+    {
+      "id": "term:permission-structure",
+      "type": "term",
+      "label": "Permission Structure",
+      "category": "methodology"
+    },
+    {
+      "id": "term:metaphor-interrupt",
+      "type": "term",
+      "label": "Metaphor Interrupt",
+      "category": "methodology"
+    },
+    {
+      "id": "term:somatic-tether",
+      "type": "term",
+      "label": "Somatic Tether",
+      "category": "methodology"
+    },
+    {
+      "id": "term:steeping-as-time-design",
+      "type": "term",
+      "label": "Steeping as Time Design",
+      "category": "methodology"
+    },
+    {
+      "id": "term:patience-procrastination-steeping",
+      "type": "term",
+      "label": "Patience × Procrastination = Steeping",
+      "category": "equation"
+    },
+    {
+      "id": "term:time-at-temperature",
+      "type": "term",
+      "label": "Time at Temperature",
+      "category": "equation"
+    },
+    {
+      "id": "term:arc-angle-change",
+      "type": "term",
+      "label": "The arc is the angle of change.",
+      "category": "principle"
+    },
+    {
+      "id": "term:original-frequency",
+      "type": "term",
+      "label": "Original Frequency",
+      "category": "principle"
+    },
+    {
+      "id": "term:edge-point-scholar",
+      "type": "term",
+      "label": "Edge-Point Scholar",
+      "category": "audience"
+    },
+    {
+      "id": "term:magnet",
+      "type": "term",
+      "label": "MaGNET",
+      "category": "navigation"
+    },
+    {
+      "id": "term:creative-awareness",
+      "type": "term",
+      "label": "Creative Awareness",
+      "category": "systems"
+    },
+    {
+      "id": "term:creative-responsibility",
+      "type": "term",
+      "label": "Creative Responsibility",
+      "category": "systems"
+    },
+    {
+      "id": "term:creative-intelligence-system-property",
+      "type": "term",
+      "label": "Creative Intelligence as a System Property",
+      "category": "systems"
+    },
+    {
+      "id": "term:workshop-ceiling",
+      "type": "term",
+      "label": "Workshop Ceiling",
+      "category": "systems"
+    },
+    {
+      "id": "term:phi-level-threads",
+      "type": "term",
+      "label": "Phi-Level Threads",
+      "category": "proof"
+    },
+    {
+      "id": "term:alienation-as-creative-intelligence",
+      "type": "term",
+      "label": "Alienation as Creative Intelligence",
+      "category": "proof"
+    },
+    {
+      "id": "term:economy-of-energy",
+      "type": "term",
+      "label": "Economy of Energy",
+      "category": "proof"
+    },
+    {
+      "id": "term:openness-as-creative-velocity",
+      "type": "term",
+      "label": "Openness as Creative Velocity",
+      "category": "proof"
+    },
+    {
+      "id": "term:generational-healing",
+      "type": "term",
+      "label": "Generational Healing as North Star",
+      "category": "proof"
+    },
+    {
+      "id": "term:place-as-active-collaborator",
+      "type": "term",
+      "label": "Place as Active Collaborator",
+      "category": "proof"
+    },
+    {
+      "id": "term:steeping-cup",
+      "type": "term",
+      "label": "The Steeping Cup",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:mirror-ball",
+      "type": "term",
+      "label": "The Mirror Ball",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:origami",
+      "type": "term",
+      "label": "Origami",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:sand-mandala",
+      "type": "term",
+      "label": "The Sand Mandala",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:the-archer",
+      "type": "term",
+      "label": "The Archer",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:bonsai",
+      "type": "term",
+      "label": "Bonsai",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:canvas-of-life",
+      "type": "term",
+      "label": "The Canvas of Life",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:ocean-of-thought",
+      "type": "term",
+      "label": "The Ocean of Thought",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:life-as-dojo",
+      "type": "term",
+      "label": "Life as Dojo",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:dual-vortex",
+      "type": "term",
+      "label": "The Dual Vortex",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:mapping-your-mosaic",
+      "type": "term",
+      "label": "Mapping Your Mosaic",
+      "category": "metaphor"
+    },
+    {
+      "id": "term:symbol-a-ring",
+      "type": "term",
+      "label": "Å",
+      "category": "symbol"
+    },
+    {
+      "id": "term:symbol-i-diaeresis",
+      "type": "term",
+      "label": "ï",
+      "category": "symbol"
+    },
+    {
+      "id": "term:symbol-oo",
+      "type": "term",
+      "label": "õÖ",
+      "category": "symbol"
+    },
+    {
+      "id": "term:calvin-mode",
+      "type": "term",
+      "label": "New here? Start simple.",
+      "category": "navigation"
+    },
+    {
+      "id": "term:unused-capacity-question",
+      "type": "term",
+      "label": "The Unused Capacity Question",
+      "category": "provocation"
+    },
+    {
+      "id": "term:kza",
+      "type": "term",
+      "label": "KzA",
+      "category": "front-door"
+    },
+    {
+      "id": "term:daily-rhythm-question",
+      "type": "term",
+      "label": "The Daily Rhythm Question",
+      "category": "provocation"
+    },
+    {
+      "id": "term:oku-ib",
+      "type": "term",
+      "label": "OKU-I.b",
+      "category": "methodology"
+    },
+    {
+      "id": "term:grok",
+      "type": "term",
+      "label": "GROK",
+      "category": "methodology"
+    },
+    {
+      "id": "term:groking",
+      "type": "term",
+      "label": "GROKING",
+      "category": "methodology"
+    },
+    {
+      "id": "term:twin-flames-of-expression",
+      "type": "term",
+      "label": "Twin Flames of Expression",
+      "category": "principle"
+    },
+    {
+      "id": "term:bora-basketry",
+      "type": "term",
+      "label": "Bora Basketry",
+      "category": "lineage"
+    },
+    {
+      "id": "term:sekala-niskala",
+      "type": "term",
+      "label": "Sekala / Niskala",
+      "category": "lineage"
+    },
+    {
+      "id": "term:tri-hita-karana",
+      "type": "term",
+      "label": "Tri Hita Karana",
+      "category": "lineage"
+    },
+    {
+      "id": "term:i-ching",
+      "type": "term",
+      "label": "I Ching",
+      "category": "lineage"
+    },
+    {
+      "id": "term:gene-key-27",
+      "type": "term",
+      "label": "Gene Key 27",
+      "category": "lineage"
+    },
+    {
+      "id": "term:amuchma",
+      "type": "term",
+      "label": "AMUCHMA",
+      "category": "lineage"
+    },
+    {
+      "id": "term:union",
+      "type": "term",
+      "label": "UNION",
+      "category": "principle"
+    },
+    {
+      "id": "term:crystal-silo-effect",
+      "type": "variable",
+      "label": "Crystal Silo Effect",
+      "status": "seed",
+      "door": "memeticist",
+      "movement": "name",
+      "seed_order": 1
+    },
+    {
+      "id": "term:trust-velocity",
+      "type": "variable",
+      "label": "Trust Velocity",
+      "status": "seed",
+      "door": "modeler",
+      "movement": "measure",
+      "seed_order": 2
+    },
+    {
+      "id": "term:surface-tension",
+      "type": "variable",
+      "label": "Surface Tension",
+      "status": "seed",
+      "door": "practitioner",
+      "movement": "notice",
+      "seed_order": 3
+    },
+    {
+      "id": "term:creative-resonance",
+      "type": "variable",
+      "label": "Creative Resonance",
+      "status": "seed",
+      "door": "shared-room",
+      "movement": "live",
+      "seed_order": 4
+    },
+    {
+      "id": "term:center-point-awareness",
+      "type": "variable",
+      "label": "Center Point Awareness",
+      "status": "seed",
+      "door": "shared-room",
+      "movement": "notice",
+      "seed_order": 5
+    }
+  ],
+  "edges": [
+    {
+      "from": "register:felt",
+      "to": "move:notice",
+      "kind": "lives-in"
+    },
+    {
+      "from": "register:named",
+      "to": "move:name",
+      "kind": "lives-in"
+    },
+    {
+      "from": "register:measured",
+      "to": "move:measure",
+      "kind": "lives-in"
+    },
+    {
+      "from": "register:lived",
+      "to": "move:live",
+      "kind": "lives-in"
+    },
+    {
+      "from": "register:felt",
+      "to": "register:named",
+      "kind": "spiral"
+    },
+    {
+      "from": "register:named",
+      "to": "register:measured",
+      "kind": "spiral"
+    },
+    {
+      "from": "register:measured",
+      "to": "register:lived",
+      "kind": "spiral"
+    },
+    {
+      "from": "register:lived",
+      "to": "register:felt",
+      "kind": "opens-next"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:explorers/becoming-an-action-figure.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:explorers/visceral-resonance-field.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:explorers/ping-tm-course-v4.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:index.html#pause-card",
+      "kind": "holds"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:explorers/magnet-theater.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:notice",
+      "to": "inst:explorers/conscious-pause-timeline.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:explorers/pain-creates-stories.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:vault/HDM_Silent_Treatment/index.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:resonance-library.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:explorers/atmospheric-records.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:explorers/sovereign-modes.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:explorers/twelve-faces.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:name",
+      "to": "inst:explorers/euclidiating-in-finity.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:exploratorium-v4.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:phase-state-laboratory.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/dodecahedron-explorer.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/phi-explorer.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/platonic-solids-lab.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/dejong-attractor-explorer.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/laboratory.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/frequency-resonance-mandala.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/fractal-insights-explorer.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:measure",
+      "to": "inst:explorers/disengendered-mathematics.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/bloom-explorer.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:dodecahedral-capstones.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/stoneware-builder.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/time-is-a-bloom.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:the-crossover.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/architecture-of-resonance.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:index.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/architecture-of-resonance.html#marstastic",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/visceral-resonance-field.html",
+      "kind": "holds"
+    },
+    {
+      "from": "move:live",
+      "to": "inst:explorers/phi-mirror.html",
+      "kind": "holds"
+    },
+    {
+      "from": "term:crystal-silo-effect",
+      "to": "move:name",
+      "kind": "enters-through"
+    },
+    {
+      "from": "term:trust-velocity",
+      "to": "move:measure",
+      "kind": "enters-through"
+    },
+    {
+      "from": "term:surface-tension",
+      "to": "move:notice",
+      "kind": "enters-through"
+    },
+    {
+      "from": "term:creative-resonance",
+      "to": "move:live",
+      "kind": "enters-through"
+    },
+    {
+      "from": "term:center-point-awareness",
+      "to": "move:notice",
+      "kind": "enters-through"
+    },
+    {
+      "from": "term:crystal-silo-effect",
+      "to": "inst:explorers/pain-creates-stories.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:crystal-silo-effect",
+      "to": "inst:vault/HDM_Silent_Treatment/index.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:crystal-silo-effect",
+      "to": "term:surface-tension",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:crystal-silo-effect",
+      "to": "term:center-point-awareness",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:trust-velocity",
+      "to": "term:surface-tension",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:trust-velocity",
+      "to": "term:organizational-orrery",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:surface-tension",
+      "to": "inst:explorers/becoming-an-action-figure.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:surface-tension",
+      "to": "inst:vault/HDM_Silent_Treatment/index.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:surface-tension",
+      "to": "term:crystal-silo-effect",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:surface-tension",
+      "to": "term:trust-velocity",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:creative-resonance",
+      "to": "term:union",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:creative-resonance",
+      "to": "term:center-point-awareness",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:center-point-awareness",
+      "to": "inst:vault/HDM_Silent_Treatment/index.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:center-point-awareness",
+      "to": "inst:explorers/conscious-pause-timeline.html",
+      "kind": "lives-as"
+    },
+    {
+      "from": "term:center-point-awareness",
+      "to": "term:crystal-silo-effect",
+      "kind": "echoes"
+    },
+    {
+      "from": "term:center-point-awareness",
+      "to": "term:creative-resonance",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:bora-basketry",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:original-frequency",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:creative-intelligence",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:sekala-niskala",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:creative-awareness",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:somatic-tether",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:amuchma",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:place-as-active-collaborator",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:twin-flames-of-expression",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:origami",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:tri-hita-karana",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:guide",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:openness-as-creative-velocity",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:i-ching",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:the-archer",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:sand-mandala",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:gene-key-27",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:alienation-as-creative-intelligence",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:dual-vortex",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:union",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:reflectionary",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:mapping-your-mosaic",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:generational-healing",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:steeping-as-time-design",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:economy-of-energy",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:daily-rhythm-question",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:phi-level-threads",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:arc-angle-change",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:permission-structure",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:mirror-ball",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:vesselverse-editorial-protocol",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:time-at-temperature",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:bonsai",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:life-as-dojo",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:field-notes",
+      "kind": "echoes"
+    },
+    {
+      "from": "inst:explorers/bloom-explorer.html",
+      "to": "term:scholar",
+      "kind": "echoes"
+    }
+  ]
+}

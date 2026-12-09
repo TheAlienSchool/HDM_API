@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
   <!-- ── HYPER-SEO METADATA ── -->
-  <meta name="description" content="Interactive somatic explorer mapping the mathematics of becoming an action figure at The Alien School for Creative Thinking.">
-  <meta name="keywords" content="HDM, Human Development Mathematics, The Alien School, Somatic Pattern Recognition, Dodecahedron, Contemplative Gaming, Resonance Library">
-  
+  <meta name="description" content="A Steeping Note and hands-on practice from the HDM Insights Academy. Move through the six facets of Humanity in Action, light the joints of your Åction Figure, and carry an Åction Card into your day.">
+  <meta name="keywords" content="HDM, Human Development Mathematics, The Alien School, Humanity in Action, Action Figure, creative practice, Surface Tension, Steeping Note">
+
   <!-- OpenGraph Social Share -->
   <meta property="og:title" content="Becoming an Action Figure · HDM Steeping Note">
-  <meta property="og:description" content="Interactive somatic explorer mapping the mathematics of becoming an action figure at The Alien School for Creative Thinking.">
+  <meta property="og:description" content="Six facets, six small moves. Light the joints of your Åction Figure and carry an Åction Card into your day.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ping-hdm.netlify.app/explorers/becoming-an-action-figure.html">
   <meta property="og:image" content="https://ping-hdm.netlify.app/assets/og-image.png">
-  
+
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Becoming an Action Figure · HDM Steeping Note",
-    "description": "Interactive somatic explorer mapping the mathematics of becoming an action figure at The Alien School for Creative Thinking.",
+    "description": "Six facets, six small moves. Light the joints of your Åction Figure and carry an Åction Card into your day.",
     "url": "https://ping-hdm.netlify.app/explorers/becoming-an-action-figure.html",
     "provider": {
       "@type": "Organization",
@@ -28,15 +28,9 @@
   }
   </script>
   <!-- ── END HYPER-SEO METADATA ── -->
-  
-  
-  
-  
-  
-  
-  
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Becoming an Action Figure · HDM Steeping Note</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=IM+Fell+English:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -47,98 +41,216 @@
             --sand-dim:     #D8C9B4;
             --terra:        #C4622D;
             --gold:         #C48C50;
+            --gold-bright:  #E5A93B;
             --ink:          #2C2419;
             --ink-light:    #B8A890;
+            --line:         rgba(196, 140, 80, 0.18);
             --font-display: 'Playfair Display', Georgia, serif;
             --font-fell:    'IM Fell English', serif;
             --font-body:    'Inter', sans-serif;
         }
 
+        html { overflow-x: clip; }
         body {
             margin: 0; padding: 0;
             background-color: var(--void);
             color: var(--sand);
             font-family: var(--font-body);
-            display: flex; justify-content: center;
-            overflow-x: hidden; line-height: 1.6;
+            line-height: 1.6;
         }
 
         .ambient-glow {
-            position: fixed; top: 50%; left: 50%;
-            width: 100vw; height: 100vh; transform: translate(-50%, -50%);
-            background: radial-gradient(circle at center, rgba(196, 140, 80, 0.05) 0%, transparent 65%);
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(196, 140, 80, 0.06) 0%, transparent 65%);
             z-index: 0; pointer-events: none;
         }
 
-        .article-container {
-            position: relative; z-index: 1;
-            max-width: 720px; width: 100%; padding: 100px 24px;
-        }
+        .article-container { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 100px 24px 60px; }
+        .wide { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
         .note-eyebrow {
-            font-family: var(--font-body); font-size: 11px; font-weight: 600;
-            letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra);
-            margin-bottom: 24px; display: block;
+            font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+            color: var(--terra); margin-bottom: 24px; display: block;
         }
-
         h1 {
-            font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 6vw, 54px);
-            line-height: 1.1; color: var(--sand); margin: 0 0 32px 0;
+            font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 6vw, 56px);
+            line-height: 1.08; color: var(--sand); margin: 0 0 28px;
         }
-
         .sub-deck {
-            font-family: var(--font-fell); font-size: clamp(18px, 3vw, 24px); font-style: italic;
-            color: var(--sand-dim); margin-bottom: 60px; line-height: 1.5;
+            font-family: var(--font-fell); font-size: clamp(19px, 2.6vw, 23px); font-style: italic;
+            color: var(--sand-dim); margin-bottom: 44px; line-height: 1.5;
             border-left: 2px solid var(--gold); padding-left: 20px;
         }
 
-        .article-body { font-family: var(--font-fell); font-size: 19px; line-height: 1.85; color: var(--sand-dim); }
-        .article-body p { margin-bottom: 1.8em; }
-        .article-body h2 {
-            font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 4vw, 32px);
-            color: var(--gold); margin: 60px 0 24px 0; border-bottom: 1px solid rgba(196,140,80,0.15); padding-bottom: 12px;
+        /* How this note works */
+        .howto {
+            display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: baseline;
+            padding: 22px 24px; margin: 0 0 56px; border: 1px solid var(--line); border-radius: 6px;
+            background: rgba(30, 22, 16, 0.45);
         }
+        .howto dt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); }
+        .howto dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sand-dim); }
+        .kind { display: inline-block; padding: 2px 8px; margin-right: 4px; border: 1px solid rgba(240,230,210,0.2); border-radius: 3px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); }
 
+        .article-body { font-family: var(--font-fell); font-size: 19.5px; line-height: 1.85; color: var(--sand-dim); }
+        .article-body p { margin: 0 0 1.6em; }
+        .article-body h2, .facet h2 {
+            font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 4vw, 34px);
+            color: var(--gold); margin: 64px 0 22px; line-height: 1.2;
+        }
         .article-body strong { color: var(--gold); font-weight: normal; }
         .article-body em { color: var(--sand); }
+        .article-body ul { margin: -0.6em 0 1.6em; padding-left: 1.1em; }
+        .article-body li { margin-bottom: 0.4em; }
+        .article-body li::marker { color: var(--terra); }
 
         .pull-quote {
-            margin: 60px 0; padding: 40px; background: rgba(30, 22, 16, 0.4);
+            margin: 56px 0; padding: 40px 32px; background: rgba(30, 22, 16, 0.4);
             border: 1px solid rgba(196, 98, 45, 0.15); font-family: var(--font-display); font-style: italic;
-            font-size: 26px; color: var(--sand); text-align: center; line-height: 1.4; position: relative;
+            font-size: clamp(21px, 3vw, 26px); color: var(--sand); text-align: center; line-height: 1.4; position: relative;
         }
         .pull-quote::before {
-            content: '“'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            content: '\201C'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
             font-family: var(--font-display); font-size: 60px; color: var(--terra); line-height: 1;
             background: var(--void); padding: 0 10px;
         }
         .pull-quote span {
             display: block; font-family: var(--font-body); font-size: 10px; font-style: normal;
-            font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terra); margin-top: 24px;
+            font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terra); margin-top: 22px;
         }
+
+        /* ── THE SIX FACETS :: figure beside practice ── */
+        .facets-intro { max-width: 720px; margin: 0 auto 36px; padding: 0 24px; position: relative; z-index: 1; }
+        .facets-intro h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4.4vw, 38px); color: var(--sand); margin: 0 0 14px; }
+        .facets-intro p { font-family: var(--font-fell); font-size: 19.5px; line-height: 1.8; color: var(--sand-dim); margin: 0; }
+
+        .facets-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; }
+        .figure-dock { position: sticky; top: 32px; }
+        .figure-card { border: 1px solid var(--line); border-radius: 8px; background: rgba(20, 14, 10, 0.78); padding: 20px 18px 16px; backdrop-filter: blur(6px); }
+        .figure-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin: 0 0 6px; }
+        .figure-status { font-family: var(--font-display); font-style: italic; font-size: 16px; color: var(--sand); margin: 0 0 8px; min-height: 1.4em; }
+        #af-svg { display: block; width: 100%; height: auto; max-height: 340px; overflow: visible; }
+        #af-svg .bone { stroke: rgba(240, 230, 210, 0.38); stroke-width: 3; stroke-linecap: round; fill: none; transition: stroke 0.6s ease; }
+        #af-svg .limb { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transform-box: view-box; }
+        #af-svg .joint { fill: #1E1610; stroke: rgba(240, 230, 210, 0.45); stroke-width: 2; transition: fill 0.5s ease, stroke 0.5s ease, filter 0.5s ease; }
+        #af-svg .head { fill: rgba(30, 22, 16, 0.9); }
+        #af-svg .is-lit .joint, #af-svg .joint.is-lit { fill: var(--gold-bright); stroke: var(--gold-bright); filter: drop-shadow(0 0 6px rgba(229, 169, 59, 0.75)); }
+        #af-svg .trail circle { fill: var(--gold-bright); opacity: 0; transition: opacity 0.6s ease; }
+        #af-svg.legacy .trail circle { opacity: 0.5; }
+        #af-svg .ring-glyph { font-family: var(--font-display); font-size: 300px; fill: rgba(229, 169, 59, 0.0); transition: fill 1.2s ease; }
+        #af-svg.whole .ring-glyph { fill: rgba(229, 169, 59, 0.09); }
+        #af-svg.whole .bone { stroke: rgba(229, 169, 59, 0.75); }
+
+        .joint-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+        .joint-list a { display: flex; align-items: center; gap: 8px; padding: 5px 2px; font-size: 12px; color: var(--ink-light); text-decoration: none; border-radius: 3px; }
+        .joint-list a::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(240,230,210,0.45); }
+        .joint-list a.is-lit { color: var(--sand); }
+        .joint-list a.is-lit::before { background: var(--gold-bright); border-color: var(--gold-bright); }
+        .joint-list a:hover { color: var(--sand); }
+
+        .facet { padding: 8px 0 40px; border-top: 1px solid rgba(196, 140, 80, 0.1); scroll-margin-top: 24px; }
+        @media (max-width: 920px) { .facet { scroll-margin-top: 120px; } }
+        .facet:first-child { border-top: 0; }
+        .facet-num { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 40px; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); }
+        .facet h2 { margin-top: 12px; }
+        .facet-body { font-family: var(--font-fell); font-size: 19.5px; line-height: 1.85; color: var(--sand-dim); }
+        .facet-body p { margin: 0 0 1.3em; }
+        .facet-body em { color: var(--sand); }
+        .mode {
+            display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 3px;
+            border: 1px solid rgba(240,230,210,0.16); color: var(--ink-light); text-decoration: none;
+            font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+        }
+        .mode:hover { color: var(--sand); border-color: rgba(240,230,210,0.35); }
+
+        .move {
+            margin: 22px 0 6px; padding: 20px 22px; border: 1px solid rgba(196, 98, 45, 0.28); border-radius: 6px;
+            background: linear-gradient(180deg, rgba(196, 98, 45, 0.07), rgba(196, 98, 45, 0.02));
+        }
+        .move-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+        .move-q { display: block; font-family: var(--font-display); font-size: 19px; line-height: 1.4; color: var(--sand); margin-bottom: 14px; }
+        .move-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .move input[type="text"] {
+            flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 12px 14px; border-radius: 4px;
+            border: 1px solid rgba(240, 230, 210, 0.2); background: rgba(13, 9, 7, 0.7); color: var(--sand);
+            font: 400 16px/1.4 var(--font-body);
+        }
+        .move input[type="text"]::placeholder { color: rgba(184, 168, 144, 0.6); }
+        .move input[type="text"]:focus { border-color: var(--gold); outline: none; }
+        .btn {
+            flex: none; padding: 12px 18px; border-radius: 4px; border: 1px solid var(--gold); background: rgba(196, 140, 80, 0.08);
+            color: var(--sand); font: 600 11px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .btn:hover { background: rgba(196, 140, 80, 0.22); }
+        .btn-quiet { border-color: rgba(240,230,210,0.2); color: var(--ink-light); background: transparent; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .chip {
+            padding: 9px 14px; border-radius: 20px; border: 1px solid rgba(240, 230, 210, 0.2); background: transparent;
+            color: var(--sand-dim); font: 500 14px/1 var(--font-body); cursor: pointer; transition: all 0.2s ease;
+        }
+        .chip:hover { border-color: var(--gold); color: var(--sand); }
+        .chip[aria-pressed="true"] { background: var(--terra); border-color: var(--terra); color: #fff; }
+        .move-says {
+            margin: 14px 0 0; min-height: 1.5em; font-family: var(--font-display); font-style: italic; font-size: 16px;
+            line-height: 1.5; color: var(--sand); padding-left: 12px; border-left: 2px solid transparent; transition: border-color 0.4s ease;
+        }
+        .move-says.is-lit { border-left-color: var(--gold-bright); }
+
+        /* The Åction Card */
+        .card-out {
+            margin: 18px 0 0; padding: 26px 26px 22px; border-radius: 8px; border: 1px solid rgba(229, 169, 59, 0.4);
+            background: radial-gradient(circle at 100% 0%, rgba(229,169,59,0.1), transparent 55%), #17110C;
+            font-family: var(--font-body); color: var(--sand);
+        }
+        .card-out .c-head { display: flex; justify-content: space-between; gap: 12px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin-bottom: 14px; }
+        .card-out dl { margin: 0; display: grid; gap: 10px; }
+        .card-out dt { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-light); }
+        .card-out dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 18px; line-height: 1.35; color: var(--sand); }
+        .card-out dd.empty { font-style: italic; color: rgba(184,168,144,0.65); font-size: 15px; }
+        .card-out .c-quote { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(240,230,210,0.1); font-family: var(--font-display); font-style: italic; font-size: 15px; color: var(--sand-dim); }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
         .equation-block {
-            margin: 60px 0; padding: 32px 40px; background: rgba(30,16,8,0.5);
+            margin: 56px 0; padding: 30px 34px; background: rgba(30,16,8,0.5);
             border: 1px solid rgba(196,140,80,0.18); border-left: 3px solid var(--gold);
-            font-family: var(--font-fell); font-size: clamp(15px, 1.6vw, 17px); color: var(--sand-dim); line-height: 1.8;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            font-family: var(--font-fell); font-size: 18px; color: var(--sand-dim); line-height: 1.8;
         }
-        .equation-label { font-family: var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra); display: block; margin-bottom: 24px; }
-        .equation-expr { font-size: clamp(20px, 2.4vw, 24px); color: var(--gold); letter-spacing: 0.02em; margin-bottom: 20px; display: block; line-height: 1.45; white-space: pre-line; font-style: italic; }
+        .equation-label { font-family: var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra); display: block; margin-bottom: 18px; }
+        .equation-expr { font-size: clamp(21px, 2.6vw, 25px); color: var(--gold); display: block; line-height: 1.45; margin-bottom: 12px; font-style: italic; }
 
-        .back-nav { margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(196, 98, 45, 0.1); text-align: center; }
-        .back-nav a {
-            font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
-            text-transform: uppercase; color: var(--terra); text-decoration: none; transition: color 0.2s; display: inline-block; margin-bottom: 15px;
-        }
-        .back-nav a.btn-advance {
-            font-size: 13px; color: var(--gold); border: 1px solid var(--gold); padding: 12px 24px; border-radius: 4px; background: rgba(196, 140, 80, 0.05);
-        }
+        .back-nav { margin-top: 70px; padding-top: 40px; border-top: 1px solid rgba(196, 98, 45, 0.1); text-align: center; display: grid; gap: 22px; justify-items: center; }
+        .back-nav a { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); text-decoration: none; transition: color 0.2s; }
+        .back-nav a.btn-advance { font-size: 13px; color: var(--gold); border: 1px solid var(--gold); padding: 13px 24px; border-radius: 4px; background: rgba(196, 140, 80, 0.05); }
+        .back-nav a.btn-soft { font-size: 12px; color: var(--ink-light); }
         .back-nav a:hover { color: var(--sand); }
-        .back-nav a.btn-advance:hover { background: rgba(196, 140, 80, 0.2); color: #fff; box-shadow: 0 0 15px rgba(196, 140, 80, 0.4); }
+        .back-nav a.btn-advance:hover { background: rgba(196, 140, 80, 0.2); }
 
-        .audio-trigger { cursor: crosshair; transition: color 0.3s; border-bottom: 1px dashed rgba(196,140,80,0.3); }
-        .audio-trigger:hover { color: var(--gold); border-bottom-color: var(--gold); }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+        @media (max-width: 920px) {
+            .facets-grid { grid-template-columns: 1fr; gap: 0; }
+            .figure-dock { position: sticky; top: 0; z-index: 5; margin: 0 -24px 8px; order: -1; }
+            .figure-card { border-radius: 0; border-left: 0; border-right: 0; padding: 10px 16px 10px 64px; display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; align-items: center; }
+            #af-svg { grid-row: 1 / span 3; max-height: 96px; }
+            .figure-label { margin: 0; }
+            .figure-status { font-size: 14px; margin: 0; }
+            .joint-list { grid-template-columns: repeat(6, auto); justify-content: start; gap: 2px 8px; margin: 0; }
+            .joint-list a { font-size: 0; padding: 4px; }
+            .joint-list a::before { width: 10px; height: 10px; }
+        }
+        @media (max-width: 600px) {
+            .article-container { padding-top: 80px; }
+            .howto { grid-template-columns: 1fr; gap: 2px; }
+            .howto dd { margin-bottom: 10px; }
+            .article-body, .facet-body, .facets-intro p { font-size: 18px; }
+            .pull-quote { padding: 32px 20px; }
+            .equation-block { padding: 24px 20px; }
+            .move { padding: 18px 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #af-svg .limb, #af-svg .joint, #af-svg .bone { transition: none; }
+        }
     </style>
 
 <style>
@@ -150,136 +262,481 @@
 <body>
 
 <div class="orbital-hub">
-  <a href="../index.html#instruments" title="Return to Hub">⎈</a>
+  <a href="../index.html#instruments" title="Return to the HIA hub" aria-label="Return to the HIA hub">⎈</a>
 </div>
 
-<div class="ambient-glow"></div>
+<div class="ambient-glow" aria-hidden="true"></div>
 
-<main class="article-container">
-    
+<main>
+<div class="article-container">
+
     <span class="note-eyebrow">A Steeping Note · Humanity in Action</span>
-    <h1>Becoming an Action Figure</h1>
-    <div class="sub-deck">Static mathematics finds its full charge through a living body. The protocol: metabolize the geometry. The pattern is entered :: observation alone is preparation.</div>
+    <h1>Becoming an Åction Figure</h1>
+    <div class="sub-deck">Static mathematics finds its full charge through a living body. Observation is the preparation; the pattern is entered by moving.</div>
+
+    <dl class="howto" aria-label="How this note works">
+        <dt>Asks of you</dt>
+        <dd><span class="kind">Read</span><span class="kind">Touch</span><span class="kind">Keep</span> About 10 minutes, at your own pace.</dd>
+        <dt>How it works</dt>
+        <dd>Six facets, six small moves. Each facet asks one thing of you, a sentence or a tap. Each answer lights one joint of your Åction Figure.</dd>
+        <dt>What you keep</dt>
+        <dd>Your answers assemble into an Åction Card to copy or download and carry into your day. Everything you write stays in this browser.</dd>
+        <dt>Where it sits</dt>
+        <dd>Movement I, Notice, in the <a href="../index.html#notice" style="color: var(--gold);">HDM Insights Academy</a>. The real-world semester continues this practice with KzA.</dd>
+    </dl>
 
     <div class="article-body">
-        <p>Your creative journey begins the moment curiosity meets courage. When we study the geometry of human development—whether navigating the 64 Hexagrams or tracing the phase states of our personal growth—we are uncovering a profound invitation. These structures carry a standing invitation. They are built to be actively lived.</p>
+        <p>Your creative journey begins the moment curiosity meets courage. When we study the geometry of human development, whether through the 64 hexagrams of the I&nbsp;Ching or the phase states of a single life, we receive a standing invitation: these structures are built to be lived.</p>
 
-        <p>The HDM Insight Academy provides the architecture, but architecture alone is static. To breathe life into these mathematics, we must step out of the detached intellect and into the physical sensation of the body. You are here because you sense there is more to your creative potential. You are ready to inhabit the pattern.</p>
+        <p>The HDM Insights Academy offers the architecture, and architecture on its own stands still. Mathematics comes alive when you step from detached intellect into the physical sensation of the body. You may be here because you sense more creative potential in yourself than your days currently use. This note invites you to inhabit the pattern.</p>
 
-        <h2>Humanity in Action: The Six Modes</h2>
-        
-        <p>This is the core protocol taught by the Academy: <strong>Humanity in Action</strong>. It requires you to step out of the detached intellect and into the physical, messy sensation of the body. You are invited to become an <strong>Åction Figure</strong>—a metaphor for individuals stepping entirely into their creative power, shifting from passivity into intentional motion.</p>
+        <h2>Humanity in Action</h2>
 
-        <p>To embody this state, we must engage the six facets of the Åction Figure:</p>
+        <p><strong>Humanity in Action</strong> is the core protocol of the Academy. The protocol asks you to step out of detached intellect and into the physical, sometimes messy sensation of the body. In the protocol you become an <strong>Åction Figure</strong>: a person stepping fully into their creative power, moving from waiting into intentional motion.</p>
 
-        <p><strong>1. Activation of the Inner Åction Figure</strong><br>
-        Movement begins when curiosity meets courage. Åction functions as a continuous state of becoming :: larger than any single act it produces. 80% of breakthroughs happen the moment you take the first bold step. *What if your next move is already waiting for you?*</p>
+        <p>The Åction Figure has six facets. Each facet lives in one part of the body, the way a toy figure has joints you can pose. Below, each facet asks for one small move. Make the move, and that joint lights.</p>
+    </div>
+</div>
 
-        <p><strong>2. Designing Your Åction Identity</strong><br>
-        Your identity is revealed through what you choose to create. Every creator possesses a "signature move"—a unique frequency and archetype that sets their creativity apart. By claiming this identity, your Åctions become deliberate and aligned with your deepest purpose.</p>
+<div class="wide">
+  <div class="facets-grid">
+    <div class="facets-col">
 
-        <p><strong>3. The Mechanics of Motion</strong><br>
-        Geometry relies on momentum. Newton's laws apply as much to consciousness as to physics: objects in motion stay in motion. It is the micro-Åctions—the consistent, small, daily creative habits—that build the unstoppable momentum required to shift into a new phase state.</p>
+      <!-- FACET 1 :: HEART -->
+      <section class="facet" id="facet-heart" aria-labelledby="f1-title">
+        <div class="facet-num"><span>Facet 1 · The heart</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Poetic truth</a></div>
+        <h2 id="f1-title">Activation</h2>
+        <div class="facet-body">
+          <p>Movement begins when curiosity meets courage. Åction is a continuous state of becoming, larger than any single act it produces.</p>
+          <p>The first step matters for a simple reason: it turns a possibility into a fact. After the first move, the next move has something to push against. <em>What if your next move is already waiting for you?</em></p>
+        </div>
+        <div class="move">
+          <label class="move-label" for="in-first">Your move</label>
+          <span class="move-q">What is one move you could make within the next hour? Keep it small enough to begin before you finish reading.</span>
+          <div class="move-row">
+            <input type="text" id="in-first" data-key="first" maxlength="140" placeholder="Send the message I drafted on Tuesday" autocomplete="off">
+            <button class="btn" type="button" data-commit="first">Light the heart</button>
+          </div>
+          <p class="move-says" id="says-first" aria-live="polite"></p>
+        </div>
+      </section>
 
+      <!-- FACET 2 :: HEAD -->
+      <section class="facet" id="facet-head" aria-labelledby="f2-title">
+        <div class="facet-num"><span>Facet 2 · The head</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Symbolic truth</a></div>
+        <h2 id="f2-title">Designing Your Åction Identity</h2>
+        <div class="facet-body">
+          <p>Your identity is revealed through what you choose to create. Every creator carries a <em>signature move</em>: a recognizable way of making, as personal as handwriting.</p>
+          <p>Naming your signature move turns scattered effort into deliberate Åction, aligned with your deepest purpose.</p>
+        </div>
+        <div class="move">
+          <span class="move-label" id="lbl-verb">Your move</span>
+          <span class="move-q">Which verb sounds like your signature move? Choose one, or write your own.</span>
+          <div class="chips" role="group" aria-labelledby="lbl-verb" data-group="verb">
+            <button class="chip" type="button" aria-pressed="false">weave</button>
+            <button class="chip" type="button" aria-pressed="false">build</button>
+            <button class="chip" type="button" aria-pressed="false">listen</button>
+            <button class="chip" type="button" aria-pressed="false">translate</button>
+            <button class="chip" type="button" aria-pressed="false">provoke</button>
+            <button class="chip" type="button" aria-pressed="false">tend</button>
+            <button class="chip" type="button" aria-pressed="false">map</button>
+            <button class="chip" type="button" aria-pressed="false">play</button>
+            <button class="chip" type="button" aria-pressed="false">distill</button>
+            <button class="chip" type="button" aria-pressed="false">gather</button>
+          </div>
+          <div class="move-row">
+            <label class="sr-only" for="in-verb">Your own signature verb</label>
+            <input type="text" id="in-verb" data-key="verb" maxlength="40" placeholder="Or your own verb" autocomplete="off">
+            <button class="btn" type="button" data-commit="verb">Light the head</button>
+          </div>
+          <p class="move-says" id="says-verb" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- FACET 3 :: KNEES -->
+      <section class="facet" id="facet-knees" aria-labelledby="f3-title">
+        <div class="facet-num"><span>Facet 3 · The knees</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Symbolic &amp; mathematical truth</a></div>
+        <h2 id="f3-title">The Mechanics of Motion</h2>
+        <div class="facet-body">
+          <p>Newton&rsquo;s first law says an object in motion stays in motion until a force acts on it. Read here as an image, the law describes creative habit: small, daily micro-Åctions keep a practice moving, and a moving practice is easier to steer than a still one.</p>
+          <p>Momentum is mass times velocity, <em>p&nbsp;=&nbsp;m&nbsp;&times;&nbsp;v</em>. A small mass, moved every day, builds real momentum.</p>
+        </div>
         <div class="pull-quote">
             Geometry without movement is a cage.<br>Movement within geometry is a dance.
             <span>The Call to Form</span>
         </div>
+        <div class="move">
+          <span class="move-label" id="lbl-mins">Your move</span>
+          <span class="move-q">How small can tomorrow&rsquo;s micro-Åction be and still count?</span>
+          <div class="chips" role="group" aria-labelledby="lbl-mins" data-group="mins">
+            <button class="chip" type="button" aria-pressed="false" data-val="2">2 minutes</button>
+            <button class="chip" type="button" aria-pressed="false" data-val="10">10 minutes</button>
+            <button class="chip" type="button" aria-pressed="false" data-val="25">25 minutes</button>
+            <button class="chip" type="button" aria-pressed="false" data-val="60">1 hour</button>
+          </div>
+          <p class="move-says" id="says-mins" aria-live="polite"></p>
+        </div>
+      </section>
 
-        <p><strong>4. Overcoming the Static State</strong><br>
-        Eventually, you will face hesitation and friction. What if resistance is simply a signal of your next breakthrough? Science shows that mental friction directly precedes creative leaps. An Åction Figure leans into tension, alchemizing doubt into the fuel for their next movement.</p>
+      <!-- FACET 4 :: HANDS -->
+      <section class="facet" id="facet-hands" aria-labelledby="f4-title">
+        <div class="facet-num"><span>Facet 4 · The hands</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Poetic truth</a></div>
+        <h2 id="f4-title">Meeting the Static State</h2>
+        <div class="facet-body">
+          <p>Hesitation and friction arrive for every Åction Figure. HDM names this <em>Surface Tension</em>: you know where you need to go, and something is in the way.</p>
+          <p>Friction is information. Friction marks the exact place where your next move will meet the world. An Åction Figure leans into that tension and turns doubt into fuel for the next movement.</p>
+        </div>
+        <div class="move">
+          <label class="move-label" for="in-friction">Your move</label>
+          <span class="move-q">Name the friction you feel about your first move.</span>
+          <div class="move-row">
+            <input type="text" id="in-friction" data-key="friction" maxlength="140" placeholder="I worry the timing is wrong" autocomplete="off">
+            <button class="btn" type="button" data-commit="friction">Light the hands</button>
+          </div>
+          <p class="move-says" id="says-friction" aria-live="polite"></p>
+        </div>
+      </section>
 
-        <p><strong>5. Becoming a Collaborative Force</strong><br>
-        Navigating the structural geometry of the universe requires a collaborative ecosystem. The magic of many minds creates exponential possibilities. By building creative bridges and listening deeply, we enter a state of *Synarchy*—where individual brilliance is multiplied by the collective.</p>
+      <!-- FACET 5 :: ARMS -->
+      <section class="facet" id="facet-arms" aria-labelledby="f5-title">
+        <div class="facet-num"><span>Facet 5 · The arms</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Symbolic truth</a></div>
+        <h2 id="f5-title">Becoming a Collaborative Force</h2>
+        <div class="facet-body">
+          <p>Navigating the structural geometry of a life asks for a collaborative ecosystem. Many minds multiply possibilities. By building creative bridges and listening deeply, people enter <em>Synarchy</em>: individual brilliance multiplied by the collective.</p>
+          <p>HDM calls the same principle UNION: Unified Nonidentical Intelligences Operating Naturally. Difference and coherence, together.</p>
+        </div>
+        <div class="move">
+          <label class="move-label" for="in-witness">Your move</label>
+          <span class="move-q">Who could witness this move? A name, a role or a community.</span>
+          <div class="move-row">
+            <input type="text" id="in-witness" data-key="witness" maxlength="80" placeholder="My sister, my studio group" autocomplete="off">
+            <button class="btn" type="button" data-commit="witness">Open the arms</button>
+          </div>
+          <p class="move-says" id="says-witness" aria-live="polite"></p>
+        </div>
+      </section>
 
-        <p><strong>6. Living the Legacy of Åction</strong><br>
-        Your legacy is built moment by moment, Åction by Åction. The ripple effect of your movement inspires others to create boldly. You are leaving a trail for future creators to follow. When you create mindfully in the present moment, your story becomes the ultimate source of creative energy.</p>
+      <!-- FACET 6 :: FEET -->
+      <section class="facet" id="facet-feet" aria-labelledby="f6-title">
+        <div class="facet-num"><span>Facet 6 · The feet</span><a class="mode" href="sovereign-modes.html" title="Which kind of truth is this? Read the Sovereign Modes.">Poetic truth</a></div>
+        <h2 id="f6-title">Living the Legacy of Åction</h2>
+        <div class="facet-body">
+          <p>Your legacy is built moment by moment, Åction by Åction. Each move leaves a trail other creators can follow. Mindful creation in the present moment turns your story into a source of energy for the people who come after you.</p>
+          <p>The last move is to carry your card out of this page. Copy or download it, and the feet touch ground.</p>
+        </div>
+        <div class="card-out" id="action-card" aria-live="polite">
+          <div class="c-head"><span>Åction Card</span><span id="card-date"></span></div>
+          <dl>
+            <div><dt>First move, within the hour</dt><dd id="card-first"></dd></div>
+            <div><dt>Signature move</dt><dd id="card-verb"></dd></div>
+            <div><dt>Daily micro-Åction</dt><dd id="card-mins"></dd></div>
+            <div><dt>Friction named</dt><dd id="card-friction"></dd></div>
+            <div><dt>Witness</dt><dd id="card-witness"></dd></div>
+          </dl>
+          <p class="c-quote">Geometry without movement is a cage. Movement within geometry is a dance.</p>
+        </div>
+        <div class="card-actions">
+          <button class="btn" type="button" id="btn-copy">Copy my card</button>
+          <button class="btn" type="button" id="btn-download">Download my card</button>
+          <button class="btn btn-quiet" type="button" id="btn-clear">Clear my answers</button>
+        </div>
+        <p class="move-says" id="says-card" aria-live="polite"></p>
+      </section>
 
+    </div>
+
+    <aside class="figure-dock" aria-label="Your Åction Figure">
+      <div class="figure-card">
+        <p class="figure-label">Your Åction Figure</p>
+        <svg id="af-svg" viewBox="0 0 200 320" aria-hidden="true">
+          <text class="ring-glyph" x="100" y="300" text-anchor="middle">Å</text>
+          <g class="trail">
+            <circle cx="40" cy="312" r="3"/><circle cx="22" cy="306" r="2.4"/><circle cx="8" cy="312" r="1.8"/>
+            <circle cx="160" cy="312" r="3"/><circle cx="178" cy="306" r="2.4"/><circle cx="192" cy="312" r="1.8"/>
+          </g>
+          <!-- torso -->
+          <line class="bone" x1="100" y1="72" x2="100" y2="176"/>
+          <line class="bone" x1="72" y1="92" x2="128" y2="92"/>
+          <line class="bone" x1="84" y1="176" x2="116" y2="176"/>
+          <!-- arms: pivot at shoulders -->
+          <g class="limb" id="arm-l" style="transform-origin: 72px 92px;">
+            <line class="bone" x1="72" y1="92" x2="56" y2="132"/>
+            <line class="bone" x1="56" y1="132" x2="50" y2="168"/>
+            <circle class="joint j-arms" cx="72" cy="92" r="6"/>
+            <circle class="joint j-hands" cx="50" cy="170" r="7"/>
+          </g>
+          <g class="limb" id="arm-r" style="transform-origin: 128px 92px;">
+            <line class="bone" x1="128" y1="92" x2="144" y2="132"/>
+            <line class="bone" x1="144" y1="132" x2="150" y2="168"/>
+            <circle class="joint j-arms" cx="128" cy="92" r="6"/>
+            <circle class="joint j-hands" cx="150" cy="170" r="7"/>
+          </g>
+          <!-- legs: pivot at hips -->
+          <g class="limb" id="leg-l" style="transform-origin: 84px 176px;">
+            <line class="bone" x1="84" y1="176" x2="80" y2="236"/>
+            <line class="bone" x1="80" y1="236" x2="76" y2="296"/>
+            <circle class="joint j-knees" cx="80" cy="236" r="6.5"/>
+            <circle class="joint j-feet" cx="76" cy="300" r="7"/>
+          </g>
+          <g class="limb" id="leg-r" style="transform-origin: 116px 176px;">
+            <line class="bone" x1="116" y1="176" x2="120" y2="236"/>
+            <line class="bone" x1="120" y1="236" x2="124" y2="296"/>
+            <circle class="joint j-knees" cx="120" cy="236" r="6.5"/>
+            <circle class="joint j-feet" cx="124" cy="300" r="7"/>
+          </g>
+          <!-- head and heart -->
+          <circle class="joint head j-head" cx="100" cy="46" r="22"/>
+          <circle class="joint j-heart" cx="100" cy="116" r="8"/>
+        </svg>
+        <p class="figure-status" id="figure-status" aria-live="polite">Six joints, waiting.</p>
+        <ul class="joint-list">
+          <li><a href="#facet-heart" data-j="first">Heart · Activation</a></li>
+          <li><a href="#facet-head" data-j="verb">Head · Identity</a></li>
+          <li><a href="#facet-knees" data-j="mins">Knees · Motion</a></li>
+          <li><a href="#facet-hands" data-j="friction">Hands · Friction</a></li>
+          <li><a href="#facet-arms" data-j="witness">Arms · Witness</a></li>
+          <li><a href="#facet-feet" data-j="carried">Feet · Legacy</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="article-container" style="padding-top: 20px;">
+    <div class="article-body">
         <h2>A Word About THE___Å</h2>
-        
-        <p>You sense there’s more.<br>
-        More to your creativity. More to your impact. More to your understanding of the universe and your place within it. Perhaps you feel adrift in a sea of possibilities, or caught in an undertow of unexpected change. Maybe you're circling familiar challenges… an eddy of thought preventing clear intention, or you've braced for a breaking point you’ve sensed at the surface. You may be seeing a profound shift that has remade your landscape.</p>
 
-        <p>Or you might be wading in a still pool, sensing a quiet hum of potential yet unsure of the next step. You carry a readiness for something deeper than surface-level answers or conventional paths.</p>
+        <p>You sense there is more. More to your creativity. More to your impact. More to your understanding of the universe and your place within it.</p>
 
-        <p>You are a Maverick, a Change Agent, an <strong>Action Figure</strong> shaping new realities, a Navigator of the unseen.</p>
+        <p>Perhaps you feel adrift in a sea of possibilities, or caught in an undertow of unexpected change. Maybe you are circling a familiar challenge, an eddy of thought that blurs clear intention, or bracing for a breaking point you have sensed at the surface. You may be standing in a landscape a profound shift has already remade.</p>
+
+        <p>Or you may be wading in a still pool, sensing a quiet hum of potential while the next step takes shape. Whichever water you stand in, you carry a readiness for something deeper than surface answers and familiar paths.</p>
+
+        <p>You are a Maverick, a Change Agent, an <strong>Åction Figure</strong> shaping new realities, a Navigator of the unseen.</p>
 
         <div class="pull-quote">
-            The Å represents action that emerges from deep attunement to yourself, to others, to the field of possibility that surrounds every creative challenge.
+            The Å represents action that emerges from deep attunement to yourself, to others, and to the field of possibility around every creative challenge.
             <span>The Orientation</span>
         </div>
 
-        <p>The Å is a symbol of orientation towards action. A call to <strong>THE ACTION FIGURE</strong>. A specific kind of action :: the kind that allows a solution to surface from the collective intelligence you've learned to trust :: purposeful momentum, felt before it is explained. Genuine emergence. Imagination with room to breathe.</p>
+        <p>The Å is a symbol of orientation toward action, and a call to the Åction Figure. The Å names a specific kind of action: the kind that lets a solution surface from the collective intelligence you have learned to trust. Purposeful momentum, felt before it is explained. Genuine emergence. Imagination with room to breathe.</p>
 
-        <p>Have you experienced this before? Those rare moments when a team finds its rhythm without being orchestrated. When an idea appears that surprises everyone, including its originator. When you sense you're not creating alone, but participating in something larger :: a creative field that responds to authentic curiosity rather than manufactured urgency.</p>
+        <p>Have you felt this before? A team finds its rhythm with no one conducting. An idea arrives that surprises everyone, its originator included. You sense yourself taking part in something larger than your own effort: a creative field that answers authentic curiosity and lets manufactured urgency fall away.</p>
 
-        <p>The Action Figure understands. Alienation is often the doorway to breakthrough thinking :: the entry point to new sensations. True collaboration happens when imagination has room to breathe :: devil's advocate thinking replaced by empowered and harmonic reception. Multisensory perception reveals creative possibilities that linear analysis misses. Field-responsive creativity adapts to what's needed rather than imposing predetermined frameworks.</p>
+        <p>The Åction Figure understands. Alienation is often the doorway to breakthrough thinking, the entry point to new sensation. Collaboration deepens when imagination has room to breathe and devil&rsquo;s-advocate debate gives way to empowered, harmonic reception. Multisensory perception reveals possibilities that linear analysis passes by. Field-responsive creativity adapts to what the moment needs.</p>
 
-        <p>New answers are as old as Air. This work is about remembering how humans used to create together through sharing, storytelling, and reciprocating, well before industrial models taught us to compete for scarce creative resources.</p>
+        <p>New answers are as old as Air. This work remembers how humans created together through sharing, storytelling and reciprocity, long before industrial models taught us to compete for scarce creative resources.</p>
 
-        <p>You know there is more because <strong>you are more</strong>. More than a designer, strategist, or innovation consultant. You are a living system capable of sensing creative potential that others overlook. Your discomfort with conventional approaches is a sophisticated perceptual intelligence seeking expression.</p>
-        
-        <p>The Å beckons you toward…<br>
-        <strong>ACCEPTANCE<br>AWARENESS<br>and ACTION</strong></p>
+        <p>You know there is more because <strong>you are more</strong>: more than a designer, strategist or innovation consultant. You are a living system that senses creative potential others overlook. Your discomfort with conventional approaches is a sophisticated perceptual intelligence seeking expression.</p>
 
-        <p>Towards environments where creative responsibility replaces creative compromise. Towards dialogues that generate understanding rather than defend positions. Towards reflection practices that transform Alienation into collaborative genius. Towards organizational designs that operate as living systems, not mechanical structures.</p>
+        <p>The Å beckons you toward <strong>Acceptance, Awareness and Action</strong>:</p>
+        <ul>
+            <li>toward environments where creative responsibility replaces creative compromise;</li>
+            <li>toward dialogues that generate understanding in place of defended positions;</li>
+            <li>toward reflection practices that transform Alienation into collaborative genius;</li>
+            <li>toward organizations designed as living systems.</li>
+        </ul>
 
-        <p>You've been looking for this conversation… Because it exists. The Action Figure arrives already authorized to begin. Recognition, understanding, and occasionally—when you are ready—guidance from others who have learned to navigate the ocean of creative wisdom with both courage and compass.</p>
+        <p>You have been looking for this conversation, and here the conversation is. The Åction Figure arrives already authorized to begin, met with recognition, understanding and, when you are ready, guidance from others who have learned to navigate the ocean of creative wisdom with courage and compass.</p>
 
-        <p>Welcome to the deeper current. You are a Creative Oceanographer, ready to explore what action looks like when it emerges from the authentic creative intelligence that is Humanity’s convergence with the created tension of time…</p>
+        <p>Welcome to the deeper current. You are a Creative Oceanographer, ready to explore what action looks like when it rises from authentic creative intelligence: Humanity&rsquo;s convergence with the created tension of time.</p>
 
-        <p>Let’s discover how your unique perceptual gifts contribute to the collaborative futures we are building together.</p>
-        
+        <p>Let us discover how your perceptual gifts contribute to the collaborative futures we are building together.</p>
+
         <p><strong>You are Here, and You are Heard.</strong></p>
 
         <div class="equation-block">
             <span class="equation-label">The Threshold Command</span>
             <span class="equation-expr">Prepare the vessel.</span>
-            "The Fractal Insights Explorer requires your biology as much as your mind. Your whole self is welcome."
+            The Fractal Insights Explorer asks for your biology as much as your mind. Your whole self is welcome.
         </div>
 
-        <p>You have learned the vocabulary. You have felt the acoustics. You know your signature move. The water awaits.</p>
+        <p>You hold the vocabulary now: a first move, a signature verb, a named friction and a witness. The water awaits.</p>
     </div>
 
-    <div style="margin-top: 80px; padding-top: 40px; border-top: 1px dashed rgba(196,140,80,0.3); text-align: center;">
+    <div style="margin-top: 70px; padding-top: 40px; border-top: 1px dashed rgba(196,140,80,0.3); text-align: center;">
         <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;">A Reception in Steeping</div>
-        <div style="font-size: 13px; color: var(--ink-light); font-style: italic; margin-bottom: 2px;">The geometry demands a body. Action is the completion of the theorem.</div>
+        <div style="font-family: var(--font-display); font-size: 16px; color: var(--sand-dim); font-style: italic;">The geometry asks for a body. Action is the completion of the theorem.</div>
         <div style="font-size: 11px; letter-spacing: 0.15em; color: var(--terra); margin-top: 12px;">~ Kamau Zuberi Akabueze (tÅs)</div>
     </div>
 
-    <div class="back-nav">
-        <a href="fractal-insights-explorer.html" class="btn-advance">ENTER THE FRACTAL INSIGHTS EXPLORER →</a><br><br><br>
-        <a href="pain-creates-stories.html" style="font-size: 12px; color: var(--ink-light); letter-spacing: 0.15em; display: block; margin-bottom: 20px; text-transform: uppercase; text-decoration: none; transition: color 0.2s;">OR :: STEEP FIRST → Pain Creates Stories</a>
-        <a href="../index.html#instruments">← Return to the Insight Hub</a>
-    </div>
-
+    <nav class="back-nav" aria-label="Where to go next">
+        <a href="fractal-insights-explorer.html" class="btn-advance">Enter the Fractal Insights Explorer →</a>
+        <a href="pain-creates-stories.html" class="btn-soft">Or steep first :: Pain Creates Stories →</a>
+        <a href="../index.html#notice">← Return to Movement I in the hub</a>
+    </nav>
+</div>
 </main>
 
 <script src="js/tone.js"></script>
 <script src="../js/phase-state-audio-engine-tone.js"></script>
 <script>
-    const audioEngine = new PhaseStateAudioEngineTone();
-    let audioReady = false;
+(function () {
+    // ── Sound: a soft bell per lit joint, after the first gesture ──
+    var audioEngine = (typeof PhaseStateAudioEngineTone !== 'undefined') ? new PhaseStateAudioEngineTone() : null;
+    var audioReady = false;
+    function unlockAudio() {
+        if (audioReady || !audioEngine) return;
+        audioEngine.initialize().then(function () { audioReady = true; }).catch(function () {});
+    }
+    document.addEventListener('click', unlockAudio, { once: true });
+    document.addEventListener('keydown', unlockAudio, { once: true });
+    // The six joints climb the HIA lattice (144 Hz × just pentatonic): 3/2 · 5/3 · 2 · 9/4 · 5/2 · 3
+    var TONES = { first: 216, verb: 240, mins: 288, friction: 324, witness: 360, carried: 432 };
+    function bell(key) {
+        if (!audioReady || !audioEngine || (window.HDMComfort && window.HDMComfort.quiet)) return;
+        try { audioEngine.playObservationTone(TONES[key]); } catch (e) {}
+    }
 
-    const unlockAudio = async () => {
-        if (!audioReady) {
-            await audioEngine.initialize();
-            audioReady = true;
-            document.removeEventListener('click', unlockAudio);
-            document.removeEventListener('keydown', unlockAudio);
+    // ── State ──
+    var KEY = 'hia_action_figure_v1';
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function $(id) { return document.getElementById(id); }
+    function says(id, text) { var el = $(id); if (!el) return; el.textContent = text; el.classList.toggle('is-lit', !!text); }
+
+    var JOINTS = ['first', 'verb', 'mins', 'friction', 'witness', 'carried'];
+    var NAMES = { first: 'heart', verb: 'head', mins: 'knees', friction: 'hands', witness: 'arms', carried: 'feet' };
+    var CLS = { first: 'j-heart', verb: 'j-head', mins: 'j-knees', friction: 'j-hands', witness: 'j-arms', carried: 'j-feet' };
+
+    function hoursPerYear(m) { var h = Math.round(m * 365 / 60); return h; }
+
+    function responses() {
+        says('says-first', s.first ? 'Your first move: “' + s.first + '.” The heart is lit. The next move already has something to push against.' : '');
+        says('says-verb', s.verb ? 'Signature move: to ' + s.verb + '. The head is lit. Watch for this verb in your day; the verb marks you at work.' : '');
+        says('says-mins', s.mins ? s.mins + ' minutes a day is about ' + hoursPerYear(s.mins) + ' hours across a year. A small mass with daily velocity: momentum. The knees are lit.' : '');
+        says('says-friction', s.friction ? 'Friction named: “' + s.friction + '.” Surface Tension located. A named tension can be met, and this one sits right where your first move begins. The hands are lit.' : '');
+        says('says-witness', s.witness ? s.witness + ' will witness. The arms open. Show them the move once it is made; a witnessed move travels further.' : '');
+    }
+
+    function paint() {
+        var lit = JOINTS.filter(function (k) { return !!s[k]; });
+        var svg = $('af-svg');
+        JOINTS.forEach(function (k) {
+            svg.querySelectorAll('.' + CLS[k]).forEach(function (c) { c.classList.toggle('is-lit', !!s[k]); });
+            var a = document.querySelector('.joint-list a[data-j="' + k + '"]');
+            if (a) { a.classList.toggle('is-lit', !!s[k]); a.setAttribute('aria-label', a.textContent + (s[k] ? ', lit' : ', waiting')); }
+        });
+        // Pose: arms rise with the count, open wide with a witness; legs widen with motion
+        var n = lit.length;
+        var armLift = s.witness ? 62 : Math.min(n, 5) * 8;
+        $('arm-l').style.transform = 'rotate(' + armLift + 'deg)';
+        $('arm-r').style.transform = 'rotate(' + (-armLift) + 'deg)';
+        var stance = (s.mins ? 9 : 0) + (s.carried ? 7 : 0);
+        $('leg-l').style.transform = 'rotate(' + stance + 'deg)';
+        $('leg-r').style.transform = 'rotate(' + (-stance) + 'deg)';
+        svg.classList.toggle('legacy', !!s.carried);
+        svg.classList.toggle('whole', n === 6);
+        var status = n === 0 ? 'Six joints, waiting.'
+            : n === 6 ? 'All six joints lit. The figure stands in the Å.'
+            : n + ' of 6 joints lit.';
+        $('figure-status').textContent = status;
+
+        // The card
+        var d = new Date(s.date || Date.now());
+        $('card-date').textContent = d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+        var rows = { first: s.first, verb: s.verb ? 'to ' + s.verb : '', mins: s.mins ? s.mins + ' minutes a day' : '', friction: s.friction, witness: s.witness };
+        Object.keys(rows).forEach(function (k) {
+            var dd = $('card-' + k);
+            dd.textContent = rows[k] || 'waiting for facet ' + (JOINTS.indexOf(k) + 1);
+            dd.classList.toggle('empty', !rows[k]);
+        });
+        responses();
+    }
+
+    function light(key, value) {
+        var was = !!s[key];
+        if (!s.date) s.date = Date.now();
+        s[key] = value;
+        save(); paint();
+        if (value && !was) bell(key);
+    }
+
+    // Text moves: commit on button or Enter
+    document.querySelectorAll('input[data-key]').forEach(function (inp) {
+        var k = inp.getAttribute('data-key');
+        if (s[k] && k !== 'verb') inp.value = s[k];
+        if (k === 'verb' && s.verb && !s.verbChip) inp.value = s.verb;
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); commit(k); } });
+    });
+    function commit(k) {
+        var inp = document.querySelector('input[data-key="' + k + '"]');
+        var v = (inp.value || '').trim().replace(/[.\s]+$/, '');
+        if (!v) { inp.focus(); return; }
+        if (k === 'verb') {
+            v = v.replace(/^to\s+/i, '').toLowerCase();
+            s.verbChip = false;
+            document.querySelectorAll('[data-group="verb"] .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
         }
-    };
-    document.addEventListener('click', unlockAudio, {once:true});
-    document.addEventListener('keydown', unlockAudio, {once:true});
+        light(k, v);
+    }
+    document.querySelectorAll('[data-commit]').forEach(function (b) {
+        b.addEventListener('click', function () { commit(b.getAttribute('data-commit')); });
+    });
 
-    document.querySelectorAll('.audio-trigger').forEach(el => {
-        el.addEventListener('mouseenter', async () => {
-            if (audioReady) {
-                const freq = parseFloat(el.getAttribute('data-freq'));
-                await audioEngine.playObservationTone(freq);
-            }
+    // Chip moves
+    document.querySelectorAll('[data-group]').forEach(function (group) {
+        var k = group.getAttribute('data-group');
+        var chips = group.querySelectorAll('.chip');
+        chips.forEach(function (c) {
+            var val = c.getAttribute('data-val') || c.textContent.trim();
+            if (String(s[k]) === String(val)) c.setAttribute('aria-pressed', 'true');
+            c.addEventListener('click', function () {
+                chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
+                if (k === 'verb') { s.verbChip = true; var vi = $('in-verb'); if (vi) vi.value = ''; }
+                light(k, k === 'mins' ? Number(val) : val);
+            });
         });
     });
+
+    // The card leaves the page: copy or download lights the feet
+    function cardText() {
+        var d = new Date(s.date || Date.now()).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+        return [
+            'ÅCTION CARD :: ' + d,
+            '',
+            'First move, within the hour: ' + (s.first || '—'),
+            'Signature move: ' + (s.verb ? 'to ' + s.verb : '—'),
+            'Daily micro-Åction: ' + (s.mins ? s.mins + ' minutes a day' : '—'),
+            'Friction named: ' + (s.friction || '—'),
+            'Witness: ' + (s.witness || '—'),
+            '',
+            'Geometry without movement is a cage. Movement within geometry is a dance.',
+            '',
+            'Becoming an Åction Figure :: HDM Insights Academy',
+            'The Alien School for Creative Thinking'
+        ].join('\n');
+    }
+    function carried(msg) { says('says-card', msg); light('carried', true); }
+    $('btn-copy').addEventListener('click', function () {
+        var t = cardText();
+        var done = function () { carried('Copied. The feet touch ground; your card now travels with you.'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t); done(); });
+        else { fallbackCopy(t); done(); }
+    });
+    function fallbackCopy(t) {
+        var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+    }
+    $('btn-download').addEventListener('click', function () {
+        var blob = new Blob([cardText()], { type: 'text/plain;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'action-card.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        carried('Downloaded as action-card.txt. The feet touch ground; your card now travels with you.');
+    });
+    $('btn-clear').addEventListener('click', function () {
+        s = {}; save();
+        document.querySelectorAll('input[data-key]').forEach(function (i) { i.value = ''; });
+        document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        says('says-card', 'Cleared. The figure rests, ready for a new day.');
+        paint();
+    });
+
+    paint();
+})();
 </script>
 
 <script>
@@ -288,69 +745,22 @@
   }
 </script>
 
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
   <!-- ── CLARITY BRIDGE SYSTEM FOOTER ── -->
   <style>
     .clarity-bridge-nav {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 20px;
-      padding: 8px 20px;
-      background: rgba(14, 14, 14, 0.75);
-      border: 1px solid rgba(196, 98, 45, 0.25);
-      border-radius: 20px;
-      backdrop-filter: blur(8px);
-      z-index: 99999;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 20px; padding: 8px 20px;
+      background: rgba(14, 14, 14, 0.75); border: 1px solid rgba(196, 98, 45, 0.25); border-radius: 20px;
+      backdrop-filter: blur(8px); z-index: 99999; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      opacity: 0.35;
-      transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      pointer-events: auto;
+      opacity: 0.35; transition: opacity 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; pointer-events: auto;
     }
-    .clarity-bridge-nav:hover {
-      opacity: 1;
-      border-color: rgba(196, 98, 45, 0.6);
-      box-shadow: 0 4px 24px rgba(196, 98, 45, 0.25);
-    }
-    .clarity-bridge-nav a {
-      color: #f0ead8;
-      text-decoration: none;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      transition: color 0.3s ease;
-    }
-    .clarity-bridge-nav a:hover {
-      color: #c4622d;
-    }
+    .clarity-bridge-nav:hover, .clarity-bridge-nav:focus-within { opacity: 1; border-color: rgba(196, 98, 45, 0.6); box-shadow: 0 4px 24px rgba(196, 98, 45, 0.25); }
+    .clarity-bridge-nav a { color: #f0ead8; text-decoration: none; font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s ease; }
+    .clarity-bridge-nav a:hover { color: #c4622d; }
     @media (max-width: 600px) {
-      .clarity-bridge-nav {
-        gap: 12px;
-        padding: 6px 16px;
-        bottom: 12px;
-      }
-      .clarity-bridge-nav a {
-        font-size: 8px;
-        letter-spacing: 0.1em;
-      }
+      .clarity-bridge-nav { gap: 12px; padding: 6px 16px; bottom: 12px; }
+      .clarity-bridge-nav a { font-size: 8px; letter-spacing: 0.1em; }
     }
   </style>
   <nav class="clarity-bridge-nav" aria-label="Clarity Bridge Navigation">

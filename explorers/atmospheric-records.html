@@ -1031,9 +1031,12 @@
 
 <script src="js/tone.js"></script>
 <script>
+// Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+// C D E G A → 1 · 9/8 · 5/4 · 3/2 · 5/3 on the 288 root; the C-chord bloom → 72 · 144 · 216 · 288; stillness E2 → 81
 let isToneStarted = false;
 let pentaSynth, noise, panner;
-const pentatonic = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5"];
+const pentatonic = [288, 324, 360, 432, 480, 576, 648, 720]; // was C4 D4 E4 G4 A4 C5 D5 E5
+const hiaQuiet = () => !!(window.HDMComfort && window.HDMComfort.quiet);
 let pentaIdx = 0;
 
 async function initAtmosphericAudio() {
@@ -1077,7 +1080,7 @@ document.querySelectorAll('.bloom-point').forEach(bp => {
     document.querySelectorAll('.bloom-point.tapped').forEach(b => b.classList.remove('tapped'));
     if (!was) {
       bp.classList.add('tapped');
-      pentaSynth.triggerAttackRelease(pentatonic[pentaIdx % pentatonic.length], "2n");
+      if (!hiaQuiet()) pentaSynth.triggerAttackRelease(pentatonic[pentaIdx % pentatonic.length], "2n");
       pentaIdx++;
     }
     e.stopPropagation();
@@ -1096,10 +1099,12 @@ async function resonate(btn, event) {
   await initAtmosphericAudio();
   
   const now = Tone.now();
-  pentaSynth.triggerAttackRelease("C2", "8n", now);
-  pentaSynth.triggerAttackRelease("C3", "8n", now + 0.1);
-  pentaSynth.triggerAttackRelease("G3", "8n", now + 0.2);
-  pentaSynth.triggerAttackRelease("C4", "2n", now + 0.3);
+  if (!hiaQuiet()) {
+    pentaSynth.triggerAttackRelease(72, "8n", now);
+    pentaSynth.triggerAttackRelease(144, "8n", now + 0.1);
+    pentaSynth.triggerAttackRelease(216, "8n", now + 0.2);
+    pentaSynth.triggerAttackRelease(288, "2n", now + 0.3);
+  }
   btn.classList.add('bloomed');
   btn.textContent = '✦ Resonated';
   bloomCount++;
@@ -1188,7 +1193,7 @@ async function typewriterSonification(containerElement, textStr) {
     function typeChar() {
       if (i < rawText.length) {
         target.textContent += rawText.charAt(i);
-        if (isToneStarted && i % 3 === 0 && rawText.charAt(i).trim() !== '') {
+        if (isToneStarted && !hiaQuiet() && i % 3 === 0 && rawText.charAt(i).trim() !== '') {
            pentaSynth.triggerAttackRelease(pentatonic[Math.floor(Math.random() * pentatonic.length)], "64n", Tone.now(), 0.05);
         }
         i++;
@@ -1308,7 +1313,7 @@ window.initiateStillness = async function() {
     envelope: { attack: 4, decay: 0, sustain: 1, release: 8 }
   }).toDestination();
   stillnessDrone.volume.value = -12;
-  stillnessDrone.triggerAttack("E2");
+  if (!(window.HDMComfort && window.HDMComfort.quiet)) stillnessDrone.triggerAttack(81); // lattice (was E2)
 
   let count = 60;
   const cdEl = document.getElementById('stillnessTracker');

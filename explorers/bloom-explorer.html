@@ -1047,6 +1047,9 @@
       12: { x: 250, y: 20,  glyph: "◉", name: "HARVEST" }
     };
 
+    // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+    // Songlines stay φ (f_n = 144 × φ^n, the φ-chamber series, rooted on the lattice).
+    // Card chords, chimes and pings sit on lattice tones.
     // Songlines Frequency Map (f_n = 144.0 * phi^n)
     const SONGLINES_FREQS = {
       1: 144.0,   // SEED
@@ -2198,7 +2201,7 @@
     }
 
     function triggerAcousticChime(freq) {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
       const osc = audioCtx.createOscillator();
       osc.type = 'sine';
@@ -2216,13 +2219,13 @@
     }
 
     function triggerTransitionPing() {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
       const osc = audioCtx.createOscillator();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(80, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.1);
-      osc.frequency.exponentialRampToValueAtTime(50, audioCtx.currentTime + 0.5);
+      osc.frequency.setValueAtTime(81, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(216, audioCtx.currentTime + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(54, audioCtx.currentTime + 0.5);
       
       const gain = audioCtx.createGain();
       gain.gain.setValueAtTime(0, audioCtx.currentTime);
@@ -2236,14 +2239,14 @@
     }
 
     function playCardSonnet(cardName) {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
-      let chordNotes = [261.63, 329.63, 392.00, 523.25]; // default C major
+      let chordNotes = [288, 360, 432, 576]; // default just major (was C major)
       
       if (cardName === 'SUM') {
-        chordNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // pentatonic
+        chordNotes = [288, 324, 360, 432, 480, 576]; // the lattice pentatonic (was C pentatonic)
       } else if (cardName === 'IF') {
-        chordNotes = [261.63, 369.99, 415.30, 523.25]; // tritone/fifth
+        chordNotes = [240, 360, 432, 480]; // nearest lattice tones to C · F# · G# · C (tension of the 9/5)
       } else {
         const base = SONGLINES_FREQS[currentChamber] || 232.9;
         chordNotes = [base, base * 1.25, base * 1.5, base * 1.618, base * 2.0];
@@ -2271,16 +2274,16 @@
     }
 
     function playTypeChime(charIndex) {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       
       osc.type = 'sine';
       
-      const base = 800; 
+      const TYPE_SCALE = [864, 960, 1152, 1296, 1440]; // five lattice steps (was 800 × 1.125^n)
       const degree = charIndex % 5;
-      const freq = base * Math.pow(1.125, degree); 
+      const freq = TYPE_SCALE[degree];
       
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
       
@@ -2296,7 +2299,7 @@
     }
 
     function playKeystrokeChime() {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
       const baseFreq = SONGLINES_FREQS[currentChamber] || 144.0;
       let freq = baseFreq;
@@ -2325,7 +2328,7 @@
     }
 
     function playHarvestClimaxChord() {
-      if (isMuted || !audioCtx) return;
+      if (isMuted || !audioCtx || (window.HDMComfort && window.HDMComfort.quiet)) return;
       
       const freqs = [447.6, 447.6 * 1.5, 447.6 * 2.0];
       freqs.forEach(f => {
@@ -2425,5 +2428,6 @@
     <a href="../resonance-map.html">Map</a>
   </nav>
   <!-- ── END CLARITY BRIDGE SYSTEM FOOTER ── -->
+<script src="../js/comfort.js"></script>
 </body>
 </html>

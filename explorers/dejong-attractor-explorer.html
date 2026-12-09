@@ -935,15 +935,21 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
         if (chimeSynth) { try { chimeSynth.dispose(); } catch(e){} chimeSynth = null; }
     }
 
+    // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+    // Preset chimes: computed from a·b·c·d, then landed on the lattice (root 216, was 220).
+    // Drag + flow drones: continuous pitch IS the gesture, so they glide freely,
+    // rooted on lattice tones (54 / 108 / 120).
     function playPresetChime(a, b, c, d) {
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
         initChimeSynth();
         if (!chimeSynth) return;
         try {
             const phi = 1.61803398875;
-            const n1 = 220 * Math.pow(phi, (a + 3) / 2);
-            const n2 = 220 * Math.pow(phi, (b + 3) / 2);
-            const n3 = 220 * Math.pow(phi, (c + 3) / 2);
-            const n4 = 220 * Math.pow(phi, (d + 3) / 2);
+            const snap = window.latticeHz || Number;
+            const n1 = snap(216 * Math.pow(phi, (a + 3) / 2));
+            const n2 = snap(216 * Math.pow(phi, (b + 3) / 2));
+            const n3 = snap(216 * Math.pow(phi, (c + 3) / 2));
+            const n4 = snap(216 * Math.pow(phi, (d + 3) / 2));
             const now = Tone.now();
             chimeSynth.triggerAttackRelease(n1, "8n", now);
             chimeSynth.triggerAttackRelease(n2, "8n", now + 0.08);
@@ -1424,7 +1430,7 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
                 requestRender(true); // fast morph quality
 
                 // Soft Drone sonification pitch sweep
-                if (typeof Tone !== 'undefined' && Tone.context.state === 'running') {
+                if (typeof Tone !== 'undefined' && Tone.context.state === 'running' && !(window.HDMComfort && window.HDMComfort.quiet)) {
                     if (!flowSynth) {
                         flowSynth = new Tone.MonoSynth({
                             oscillator: { type: 'sine' },
@@ -1664,9 +1670,9 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
             _dragMoveHandler(e);
 
             initDragSynth();
-            if (dragSynth) {
+            if (dragSynth && !(window.HDMComfort && window.HDMComfort.quiet)) {
                 try {
-                    dragSynth.triggerAttack(110);
+                    dragSynth.triggerAttack(108);
                 } catch(err) {}
             }
         };
@@ -1718,8 +1724,8 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
 
             if (dragSynth) {
                 const phi = 1.61803398875;
-                const fc = 55 * Math.pow(phi, (params.a + 3.0) / 2.0);
-                const fm = 110 * Math.pow(phi, (params.c + 3.0) / 2.0);
+                const fc = 54 * Math.pow(phi, (params.a + 3.0) / 2.0);
+                const fm = 108 * Math.pow(phi, (params.c + 3.0) / 2.0);
                 const modIndex = (params.d + 3.0) * 6.0;
                 const filterCutoff = 150 + ((params.b + 3.0) / 6.0) * 2200;
 

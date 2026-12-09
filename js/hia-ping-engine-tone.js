@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * PORTAL PING ENGINE (Tone.js)
  * 
  * The Global Threshold PING: When first consciousness touches the portal,
@@ -28,6 +30,7 @@ class PortalPingEngineTone {
    */
   async triggerGlobalPing() {
     if (this.hasBeenActivated) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     this.hasBeenActivated = true;
 
     await this.initialize();

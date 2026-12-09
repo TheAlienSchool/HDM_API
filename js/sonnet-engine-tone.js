@@ -1,10 +1,12 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * SONNET ENGINE (Tone.js)
  * 
  * HDM Insights Academy (HIA) Quanticized Sonification Architecture
  * 
  * Implements:
- * - Global Tooltip Hover Bells (Phi ratios)
+ * - Global Tooltip Hover Bells (twelve pentatonic lattice steps, 288 → 1296 Hz)
  * - Click Chords (harmonic triads)
  * - Element-based voice profiles (Earth/Water/Fire/Air/Ether)
  * - Ambient biotexture foundation (optional)
@@ -33,20 +35,20 @@ window.SonnetEngineTone = class SonnetEngineTone {
     this.masterSaturation = null;   // Chebyshev — Entropy-to-Warmth DSP
     this.baseFreq = 288.0; // Aether root
     
-    // Harmonic Series + Golden Ratio (Phi = 1.618)
+    // Twelve hover bells climb the HIA lattice degree by degree (288 Hz root)
     this.mathematicalRatios = [
-      1.0,           // Root
-      1.125,         // 9/8 Major Second
-      1.25,          // 5/4 Major Third
-      1.333,         // 4/3 Perfect Fourth
-      1.5,           // 3/2 Perfect Fifth
-      1.618033,      // Golden Ratio (Phi)
-      1.666,         // 5/3 Major Sixth
-      1.875,         // 15/8 Major Seventh
-      2.0,           // Octave
-      2.25,          // Octave + Major Second
-      2.5,           // Octave + Major Third
-      2.618033       // Octave + Golden Ratio
+      1.0,           // Root               288
+      9 / 8,         // 9/8                324
+      5 / 4,         // 5/4                360
+      3 / 2,         // 3/2                432
+      5 / 3,         // 5/3                480
+      2.0,           // Octave             576
+      9 / 4,         // Octave + 9/8       648
+      5 / 2,         // Octave + 5/4       720
+      3.0,           // Octave + 3/2       864
+      10 / 3,        // Octave + 5/3       960
+      4.0,           // Two octaves        1152
+      4.5            // Two octaves + 9/8  1296
     ];
 
     // Scale Definitions (Phase 7 Integration)
@@ -56,7 +58,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
         this.baseFreq * 1.125, // Major Second (324.0 Hz)
         this.baseFreq * 1.25,  // Major Third (360.0 Hz)
         this.baseFreq * 1.5,   // Perfect Fifth (432.0 Hz)
-        this.baseFreq * 1.666  // Major Sixth (480.0 Hz)
+        this.baseFreq * 5 / 3  // Major Sixth (480.0 Hz)
       ],
       phiHarmonic: Array.from({ length: 8 }, (_, n) => 144 * Math.pow(1.6180339887, n))
     };
@@ -64,7 +66,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
     // Element voice profiles for semantic audio
     this.elementProfiles = {
       Earth: {
-        freq: 196.0,  // Low, grounded
+        freq: 180.0,  // Low, grounded (lattice; was 196)
         waves: [1.0],
         attack: 0.04,
         decay: 0.35,
@@ -72,7 +74,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
         characteristic: 'grounded, structural'
       },
       Water: {
-        freq: 220.0,   // Flowing
+        freq: 216.0,   // Flowing (lattice; was 220)
         waves: [1.0, 1.5],
         attack: 0.02,
         decay: 0.28,
@@ -80,7 +82,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
         characteristic: 'fluid, adaptive'
       },
       Fire: {
-        freq: 246.94,  // Bright, active
+        freq: 240.0,   // Bright, active (lattice; was 246.94)
         waves: [1.0, 2.0],
         attack: 0.03,
         decay: 0.24,
@@ -88,7 +90,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
         characteristic: 'sharp, direct'
       },
       Air: {
-        freq: 293.66,  // Ethereal, light
+        freq: 324.0,   // Ethereal, light (lattice step above the base; was 293.66)
         waves: [1.0],
         attack: 0.08,
         decay: 0.45,
@@ -170,6 +172,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
    * @param {number} dwellMs - hover duration before this fired (for micro-delay)
    */
   async playHoverBell(index, element = null, dwellMs = 0) {
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     if (!this.isInitialized) {
       await this.initialize();
     }
@@ -221,6 +224,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
    * Used for buttons and decisive interactions
    */
   async playClickChord() {
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     if (!this.isInitialized) {
       await this.initialize();
     }
@@ -234,8 +238,8 @@ window.SonnetEngineTone = class SonnetEngineTone {
     // a rapid visitor gets a tighter, more percussive response
     const decay = this.groove ? Math.min(1.5, this.groove.getSuggestedDecayTime() * 1.2) : 0.9;
 
-    // Phi-based triad: root — perfect fifth — golden ratio
-    [1.0, 1.5, 1.618033].forEach((ratio, i) => {
+    // Lattice triad: root — perfect fifth — major sixth (5/3 stands where φ stood)
+    [1.0, 1.5, 5 / 3].forEach((ratio, i) => {
       const synth = new Tone.Synth({
         oscillator: { type: 'sine' },
         envelope: { attack: 0.015, decay, sustain: 0.0, release: 0.1 }
@@ -269,6 +273,7 @@ window.SonnetEngineTone = class SonnetEngineTone {
    * Each element has unique characteristics for semantic audio
    */
   async playElementVoice(element) {
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     if (!this.isInitialized) {
       await this.initialize();
     }

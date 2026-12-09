@@ -1950,7 +1950,7 @@ class CoursePingEngine {
   }
 
   triggerPing() {
-    if (!this.initialized) return;
+    if (!this.initialized || (window.HDMComfort && window.HDMComfort.quiet)) return;
     const now = Tone.now();
     this.gain.gain.setValueAtTime(0, now);
     this.gain.gain.linearRampToValueAtTime(0.18, now + 0.1);
@@ -1961,7 +1961,7 @@ class CoursePingEngine {
   }
   
   triggerChime(freq) {
-    if (!this.initialized) return;
+    if (!this.initialized || (window.HDMComfort && window.HDMComfort.quiet)) return;
     try {
       this.chimeSynth.triggerAttackRelease(freq, '1.5s');
     } catch(e) {}
@@ -2049,7 +2049,7 @@ function unlockNextChapter(currentChapterNum) {
 // Interactive Topological Legend Audio
 function playInterval(ratio) {
   audio.init().then(() => {
-    const freq = 216 * ratio;
+    const freq = 216 * ratio; // 216 lattice root; the 1.618 legend item is a deliberate φ interval
     audio.triggerChime(freq);
   });
 }
@@ -2166,7 +2166,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = document.querySelectorAll('.culture-card, .quote-card, .guide-card, .honoring-card');
   cards.forEach((card, idx) => {
     card.addEventListener('mouseenter', () => {
-      const frequencies = [432, 486, 540, 576, 648];
+      // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+      const frequencies = [432, 480, 576, 648, 720]; // lattice pentatonic from 432 (was 432 · 486 · 540 · 576 · 648)
       const freq = frequencies[idx % frequencies.length];
       audio.triggerChime(freq);
     });
@@ -2196,7 +2197,7 @@ window.initiateStillness = async function() {
         envelope: { attack: 4, decay: 0, sustain: 1, release: 8 }
       }).toDestination();
       stillnessDrone.volume.value = -12;
-      stillnessDrone.triggerAttack("E2");
+      if (!(window.HDMComfort && window.HDMComfort.quiet)) stillnessDrone.triggerAttack(81); // lattice (was E2)
     }
   } catch (e) {
     console.warn("Drone audio failed:", e);
@@ -2239,5 +2240,6 @@ window.addEventListener('DOMContentLoaded', function () {
 });
 
 </script>
+<script src="../js/comfort.js"></script>
 </body>
 </html>

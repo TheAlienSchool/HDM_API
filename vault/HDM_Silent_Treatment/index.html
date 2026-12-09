@@ -241,6 +241,61 @@
             min-height: 400px;
         }
 
+
+        /* ── The Fundamental :: Silo Lab ── */
+        .silo-fundamental .section-description em { color: var(--sand); }
+        .silo-equation { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 10px auto 40px; padding: 26px 20px; max-width: 760px; border: 1px solid rgba(196,98,45,0.28); border-radius: 4px; background: rgba(196,98,45,0.04); text-align: center; }
+        .silo-eq-label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); }
+        .silo-eq-expr { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.4em, 3.4vw, 2.1em); color: var(--sand); }
+        .silo-eq-expr sub { font-size: 0.5em; letter-spacing: 0.04em; }
+        .silo-eq-note { font-size: 1em; color: var(--ink-light); }
+        .silo-eq-note a { color: var(--terra); }
+        .silo-registers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1000px; margin: 0 auto 46px; }
+        .silo-registers > div { border-top: 1px solid rgba(196,98,45,0.35); padding-top: 14px; }
+        .silo-registers dt { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+        .silo-registers dd { margin: 0; font-size: 1.05em; line-height: 1.6; color: var(--sand-mid); }
+        .silo-lab { max-width: 1000px; margin: 0 auto; border: 1px solid rgba(240,234,216,0.12); border-radius: 6px; background: radial-gradient(circle at 30% 40%, rgba(196,98,45,0.07), rgba(14,14,14,0.9) 70%); padding: 30px; }
+        .silo-lab-head h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 1.7em; color: var(--sand); margin: 0 0 6px; }
+        .silo-lab-head p { margin: 0 0 22px; color: var(--sand-mid); font-size: 1.05em; line-height: 1.6; }
+        .silo-lab-body { display: grid; grid-template-columns: minmax(220px, 1fr) 1.15fr; gap: 30px; align-items: start; }
+        .silo-stage { width: 100%; max-width: 360px; margin: 0 auto; display: block; }
+        .silo-voice { fill: none; stroke: rgba(240,234,216,0.5); stroke-width: 1; stroke-dasharray: 2 7; transition: opacity 0.9s ease; }
+        .silo-wall { fill: rgba(150,190,210,0.035); stroke: rgba(170,205,225,0.55); stroke-width: 1.2; transition: opacity 0.9s ease, stroke-width 0.9s ease; }
+        .silo-wall.fresh { animation: silo-crystallize 0.9s ease-out; }
+        @keyframes silo-crystallize { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+        #silo-walls { transform-origin: 160px 160px; }
+        .silo-wall { transform-origin: 160px 160px; }
+        .silo-core { fill: #e8a55c; transition: r 0.9s ease, opacity 0.9s ease; }
+        .silo-core-halo { fill: rgba(232,165,92,0.16); transition: r 0.9s ease, opacity 0.9s ease; }
+        .silo-chart { width: 100%; display: block; }
+        .silo-axis { stroke: rgba(240,234,216,0.2); stroke-width: 1; }
+        .silo-pain-line { fill: none; stroke: #e8a55c; stroke-width: 2; stroke-linejoin: round; }
+        .silo-story-line { fill: none; stroke: rgba(170,205,225,0.9); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; }
+        .silo-gap-fill { fill: rgba(170,205,225,0.12); }
+        .silo-legend { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-light); margin: 8px 0 14px; display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center; }
+        .silo-legend span { display: inline-block; width: 16px; height: 3px; margin-right: 4px; vertical-align: middle; }
+        .lg-story { background: rgba(170,205,225,0.9); }
+        .lg-pain { background: #e8a55c; }
+        .lg-gap { background: rgba(170,205,225,0.25); height: 10px !important; }
+        .silo-readout { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.04em; color: var(--sand); margin: 0 0 18px; font-variant-numeric: tabular-nums; }
+        .silo-today-label { display: block; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.06em; color: var(--sand-mid); margin-bottom: 6px; }
+        .silo-today-label span { color: var(--ink-light); }
+        #silo-today { width: 100%; box-sizing: border-box; padding: 11px 13px; background: rgba(240,234,216,0.04); border: 1px solid rgba(240,234,216,0.18); border-radius: 3px; color: var(--sand); font: inherit; font-size: 1em; margin-bottom: 14px; }
+        .silo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .silo-actions button { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 16px; border-radius: 3px; cursor: pointer; border: 1px solid rgba(170,205,225,0.5); background: rgba(170,205,225,0.08); color: var(--sand); transition: background 0.25s ease, border-color 0.25s ease; }
+        .silo-actions #silo-new { border-color: rgba(232,165,92,0.7); background: rgba(232,165,92,0.12); }
+        .silo-actions button:hover { background: rgba(240,234,216,0.12); }
+        .silo-actions .silo-quiet-btn { border-color: rgba(240,234,216,0.18); background: transparent; color: var(--ink-light); }
+        .silo-actions button:disabled { opacity: 0.4; cursor: default; }
+        .silo-reflection { margin: 18px 0 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.15em; line-height: 1.6; color: var(--sand-mid); min-height: 3.2em; }
+        html.c-calm .silo-wall.fresh { animation: none; }
+        @media (max-width: 820px) {
+            .silo-registers { grid-template-columns: 1fr 1fr; }
+            .silo-lab { padding: 20px 16px; }
+            .silo-lab-body { grid-template-columns: 1fr; }
+            .silo-stage { max-width: 260px; }
+        }
+
         /* Step 2: The Crystal Silos */
         .hdm-silo {
             width: 280px;
@@ -712,6 +767,7 @@
 .breadcrumb-nav a { color: #C4622D; text-decoration: none; transition: color 0.2s; }
 .breadcrumb-nav a:hover { color: #C48C50; }
 .breadcrumb-sep { color: #C4622D; opacity: 0.45; }
+@media (max-width: 480px) { .breadcrumb-nav { padding: 10px 16px; gap: 6px; font-size: 11px; letter-spacing: 0.03em; white-space: nowrap; } }
 </style>
 <nav class="breadcrumb-nav" aria-label="Ecosystem breadcrumb">
   <a href="../../index.html">← HIA Hub</a>
@@ -823,6 +879,66 @@
                 Each person reaches toward connection through crystallized barriers :: neither fully aware that both are building the architecture that prevents arrival. The Silent Treatment is architectural isolation, constructed in real time by both people.
             </p>
         </div>
+
+
+        <!-- ── THE FUNDAMENTAL :: Crystal Silo Effect (Memeticist's door) ── -->
+        <section class="section silo-fundamental" id="crystal-silo-fundamental" aria-labelledby="silo-fund-title">
+            <div class="section-header">
+                <p class="section-number">The Fundamental</p>
+                <h2 class="section-title" id="silo-fund-title">Why do the same patterns keep repeating?</h2>
+                <p class="section-description">
+                    The Crystal Silo Effect, in one line: <em>the story changes more slowly than the pain.</em> A silo begins as shelter, built in an emergency. Each retelling of the same story adds a wall. The feeling inside heals on its own schedule; the walls stay until a new telling moves them.
+                </p>
+            </div>
+
+            <div class="silo-equation" role="note">
+                <span class="silo-eq-label">HDM variable · Crystal Silo Effect</span>
+                <span class="silo-eq-expr">Δ<sub>story</sub> / Δ<sub>time</sub> &nbsp;≥&nbsp; Δ<sub>pain</sub> / Δ<sub>time</sub></span>
+                <span class="silo-eq-note">First met in <a href="../../explorers/pain-creates-stories.html">Pain Creates Stories</a>. Here, the same equation becomes a room you can stand in.</span>
+            </div>
+
+            <dl class="silo-registers">
+                <div><dt>I · Felt</dt><dd>The same tightness, arriving on cue, before the mind names it.</dd></div>
+                <div><dt>II · Named</dt><dd>“This always happens.” “Here we go again.” The words that repeat.</dd></div>
+                <div><dt>III · Measured</dt><dd>The distance between the story’s size and the pain’s size today. This page calls it the unoccupied container.</dd></div>
+                <div><dt>IV · Lived</dt><dd>A telling that matches today. The walls thin, and the other person’s voice reaches you again.</dd></div>
+            </dl>
+
+            <div class="silo-lab" id="silo-lab">
+                <div class="silo-lab-head">
+                    <h3>The Silo Lab</h3>
+                    <p>Each choice lets one day pass. The pain eases a little every day, on its own. You choose how the story is told.</p>
+                </div>
+                <div class="silo-lab-body">
+                    <svg class="silo-stage" id="silo-stage" viewBox="0 0 320 320" role="img" aria-labelledby="silo-stage-desc">
+                        <desc id="silo-stage-desc">A glowing point of feeling at the center, with no crystal walls around it yet.</desc>
+                        <circle class="silo-voice" cx="160" cy="160" r="150"></circle>
+                        <g id="silo-walls"></g>
+                        <circle class="silo-core-halo" id="silo-core-halo" cx="160" cy="160" r="30"></circle>
+                        <circle class="silo-core" id="silo-core" cx="160" cy="160" r="13"></circle>
+                    </svg>
+                    <div class="silo-side">
+                        <svg class="silo-chart" id="silo-chart" viewBox="0 0 320 140" role="img" aria-labelledby="silo-chart-desc">
+                            <desc id="silo-chart-desc">Chart of story size and pain size over the days. Both begin at 100.</desc>
+                            <path id="silo-gap" class="silo-gap-fill" d=""></path>
+                            <polyline id="silo-pain-line" class="silo-pain-line" points=""></polyline>
+                            <polyline id="silo-story-line" class="silo-story-line" points=""></polyline>
+                            <line x1="20" y1="122" x2="310" y2="122" class="silo-axis"></line>
+                        </svg>
+                        <p class="silo-legend"><span class="lg-story"></span>Story <span class="lg-pain"></span>Pain <span class="lg-gap"></span>Unoccupied container</p>
+                        <p class="silo-readout" id="silo-readout" aria-live="polite">Day 0 · Pain 100 · Story 100 · Unoccupied container 0 · Walls 0 of 7</p>
+                        <label class="silo-today-label" for="silo-today">Today it feels like… <span>(optional, stays on this page)</span></label>
+                        <input type="text" id="silo-today" maxlength="90" placeholder="a dull ache, mostly quiet" autocomplete="off">
+                        <div class="silo-actions">
+                            <button type="button" id="silo-same">Tell it the same way</button>
+                            <button type="button" id="silo-new">Say how it feels today</button>
+                            <button type="button" id="silo-reset" class="silo-quiet-btn">Begin again</button>
+                        </div>
+                        <p class="silo-reflection" id="silo-reflection">Begin with either choice. Watch the center, the walls, and the space between the two lines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <div class="section">
             <div class="section-header">
@@ -1357,5 +1473,137 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     };
+</script>
+<script src="../../js/comfort.js"></script>
+
+<script>
+/* Silo Lab :: the Crystal Silo Effect as a room you can stand in.
+   Model: pain eases 20% each day on its own. "Same telling" keeps the story's size.
+   "Today's telling" moves the story 60% of the way to today's pain.
+   Each same telling adds one wall (up to 7); each telling from today clears one,
+   and all of them clear once story and pain meet. */
+(function () {
+  var lab = document.getElementById('silo-lab'); if (!lab) return;
+  var MAX_DAYS = 12, MAX_WALLS = 7;
+  var $ = function (id) { return document.getElementById(id); };
+  var wallsG = $('silo-walls'), core = $('silo-core'), halo = $('silo-core-halo');
+  var voice = lab.querySelector('.silo-voice');
+  var days, walls, lastSaid;
+
+  function hexPath(r) {
+    var p = [];
+    for (var i = 0; i < 6; i++) { var a = Math.PI / 6 + i * Math.PI / 3; p.push((160 + r * Math.cos(a)).toFixed(1) + ',' + (160 + r * Math.sin(a)).toFixed(1)); }
+    return 'M' + p.join('L') + 'Z';
+  }
+
+  // ── Sound: the core sings on 180 Hz (the Name movement's root); walls muffle it ──
+  var snd = null;
+  function quiet() { return !!(window.HDMComfort && window.HDMComfort.quiet); }
+  function sound() {
+    if (snd || !window.Tone || quiet()) return snd;
+    try {
+      Tone.start();
+      var filt = new Tone.Filter(2400, 'lowpass').toDestination();
+      var core = new Tone.Oscillator({ frequency: 180, type: 'sine', volume: -30 }).connect(filt).start();
+      var glass = new Tone.FMSynth({ harmonicity: 3.01, modulationIndex: 6, envelope: { attack: 0.002, decay: 0.5, sustain: 0, release: 0.6 }, volume: -24 }).toDestination();
+      var open = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'sine' }, envelope: { attack: 0.05, decay: 0.8, sustain: 0.1, release: 1.8 }, volume: -20 }).toDestination();
+      snd = { filt: filt, core: core, glass: glass, open: open };
+    } catch (e) { snd = null; }
+    return snd;
+  }
+  // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+  // Eight seals climb the 144 lattice from 180 (was a pentatonic on 180: 202.5 · 225 · 270 · 300 · 405 · 450 sat between lattice tones)
+  var LATTICE = [180, 216, 240, 288, 324, 360, 432, 480];
+  function sealSound(n) {
+    var s = sound(); if (!s) return;
+    try { s.filt.frequency.rampTo(2400 / (1 + n * 0.9), 0.8); s.glass.triggerAttackRelease(LATTICE[Math.min(n, 7)] * 2, '16n'); } catch (e) {}
+  }
+  function openSound(n) {
+    var s = sound(); if (!s) return;
+    try { s.filt.frequency.rampTo(2400 / (1 + n * 0.9), 1.2); var t = Tone.now(); s.open.triggerAttackRelease(288, '8n', t, 0.4); s.open.triggerAttackRelease(360, '4n', t + 0.18, 0.5); } catch (e) {}
+  }
+  function hush() { if (snd) { try { snd.core.volume.rampTo(-Infinity, 0.4); } catch (e) {} } }
+  (window._originalAddEventListener ? function (t, ty, f) { window._originalAddEventListener.call(t, ty, f); } : function (t, ty, f) { t.addEventListener(ty, f); })(document, 'hdm:comfort', function () { if (quiet()) hush(); else if (snd) { try { snd.core.volume.rampTo(-30, 0.6); } catch (e) {} } });
+
+  // ── Drawing ──
+  function x(d) { return 20 + d * (290 / MAX_DAYS); }
+  function y(v) { return 122 - v; }
+  function draw(fresh, target) {
+    var last = days[days.length - 1];
+    var gap = Math.max(0, last.story - last.pain);
+    if (target == null) target = walls;
+    while (wallsG.children.length > target) wallsG.removeChild(wallsG.lastChild);
+    while (wallsG.children.length < target) {
+      var i = wallsG.children.length;
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', hexPath(36 + i * 15));
+      p.setAttribute('class', 'silo-wall' + (fresh ? ' fresh' : ''));
+      wallsG.appendChild(p);
+    }
+    walls = target;
+    // the feeling at the center shrinks as it heals; the walls answer only to the story
+    var r = 5 + 8 * (last.pain / 100);
+    core.setAttribute('r', r.toFixed(1)); halo.setAttribute('r', (r * 2.3).toFixed(1));
+    voice.style.opacity = (1 - walls / (MAX_WALLS + 1)).toFixed(2);
+
+    var pts = function (k) { return days.map(function (d, i) { return x(i).toFixed(1) + ',' + y(d[k]).toFixed(1); }).join(' '); };
+    $('silo-pain-line').setAttribute('points', pts('pain'));
+    $('silo-story-line').setAttribute('points', pts('story'));
+    var top = days.map(function (d, i) { return x(i).toFixed(1) + ',' + y(d.story).toFixed(1); });
+    var bot = days.map(function (d, i) { return x(i).toFixed(1) + ',' + y(d.pain).toFixed(1); }).reverse();
+    $('silo-gap').setAttribute('d', 'M' + top.concat(bot).join('L') + 'Z');
+
+    var day = days.length - 1;
+    $('silo-readout').textContent = 'Day ' + day + ' · Pain ' + Math.round(last.pain) + ' · Story ' + Math.round(last.story) + ' · Unoccupied container ' + Math.round(gap) + ' · Walls ' + walls + ' of ' + MAX_WALLS;
+    $('silo-stage-desc').textContent = 'A point of feeling at the center, size ' + Math.round(last.pain) + ' of 100, inside ' + walls + ' crystal wall' + (walls === 1 ? '' : 's') + '. The outer ring, the other person’s voice, is ' + (walls >= 5 ? 'faint' : walls >= 2 ? 'softened' : 'clear') + '.';
+    $('silo-chart-desc').textContent = 'Day ' + day + ': story size ' + Math.round(last.story) + ', pain size ' + Math.round(last.pain) + '. The shaded space between them is the unoccupied container.';
+    var done = day >= MAX_DAYS;
+    $('silo-same').disabled = done; $('silo-new').disabled = done;
+  }
+
+  function reflect(kind) {
+    var last = days[days.length - 1], gap = last.story - last.pain, day = days.length - 1, msg;
+    if (kind === 'same') {
+      msg = walls >= MAX_WALLS
+        ? 'Seven walls. The feeling at the center is small now, and the silo stands at full height. One telling from today begins the opening.'
+        : 'The same story, one day later. The pain eased on its own; the story kept its size. A wall crystallizes in the space between.';
+    } else {
+      msg = gap < 3
+        ? 'The story and the pain meet. The silo is a shelter again, sized to what is here.'
+        : 'A telling from today. The story moves toward the pain, and a wall clears. The other voice reaches a little further in.';
+      if (lastSaid) msg = 'Today: “' + lastSaid + '.” ' + msg;
+    }
+    if (day >= MAX_DAYS) msg += ' Twelve days walked. Begin again to try another path.';
+    $('silo-reflection').textContent = msg;
+  }
+
+  function step(kind) {
+    var last = days[days.length - 1];
+    var pain = last.pain * 0.8;
+    var story = kind === 'same' ? last.story : last.story - (last.story - pain) * 0.6;
+    days.push({ pain: pain, story: story });
+    var before = walls;
+    var next = kind === 'same' ? Math.min(MAX_WALLS, walls + 1) : (story - pain < 3 ? 0 : Math.max(0, walls - 1));
+    if (kind === 'new') { var t = $('silo-today').value.trim().replace(/[.\s]+$/, ''); lastSaid = t || null; } else lastSaid = null;
+    draw(true, next);
+    if (walls > before) sealSound(walls); else if (kind === 'new') openSound(walls); else sealSound(walls);
+    reflect(kind);
+  }
+
+  function reset() {
+    days = [{ pain: 100, story: 100 }]; walls = 0; lastSaid = null;
+    while (wallsG.firstChild) wallsG.removeChild(wallsG.firstChild);
+    $('silo-today').value = '';
+    $('silo-reflection').textContent = 'Begin with either choice. Watch the center, the walls, and the space between the two lines.';
+    if (snd) { try { snd.filt.frequency.rampTo(2400, 0.8); } catch (e) {} }
+    draw(false, 0);
+  }
+
+  $('silo-same').addEventListener('click', function () { step('same'); });
+  $('silo-new').addEventListener('click', function () { step('new'); });
+  $('silo-reset').addEventListener('click', reset);
+  $('silo-today').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); step('new'); } });
+  reset();
+})();
 </script>
 </body>

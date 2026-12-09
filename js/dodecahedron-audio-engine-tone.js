@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * Dodecahedron Audio Engine — Tone.js Edition
  * ═══════════════════════════════════════════════════════════════
  * 
@@ -14,6 +16,23 @@
  *  - Stereo positioning and frequency detune
  */
 
+// HIA lattice helper :: snaps any Hz to the nearest 144 Hz × just pentatonic tone (any octave)
+if (typeof window !== 'undefined' && !window.latticeHz) {
+  window.latticeHz = function (hz) {
+    var R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3], best = 144, bd = Infinity;
+    if (!(hz > 0)) return 144;
+    var k0 = Math.floor(Math.log2(hz / 144));
+    for (var k = k0 - 1; k <= k0 + 1; k++) {
+      for (var i = 0; i < 5; i++) {
+        var f = 144 * R[i] * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+    }
+    return best;
+  };
+}
+
+
 class DodecahedronAudioEngineTone {
     constructor(options = {}) {
         this.initialized = false;
@@ -25,10 +44,10 @@ class DodecahedronAudioEngineTone {
                 base: { osc: 'triangle', gain: 0.024, attack: 0.040, decay: 0.350, detuneCents: 12, wet: 0.45 },
                 harmonics: [
                     { interval: -12, gain: 0.18, osc: 'sine', decayMult: 2.2 },
-                    { interval: 7, gain: 0.10, osc: 'triangle', decayMult: 1.4 }
+                    { interval: 7, ratio: 3 / 2, gain: 0.10, osc: 'triangle', decayMult: 1.4 }
                 ],
                 biotexture: { enabled: true, type: 'brown', filterType: 'lowpass', filterCutoff: 120, gain: 0.012, modulationHz: 0.1 },
-                kineticSnap: { enabled: true, osc: 'square', durationMs: 15, startFreq: 400, endFreq: 80, gain: 0.035 }
+                kineticSnap: { enabled: true, osc: 'square', durationMs: 15, startFreq: 432, endFreq: 81, gain: 0.035 }
             },
             Fire: {
                 base: { osc: 'sine', gain: 0.018, attack: 0.035, decay: 0.240, detuneCents: 18, wet: 0.60 },
@@ -38,7 +57,7 @@ class DodecahedronAudioEngineTone {
             Water: {
                 base: { osc: 'sine', gain: 0.022, attack: 0.015, decay: 0.280, detuneCents: 4, wet: 0.85 },
                 biotexture: { enabled: false },
-                kineticSnap: { enabled: true, osc: 'sine', durationMs: 25, startFreq: 2500, endFreq: 400, gain: 0.040 }
+                kineticSnap: { enabled: true, osc: 'sine', durationMs: 25, startFreq: 2592, endFreq: 432, gain: 0.040 }
             },
             Air: {
                 base: { osc: 'sine', gain: 0.018, attack: 0.080, decay: 0.450, detuneCents: 24, wet: 0.72 },
@@ -53,7 +72,7 @@ class DodecahedronAudioEngineTone {
                     { interval: -24, gain: 0.20, osc: 'sine', decayMult: 3.0 }
                 ],
                 biotexture: { enabled: true, type: 'brown', filterType: 'bandpass', filterCutoff: 432, gain: 0.010, modulationHz: 4.0 },
-                kineticSnap: { enabled: true, osc: 'triangle', durationMs: 40, startFreq: 8000, endFreq: 8000, gain: 0.025 },
+                kineticSnap: { enabled: true, osc: 'triangle', durationMs: 40, startFreq: 7680, endFreq: 7680, gain: 0.025 },
                 ghostChance: 0.85, ghostStepOffset: 7, ghostDelayMs: 110
             }
         };
@@ -192,6 +211,7 @@ class DodecahedronAudioEngineTone {
      */
     async playAudioStack(faceNum, isGhost = false) {
         if (!this.soundEnabled) return;
+        if (window.HDMComfort && window.HDMComfort.quiet) return;
 
         const now = performance.now();
         if (now - this.lastToneTime < 120) return; // Throttle
@@ -201,8 +221,8 @@ class DodecahedronAudioEngineTone {
 
         const element = this.FACE_ELEMENTS[faceNum - 1] || 'Earth';
         const profile = this.ELEMENT_VOICE_PROFILES[element];
-        const faceData = window.faceData?.[faceNum] || { freq: 440 };
-        const baseFreq = faceData.freq || 440;
+        const faceData = window.faceData?.[faceNum] || { freq: 432 };
+        const baseFreq = window.latticeHz(faceData.freq || 432);
 
         // Fade biotexture to this element
         this.fadeToBiotexture(element);
@@ -226,7 +246,7 @@ class DodecahedronAudioEngineTone {
         // Play harmonics if defined
         if (profile.harmonics) {
             for (const harmonic of profile.harmonics) {
-                const harmonicFreq = this.getFreqFromInterval(baseFreq, harmonic.interval);
+                const harmonicFreq = harmonic.ratio ? baseFreq * harmonic.ratio : this.getFreqFromInterval(baseFreq, harmonic.interval);
                 this.playOscillator(
                     harmonic.osc,
                     harmonicFreq,

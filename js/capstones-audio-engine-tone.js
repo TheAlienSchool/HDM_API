@@ -1,15 +1,18 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * CAPSTONES AUDIO ENGINE (Tone.js)
  * 
  * Mathematical Harmony: Face Card Sonification
  * 
  * Each of the 12 dodecahedral faces is a bell tone calculated precisely
- * using harmonic series and the Golden Ratio (Phi = 1.618). When a visitor's
+ * on the HIA lattice, one pentatonic step per face. When a visitor's
  * cursor hovers over a face card, the mathematical frequency sings—making
  * the invisible architecture audible.
  * 
  * Base frequency: 288 Hz (Aether/Unity frequency)
- * Ratios: Harmonic series + Phi + Fibonacci intervals
+ * Ratios: twelve ascending steps of the just pentatonic (1 · 9/8 · 5/4 · 3/2 · 5/3)
+ *         across three octaves :: 288 → 1296 Hz
  */
 
 class CapstoneAudioEngineTone {
@@ -18,20 +21,20 @@ class CapstoneAudioEngineTone {
     this.synths = [];
     this.isInitialized = false;
 
-    // Harmonic series + Golden Ratio intervals for each face
+    // Twelve faces climb the HIA lattice degree by degree (288 Hz root)
     this.mathematicalRatios = [
-      1.0,           // Face 1: Root
-      1.125,         // Face 2: 9/8 Major Second
-      1.25,          // Face 3: 5/4 Major Third
-      1.333,         // Face 4: 4/3 Perfect Fourth
-      1.5,           // Face 5: 3/2 Perfect Fifth
-      1.618033,      // Face 6: The Golden Ratio (Phi)
-      1.666,         // Face 7: 5/3 Major Sixth
-      1.875,         // Face 8: 15/8 Major Seventh
-      2.0,           // Face 9: Octave
-      2.25,          // Face 10: Octave + Major Second
-      2.5,           // Face 11: Octave + Major Third
-      2.618033       // Face 12: Octave + Golden Ratio
+      1.0,           // Face 1: Root            288
+      9 / 8,         // Face 2: 9/8             324
+      5 / 4,         // Face 3: 5/4             360
+      3 / 2,         // Face 4: 3/2             432
+      5 / 3,         // Face 5: 5/3             480
+      2.0,           // Face 6: Octave          576
+      9 / 4,         // Face 7: Octave + 9/8    648
+      5 / 2,         // Face 8: Octave + 5/4    720
+      3.0,           // Face 9: Octave + 3/2    864
+      10 / 3,        // Face 10: Octave + 5/3   960
+      4.0,           // Face 11: Two octaves    1152
+      4.5            // Face 12: Two oct + 9/8  1296
     ];
   }
 
@@ -47,6 +50,7 @@ class CapstoneAudioEngineTone {
    * @param {number} faceIndex - 0-11 (maps to Face 1-12)
    */
   async playHoverBell(faceIndex) {
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     await this.initialize();
 
     // Calculate frequency using mathematical ratios
@@ -78,7 +82,7 @@ class CapstoneAudioEngineTone {
     filter.toDestination();
 
     // Play the tone with very subtle gain (brushing dust off glass)
-    synth.triggerAttackRelease('0.5s', Tone.now());
+    synth.triggerAttackRelease(freq, '0.5s', Tone.now());
 
     // Track synth for cleanup
     this.synths.push(synth);

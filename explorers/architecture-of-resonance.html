@@ -100,12 +100,39 @@
             opacity: 0.4;
         }
         .rave-hit {
-            color: #ffffff !important;
+            color: var(--copper) !important;
             border-color: var(--copper) !important;
-            text-shadow: 0 0 20px var(--copper), 0 0 40px var(--copper) !important;
-            transform: scale(1.02) translateX(2px) !important;
-            transition: all 0.05s ease-out !important;
+            text-shadow: 0 0 10px var(--copper-dim) !important;
+            transform: translateX(2px) !important;
+            transition: all 0.12s ease-out !important;
         }
+        /* ── MARSTASTIC MODE · MARS '27 ── */
+        .mars-door { margin-top: 2rem; display: grid; gap: 0.75rem; justify-items: start; }
+        .mars-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 4px; cursor: pointer;
+            border: 1px solid #00b8c4; background: linear-gradient(90deg, rgba(0,184,196,0.12), rgba(200,0,200,0.10));
+            color: #E8F8FA; font: 700 11px/1 'Space Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase;
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .mars-btn:hover, .mars-btn:focus-visible { background: linear-gradient(90deg, rgba(0,184,196,0.25), rgba(200,0,200,0.2)); box-shadow: 0 0 18px rgba(0,184,196,0.3); }
+        .mars-ed { padding: 3px 7px; border-radius: 3px; background: rgba(200,0,200,0.25); color: #FFD9FF; letter-spacing: 0.1em; }
+        .mars-hint { margin: 0; max-width: 560px; font-size: 13px; line-height: 1.6; color: var(--parchment-dim); }
+        .mars-hint kbd { display: inline-block; min-width: 1.4em; padding: 1px 5px; margin: 0 1px; border: 1px solid var(--divider); border-radius: 3px; font: 11px/1.4 'Space Mono', monospace; text-align: center; color: var(--parchment); }
+        #mars-banner {
+            position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 9999;
+            display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
+            padding: 9px 12px 9px 18px; border-radius: 22px; border: 1px solid #00b8c4; background: rgba(0, 8, 16, 0.88);
+            font: 700 10px/1.3 'Space Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #CFF7FA;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.5); max-width: calc(100vw - 24px);
+        }
+        #mars-banner[hidden] { display: none; }
+        .mars-banner-note { font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: #9FD8DD; }
+        .mars-banner-note:empty { display: none; }
+        #btn-earth { padding: 7px 12px; border-radius: 14px; border: 1px solid #ff6bff; background: transparent; color: #FFD9FF; font: inherit; cursor: pointer; }
+        #btn-earth:hover { background: rgba(255,107,255,0.15); }
+        body.marstastic .ingredient-qty { display: none; }
+        body.marstastic .mars-door { display: none; }
+        body.marstastic .container { padding-top: 64px; }
         @media print {
             body {
                 background: white !important;
@@ -426,6 +453,11 @@
     </div>
     <div class="stillness-node" onclick="initiateStillness()" title="Tea on the Moon Protocol">⊙</div>
     <div class="stillness-countdown" id="stillnessTracker">TEA ON THE MOON :: 60</div>
+    <div id="mars-banner" role="status" hidden>
+        <span class="mars-banner-title">Marstastic Mode · Mars ’27</span>
+        <span class="mars-banner-note" id="mars-banner-note"></span>
+        <button type="button" id="btn-earth">Return to Earth</button>
+    </div>
 
     <div class="container">
 
@@ -433,6 +465,11 @@
             <div class="eyebrow">HIA Exercise Æssay · Mathematical Flexibility</div>
             <h1>Electric Mimos Martian<br>Stone Fruit Crumble</h1>
             <div class="header-meta">Created April 06, 2026 · Thermal Cartography Engine</div>
+
+            <div class="mars-door">
+                <button type="button" id="btn-marstastic" class="mars-btn"><span aria-hidden="true">◈</span> Enter Marstastic Mode <span class="mars-ed">Mars ’27</span></button>
+                <p class="mars-hint">The algorave edition of this recipe. The twelve faces of the dodecahedron become twelve terrains, the score lifts to 144&nbsp;BPM, and the field turns Martian. Sound on. Or type <kbd>↑</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>↓</kbd><kbd>P</kbd><kbd>M</kbd> anywhere on this page.</p>
+            </div>
 
             <div class="protocol-highlight" style="margin-top: 2rem; border-color: var(--copper-dim);">
                 "Your fruit crumble is yummy! Glad you joined the pie crumble tart cult."
@@ -1136,7 +1173,10 @@
                         setTimeout(() => { if(isDronePlaying) renderSonaCanvas(1.0, -1); }, 250);
 
                         // 2. Three.js Algorave Sync
-                        if (typeof isMarstastic !== 'undefined' && isMarstastic) {
+                        if (typeof isMarstastic !== 'undefined' && isMarstastic && window.HDMComfort && window.HDMComfort.calm) {
+                            dodecaScale = 1.04 + (activeIdx * 0.01);
+                            innerScale = 0.95;
+                        } else if (typeof isMarstastic !== 'undefined' && isMarstastic) {
                             dodecaScale = 1.35 + (activeIdx * 0.1);
                             innerScale = 0.6 - (activeIdx * 0.05);
                             if(typeof dodecahedron !== "undefined") dodecahedron.rotation.x += 0.05;
@@ -1149,7 +1189,10 @@
                         // 3. Ingredient Algorave Sync
                         const domItems = document.querySelectorAll('.ingredient-row, .protocol-block h3, .header-meta, p');
                         if (domItems.length > 0) {
-                            const glitchCount = (typeof isMarstastic !== 'undefined' && isMarstastic) ? 5 : 1;
+                            const marsOn = (typeof isMarstastic !== 'undefined' && isMarstastic);
+                            const calm = !!(window.HDMComfort && window.HDMComfort.calm);
+                            // Photosensitive safety: every other note, two elements at most (≈2.4 hits/s at 144 BPM)
+                            const glitchCount = calm ? 0 : (marsOn ? (step % 2 === 0 ? 2 : 0) : 1);
                             for (let i = 0; i < glitchCount; i++) {
                                 const hitElement = domItems[Math.floor(Math.random() * domItems.length)];
                                 hitElement.classList.add('rave-hit');
@@ -1158,9 +1201,11 @@
                         }
 
                         // 4. Background Flicker on Downbeat
-                        if (typeof isMarstastic !== 'undefined' && isMarstastic && activeIdx === 0) {
-                            document.documentElement.style.setProperty('--background', '#002244');
-                            setTimeout(() => { document.documentElement.style.setProperty('--background', '#000810'); }, 100);
+                        if (typeof isMarstastic !== 'undefined' && isMarstastic && activeIdx === 0 && !(window.HDMComfort && window.HDMComfort.calm)) {
+                            // A slow, low-contrast swell on the downbeat in place of a hard flash
+                            document.body.style.transition = 'background-color 0.45s ease';
+                            document.documentElement.style.setProperty('--background', '#00142a');
+                            setTimeout(() => { document.documentElement.style.setProperty('--background', '#000810'); }, 450);
                         }
                     }
                 }, time);
@@ -1168,7 +1213,7 @@
                 step++;
             }, "8n");
 
-            Tone.Transport.bpm.value = 72;
+            Tone.Transport.bpm.value = (typeof isMarstastic !== 'undefined' && isMarstastic) ? 144 : 72;
             Tone.Transport.start();
             
             isDronePlaying = true;
@@ -1177,83 +1222,139 @@
             btn.style.color = "var(--background)";
         });
 
-        // ─── MARSTASTIC MODE (DODECA-FIELD) ─────────────────────────
+        // ─── MARSTASTIC MODE (DODECA-FIELD) · MARS '27 ─────────────
+        // Three doors: the header button, the code ↑ ↑ ↓ ↓ P M, and the address
+        // #marstastic. "Return to Earth" restores the recipe exactly.
         let isMarstastic = false;
-        const secretCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'p', 'm'];
-        let secretCodeIndex = 0;
-        
+        const SECRET = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'p', 'm'];
+        let secretIdx = 0;
+        let earth = null;   // the recipe as it stood before the mode
+
         window.addEventListener('keydown', (e) => {
-            if (e.key === secretCode[secretCodeIndex]) {
-                secretCodeIndex++;
-                if (secretCodeIndex === secretCode.length) {
-                    initiateMarstasticMode();
-                    secretCodeIndex = 0;
-                }
+            const t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+            const k = (e.key || '').toLowerCase();
+            if (k === SECRET[secretIdx]) {
+                secretIdx++;
+                if (secretIdx === SECRET.length) { secretIdx = 0; initiateMarstasticMode(true); }
             } else {
-                secretCodeIndex = 0;
+                secretIdx = (k === SECRET[0]) ? 1 : 0;
             }
         });
 
-        function initiateMarstasticMode() {
-            if (isMarstastic) return;
+        const MARS_VARS = { '--copper': '#00e5f0', '--copper-dim': '#007a82', '--parchment': '#ff8cff', '--background': '#000810', '--divider': '#2a0a2e' };
+        const TERRAINS = [
+            {
+                label: "The Inner Belt · 6 Faces", tag: "Weavers Territory", items: [
+                    { name: "01 ⊙ The Seed", note: "Potential · BLOOM face", base: 1, unit: "face" },
+                    { name: "02 ⟁ Awakening", note: "Emergence", base: 1, unit: "face" },
+                    { name: "03 ◈ Vitality", note: "Pulse", base: 1, unit: "face" },
+                    { name: "04 ⬡ Forming", note: "Structure", base: 1, unit: "face" },
+                    { name: "05 ✦ Imagination", note: "Expansion", base: 1, unit: "face" },
+                    { name: "06 ⊕ Relationship", note: "Union · BLOOM face", base: 1, unit: "face" }
+                ]
+            },
+            {
+                label: "The Outer Belt · 6 Faces", tag: "Shapers Territory", items: [
+                    { name: "07 ⟡ Initiation", note: "Threshold", base: 1, unit: "face" },
+                    { name: "08 ◐ Shadow-work", note: "Depth", base: 1, unit: "face" },
+                    { name: "09 ⊗ Integration", note: "Deep time · BLOOM face", base: 1, unit: "face" },
+                    { name: "10 ⌘ Stewardship", note: "Tending", base: 1, unit: "face" },
+                    { name: "11 ⊛ Generativity", note: "Multiplication", base: 1, unit: "face" },
+                    { name: "12 ◉ Harvest", note: "Abundance · BLOOM face", base: 1, unit: "face" }
+                ]
+            }
+        ];
+
+        let scoreStarting = false;
+        function startScore() {
+            const droneBtn = document.getElementById('btn-drone');
+            if (!droneBtn || scoreStarting || (typeof isDronePlaying !== 'undefined' && isDronePlaying)) return;
+            scoreStarting = true;                       // one start, even on a double tap
+            setTimeout(() => { scoreStarting = false; }, 2500);
+            droneBtn.click();
+        }
+
+        function initiateMarstasticMode(withSound) {
+            if (isMarstastic) { if (withSound) startScore(); return; }
             isMarstastic = true;
 
-            // 1. Shift Theme to pure Algorave Martian
-            document.documentElement.style.setProperty('--copper', '#00ffff');
-            document.documentElement.style.setProperty('--copper-dim', '#005555');
-            document.documentElement.style.setProperty('--parchment', '#ff00ff');
-            document.documentElement.style.setProperty('--background', '#000810');
-            document.documentElement.style.setProperty('--divider', '#220022');
-            document.body.style.fontFamily = "'Space Mono', monospace";
-            
-            const eyebrow = document.querySelector('.eyebrow');
-            if (eyebrow) eyebrow.innerText = "D O D E C A - F I E L D · ALGORAVE INITIATED";
+            const root = document.documentElement, cs = getComputedStyle(root);
+            const eyebrow = document.querySelector('header .eyebrow');
             const h1 = document.querySelector('h1');
+            earth = {
+                vars: Object.keys(MARS_VARS).reduce((o, k) => (o[k] = root.style.getPropertyValue(k), o), {}),
+                font: document.body.style.fontFamily,
+                eyebrow: eyebrow ? eyebrow.textContent : '',
+                h1: h1 ? h1.innerHTML : '',
+                ingredients: ingredients,
+                label: (document.getElementById('serving-label') || {}).textContent
+            };
+
+            // 1. The Martian palette
+            Object.keys(MARS_VARS).forEach(k => root.style.setProperty(k, MARS_VARS[k]));
+            document.body.style.fontFamily = "'Space Mono', monospace";
+            document.body.classList.add('marstastic');
+            if (eyebrow) eyebrow.textContent = "D O D E C A - F I E L D · Algorave Initiated · Mars ’27";
             if (h1) h1.innerHTML = "The DODECA-FIELD Grid<br>Has Awakened";
-            
-            // 2. Rewrite the ingredients matrix to the 12 Terrains
-            ingredients = [
-                {
-                    label: "The Inner Belt (6 Faces)", tag: "Weavers Territory", items: [
-                        { name: "01 ⊙ The Seed", note: "Potential · BLOOM Face", base: 4, unit: "medium" },
-                        { name: "02 ⟁ Awakening", note: "Emergence", base: 3, unit: "medium" },
-                        { name: "03 ◈ Vitality", note: "Pulse", base: 0.25, unit: "cup" },
-                        { name: "04 ⬡ Forming", note: "Structure", base: 3, unit: "tbsp" },
-                        { name: "05 ✦ Imagination", note: "Expansion", base: 4, unit: "tbsp" },
-                        { name: "06 ⊕ Relationship", note: "Union · BLOOM Face", base: 0.5, unit: "tsp" }
-                    ]
-                },
-                {
-                    label: "The Outer Belt (6 Faces)", tag: "Shapers Territory", items: [
-                        { name: "07 ⟡ Initiation", note: "Threshold", base: 0.75, unit: "cup" },
-                        { name: "08 ◐ Shadow-work", note: "Depth", base: 0.75, unit: "cup" },
-                        { name: "09 ⊗ Integration", note: "Deep Time · BLOOM Face", base: 1, unit: "tbsp" },
-                        { name: "10 ⌘ Stewardship", note: "Tending", base: 0.33, unit: "cup" },
-                        { name: "11 ⊛ Generativity", note: "Multiplication", base: 0.5, unit: "tsp" },
-                        { name: "12 ◉ Harvest", note: "Abundance · BLOOM Face", base: 8, unit: "tbsp" }
-                    ]
-                }
-            ];
+
+            // 2. The twelve terrains
+            ingredients = TERRAINS;
             renderIngredients();
 
-            // 3. Kick up the Audio Engine to Terminal Velocity
-            if (Tone.Transport.state === "started") {
-                Tone.Transport.bpm.rampTo(144, 2);
-            } else {
-                Tone.Transport.bpm.value = 144;
-            }
+            // 3. The score lifts to 144 BPM
+            if (Tone.Transport.state === "started") Tone.Transport.bpm.rampTo(144, 2);
+            else Tone.Transport.bpm.value = 144;
+            if (withSound) startScore();
 
-            // 4. Transform Three.js Materials
-            if (typeof material !== "undefined") {
-                material.color.setHex(0x00ffff);
-                material.opacity = 0.4;
-            }
-            if (typeof innerMat !== "undefined") {
-                innerMat.color.setHex(0xff00ff);
-                innerMat.opacity = 0.6;
-            }
+            // 4. The field turns
+            if (typeof material !== "undefined") { material.color.setHex(0x00e5f0); material.opacity = 0.4; }
+            if (typeof innerMat !== "undefined") { innerMat.color.setHex(0xff6bff); innerMat.opacity = 0.6; }
 
-            console.log("DODECA-FIELD OVERRIDE SUCCESSFUL.");
+            // 5. The banner and the way home
+            const banner = document.getElementById('mars-banner');
+            const note = document.getElementById('mars-banner-note');
+            if (note) note.textContent = (window.HDMComfort && window.HDMComfort.calm)
+                ? 'Calm motion is on: the rave keeps its sound and holds its light steady.'
+                : ((withSound || Tone.Transport.state === 'started') ? '' : 'Tap anywhere to start the score.');
+            if (banner) banner.hidden = false;
+            if (location.hash !== '#marstastic') history.replaceState(null, '', '#marstastic');
+            console.log(":: DODECA-FIELD · Marstastic Mode engaged.");
+        }
+
+        function returnToEarth() {
+            if (!isMarstastic || !earth) return;
+            isMarstastic = false;
+            const root = document.documentElement;
+            Object.keys(earth.vars).forEach(k => earth.vars[k] ? root.style.setProperty(k, earth.vars[k]) : root.style.removeProperty(k));
+            document.body.style.fontFamily = earth.font;
+            document.body.classList.remove('marstastic');
+            const eyebrow = document.querySelector('header .eyebrow');
+            const h1 = document.querySelector('h1');
+            if (eyebrow) eyebrow.textContent = earth.eyebrow;
+            if (h1) h1.innerHTML = earth.h1;
+            ingredients = earth.ingredients;
+            renderIngredients();
+            if (Tone.Transport.state === "started") Tone.Transport.bpm.rampTo(72, 2); else Tone.Transport.bpm.value = 72;
+            if (typeof material !== "undefined") { material.color.setHex(0xc8703a); material.opacity = 0.15; }
+            if (typeof innerMat !== "undefined") { innerMat.color.setHex(0x7d4420); innerMat.opacity = 0.25; }
+            document.getElementById('mars-banner').hidden = true;
+            history.replaceState(null, '', location.pathname + location.search);
+            const door = document.getElementById('btn-marstastic');
+            if (door) door.focus();
+        }
+
+        document.getElementById('btn-marstastic').addEventListener('click', () => initiateMarstasticMode(true));
+        document.getElementById('btn-earth').addEventListener('click', returnToEarth);
+        if (location.hash === '#marstastic' || /[?&]mode=marstastic\b/.test(location.search)) {
+            initiateMarstasticMode(false);
+            // Browsers wait for a gesture before sound: the first tap starts the score.
+            const firstTap = (e) => {
+                if (e.target && e.target.closest && e.target.closest('#btn-earth, #btn-drone, #btn-marstastic')) return;
+                window.removeEventListener('pointerdown', firstTap, true);
+                if (isMarstastic) { startScore(); const n = document.getElementById('mars-banner-note'); if (n && !(window.HDMComfort && window.HDMComfort.calm)) n.textContent = ''; }
+            };
+            window.addEventListener('pointerdown', firstTap, true);
         }
         // ── TEA ON THE MOON PROTOCOL ──
         let isStillnessActivating = false;

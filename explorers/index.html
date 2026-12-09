@@ -903,6 +903,16 @@
             <div class="card-ping">[ BUILD THE BLOOM ]</div>
         </a>
 
+        <!-- Exercise Æssay: The Martian Crumble + Marstastic Mode -->
+        <a href="architecture-of-resonance.html" class="explorer-card">
+            <div class="card-eyebrow">An Exercise Æssay · Mars ’27</div>
+            <div class="card-title">The Martian Stone Fruit Crumble</div>
+            <div class="card-description">
+                Mathematical flexibility as a recipe: scale it, score it, steep in it. Inside waits Marstastic Mode, the algorave edition where twelve faces become twelve terrains.
+            </div>
+            <div class="card-ping">[ ENTER THE KITCHEN ]</div>
+        </a>
+
         <!-- Steeping Note: Finity -->
         <a href="euclidiating-in-finity.html" class="explorer-card">
             <div class="card-eyebrow">A Steeping Note</div>
@@ -1389,7 +1399,8 @@
         envelope: { attack: 4, decay: 0, sustain: 1, release: 8 }
         }).toDestination();
         stillnessDrone.volume.value = -12;
-        stillnessDrone.triggerAttack("E2");
+        // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+        if (!(window.HDMComfort && window.HDMComfort.quiet)) stillnessDrone.triggerAttack(81); // was E2
     }
 
     let count = 60;
@@ -1509,6 +1520,7 @@
 
         function playTone(freq) {
           try {
+            if (window.HDMComfort && window.HDMComfort.quiet) return;
             const ctx = getAudioContext();
             if (!ctx || ctx.state !== 'running') return;
 

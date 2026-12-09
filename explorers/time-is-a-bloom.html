@@ -408,6 +408,7 @@ body.stillness-active .stillness-node { opacity: 0 !important; pointer-events: n
             await Tone.start();
         },
         playObservationTone: function (freq) {
+            if ((window.HDMComfort && window.HDMComfort.quiet)) return;
             var synth = new Tone.Synth({
                 oscillator: { type: 'sine' },
                 envelope:   { attack: 0.05, decay: 1.4, sustain: 0.04, release: 3.2 },

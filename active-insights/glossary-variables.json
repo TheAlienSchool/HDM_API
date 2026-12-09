@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "purpose": "The five HDM variables as four-register glossary seeds. Fields marked [KzA's voice] wait for KzA. Seeds stay out of the live tooltips until status becomes 'live'.",
+    "version": "0.1.0",
+    "updated": "2026-12-08",
+    "registers": "felt (I) · named (II) · measured (III) · lived (IV)",
+    "instruments": "atlas hrefs, relative to the site root; '#' anchors point inside a page"
+  },
+  "variables": [
+    {
+      "id": "crystal-silo-effect",
+      "term": "Crystal Silo Effect",
+      "category": "variable",
+      "status": "seed",
+      "seed_order": 1,
+      "door": "memeticist",
+      "movement": "name",
+      "registers": {
+        "felt": "[KzA's voice]",
+        "named": "[KzA's voice]",
+        "measured": "Δstory / Δtime ≥ Δpain / Δtime :: the story changes more slowly than the pain.",
+        "lived": "[KzA's voice]"
+      },
+      "instruments": ["explorers/pain-creates-stories.html", "vault/HDM_Silent_Treatment/index.html#crystal-silo-fundamental"],
+      "echoes": ["Surface Tension", "Center Point Awareness"],
+      "seed_from": "The Silent Treatment's Silo Lab (no MåGNET, by KzA's decision)"
+    },
+    {
+      "id": "trust-velocity",
+      "term": "Trust Velocity",
+      "category": "variable",
+      "status": "seed",
+      "seed_order": 2,
+      "door": "modeler",
+      "movement": "measure",
+      "registers": { "felt": "[KzA's voice]", "named": "[KzA's voice]", "measured": "[KzA's voice]", "lived": "[KzA's voice]" },
+      "instruments": [],
+      "echoes": ["Surface Tension", "Organizational Orrery"],
+      "seed_from": "CLOPS :: Strategic Patience"
+    },
+    {
+      "id": "surface-tension",
+      "term": "Surface Tension",
+      "category": "variable",
+      "status": "seed",
+      "seed_order": 3,
+      "door": "practitioner",
+      "movement": "notice",
+      "registers": { "felt": "[KzA's voice]", "named": "[KzA's voice]", "measured": "[KzA's voice]", "lived": "[KzA's voice]" },
+      "instruments": ["explorers/becoming-an-action-figure.html#facet-hands", "vault/HDM_Silent_Treatment/index.html"],
+      "echoes": ["Crystal Silo Effect", "Trust Velocity"],
+      "seed_from": "CLOPS :: The Grid Beneath Everything"
+    },
+    {
+      "id": "creative-resonance",
+      "term": "Creative Resonance",
+      "category": "variable",
+      "status": "seed",
+      "seed_order": 4,
+      "door": "shared-room",
+      "movement": "live",
+      "registers": { "felt": "[KzA's voice]", "named": "[KzA's voice]", "measured": "[KzA's voice]", "lived": "[KzA's voice]" },
+      "instruments": [],
+      "echoes": ["UNION", "Center Point Awareness"],
+      "seed_from": "GLEAM :: The Veil Is a Harp"
+    },
+    {
+      "id": "center-point-awareness",
+      "term": "Center Point Awareness",
+      "category": "variable",
+      "status": "seed",
+      "seed_order": 5,
+      "door": "shared-room",
+      "movement": "notice",
+      "registers": { "felt": "[KzA's voice]", "named": "[KzA's voice]", "measured": "[KzA's voice]", "lived": "[KzA's voice]" },
+      "instruments": ["vault/HDM_Silent_Treatment/index.html", "explorers/conscious-pause-timeline.html"],
+      "echoes": ["Crystal Silo Effect", "Creative Resonance"],
+      "seed_from": "ELLIAN :: Gratitude as Navigation"
+    }
+  ]
+}
