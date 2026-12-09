@@ -1609,10 +1609,12 @@ document.addEventListener('DOMContentLoaded', () => {
     var next = kind === 'same' ? Math.min(MAX_WALLS, walls + 1) : (story - pain < 3 ? 0 : Math.max(0, walls - 1));
     if (kind === 'new') { var t = $('silo-today').value.trim().replace(/[.\s]+$/, ''); lastSaid = t || null; } else lastSaid = null;
     draw(true, next);
-    if (walls > before) sealSound(walls); else if (kind === 'new') openSound(walls); else sealSound(walls);
-    voice();
     reflect(kind);
     keep();
+    try {
+      if (walls > before) sealSound(walls); else if (kind === 'new') openSound(walls); else sealSound(walls);
+      voice();
+    } catch (e) {}
   }
 
   function reset() {
