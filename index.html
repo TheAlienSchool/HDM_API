@@ -1126,6 +1126,31 @@
       .hia-path-link, .hia-mi::after { transition: none; }
       .hia-path-link:hover { transform: none; }
     }
+  
+    /* ── TOUCH SURFACES :: material, lineage, live response ── */
+    .somatic-card .card-desc { margin-bottom: 14px; }
+    .touch-ctx { margin: 0 0 14px; padding: 12px 0 0; border-top: 1px solid rgba(240,234,216,0.08); display: grid; gap: 10px; }
+    .touch-ctx > div { display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: baseline; }
+    .touch-ctx dt { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); opacity: 0.85; }
+    .touch-ctx dd { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-light); }
+    .touch-ctx dd em { color: var(--sand); font-style: italic; }
+    .touch-says { margin: 0 0 16px; min-height: 3.2em; padding: 10px 12px; border-left: 2px solid rgba(196,98,45,0.55); background: rgba(196,98,45,0.06); border-radius: 0 4px 4px 0; font-family: var(--font-display); font-style: italic; font-size: 14px; line-height: 1.5; color: var(--sand); transition: border-color 0.5s ease, background 0.5s ease; }
+    .touch-says.is-arrived { border-left-color: var(--gold); background: rgba(229,169,59,0.08); }
+    .pref-contracted .touch-ctx dd, .pref-contracted .touch-ctx dt { color: #555 !important; }
+    .pref-contracted .touch-says { color: #777; border-left-color: #444; background: rgba(255,255,255,0.02); }
+    @media (max-width: 600px) { .touch-ctx > div { grid-template-columns: 1fr; gap: 3px; } }
+  
+    /* Touch instruments take a full row: words left, instrument right */
+    .hia-movement .hub-grid > .somatic-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 44px; align-items: start; }
+    .touch-text, .touch-play { display: flex; flex-direction: column; min-width: 0; }
+    .hia-movement .touch-text { position: static; }
+    .touch-play { padding-top: 34px; height: 100%; }
+    .touch-play .widget-container { margin-top: 0 !important; }
+    .touch-text .touch-ctx { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      .hia-movement .hub-grid > .somatic-card { grid-template-columns: 1fr; }
+      .touch-play { padding-top: 16px; }
+    }
   </style>
 </head>
 
@@ -1184,7 +1209,7 @@
       <h1 class="hub-title hia-title">The mathematics of how people change.</h1>
       <div class="hub-subtitle hia-lead">
         <p>Trust, tension, warmth, attention and pattern move through every human life. Human Development Mathematics (HDM) treats each of the five as a variable: trust builds or erodes, tension gathers or releases, attention scatters or settles.</p>
-        <p>The HDM Insights Academy is the home of Human Development Mathematics. The Academy names each variable, shows where the body feels each one first, and offers instruments for observing each one in your own life.</p>
+        <p>The HDM Insights Academy is the home of Human Development Mathematics. The Academy names trust, tension, warmth, attention and pattern as variables, shows where your body feels each variable first, and offers instruments for observing all five in your own life.</p>
         <p class="hia-lead-key">You engage Human Development Mathematics by moving through four movements.</p>
       </div>
 
@@ -1251,7 +1276,7 @@
       </article>
       <article class="hia-path">
         <span class="hia-path-num">Question III</span>
-        <h3 class="hia-path-q">What does the body know before the mind does?</h3>
+        <h3 class="hia-path-q">What does the body know through me?</h3>
         <ol class="hia-path-steps">
           <li class="hia-path-step">
             <a href="explorers/visceral-resonance-field.html" class="hia-path-link">
@@ -1289,7 +1314,7 @@
         <span class="card-tag">Somatic Grounding</span>
         <span class="card-kind">Read &middot; 5 min</span>
         <div class="card-title">A Bridge to Our Human Geometry</div>
-        <div class="card-desc">A Steeping Note on Humanity in Action, the core protocol of the Academy, in six modes. Read the note to move from studying a pattern to standing inside one.</div>
+        <div class="card-desc">A Steeping Note on Humanity in Action, the Academy&rsquo;s core protocol for moving from studying a pattern to standing inside one. The note walks six facets of the &Aring;ction Figure, from first activation through momentum and friction to collaboration.</div>
         <div class="card-arrow">ESTABLISH THE GROUND →</div>
       </a>
       <a href="explorers/visceral-resonance-field.html" class="hub-card" data-tone-index="12" data-element="Water">
@@ -1297,7 +1322,7 @@
         <span class="card-tag">Body Mathematics</span>
         <span class="card-kind">Read &middot; 5 min</span>
         <div class="card-title">The Visceral Resonance Field</div>
-        <div class="card-desc">A Steeping Note on how the body registers a signal before the mind explains it. Includes the Signal Function and Tea on the Moon, a sixty-second stillness practice.</div>
+        <div class="card-desc">A Steeping Note on how your body registers a signal before your mind can explain the signal. The note introduces the Signal Function and Tea on the Moon, a sixty-second stillness practice for calibrating what you feel.</div>
         <div class="card-arrow">ENTER THE FIELD →</div>
       </a>
       <a href="explorers/ping-tm-course-v4.html" class="hub-card" data-tone-index="16" data-element="Ether">
@@ -1305,15 +1330,17 @@
         <span class="card-tag">Speculative Ethnomathematics</span>
         <span class="card-kind">Read &middot; Keep &middot; 14 min</span>
         <div class="card-title">PING™: Thought Momentum &amp; Resonance</div>
-        <div class="card-desc">The introductory course on PING&trade;, the flash of recognition that arrives before reasoning. Six chapters, each closing with a reflection you write, keep in your browser and download as an archive.</div>
+        <div class="card-desc">Six chapters on PING&trade;, the flash of recognition that arrives before reasoning. Each chapter closes with a reflection you write; your reflections stay in your browser and download together as one archive.</div>
         <div class="card-arrow">ENTER THE RESONANCE →</div>
       </a>
       <div class="hub-card somatic-card" id="pause-card" style="transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+        <div class="touch-text">
         <span class="face-glyph" title="Conscious Pause">Å</span>
         <span class="card-tag">Somatic Calibration</span>
         <span class="card-kind">Touch</span>
         <div class="card-title">The Physics of the Conscious Pause</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Drag the slider slowly. At 61.8%, the golden point of balance, the card opens and the Reeb vector field formula appears.</div>
+        <div class="card-desc">Drag the slider slowly to the right and stop at 61.8%, the golden point of balance.</div><dl class="touch-ctx"><div><dt>In your hand</dt><dd>One slider from 0% to 100%. Your position reads out beneath the track.</dd></div><div><dt>Born from</dt><dd>The Conscious Pause (pause, breathe, observe, choose) and the Reeb Vector, HDM&rsquo;s variable for direction: <em>there is always a direction.</em> The vector gives the direction; the pause is the moment you choose whether to move.</dd></div></dl></div>
+        <div class="touch-play"><p class="touch-says" id="pause-says" aria-live="polite">Start at the left edge. Move slower than feels necessary.</p>
         
         <div class="widget-container pause-widget" style="margin-top: auto;">
           <div class="slider-track" id="pause-slider-track" style="position: relative; height: 10px; background: rgba(240, 234, 216, 0.1); border-radius: 5px; cursor: pointer; margin-bottom: 12px;">
@@ -1325,12 +1352,15 @@
 
         <div class="formula-display" id="pause-formula" style="display: none; margin-top: 15px; padding: 12px; background: rgba(0, 0, 0, 0.4); border-left: 2px solid var(--gold); border-radius: 4px; font-family: monospace; font-size: 11px; color: var(--gold); line-height: 1.4; white-space: pre-wrap;"></div>
       </div>
+      </div>
       <div class="hub-card somatic-card" id="braid-card">
+        <div class="touch-text">
         <span class="face-glyph" title="Strand Braider">ï</span>
         <span class="card-tag">Tactile Harmony</span>
         <span class="card-kind">Touch &middot; Listen</span>
         <div class="card-title">Thinking with Your Hands</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Trace the three strands of Mind, Body and Spirit. Each strand sounds its own tone as your touch crosses that strand: 144, 216 and 288&nbsp;Hz.</div>
+        <div class="card-desc">Pass your cursor or finger across the three strands, with sound on. Each strand answers with its own tone.</div><dl class="touch-ctx"><div><dt>In your hand</dt><dd>Three braided strands: Mind at 144&nbsp;Hz, Body at 216&nbsp;Hz, Spirit at 288&nbsp;Hz.</dd></div><div><dt>Born from</dt><dd>The trinity of Mind, Body and Spirit, which meet in the Conscious Pause. The three tones stand in the ratio 2&nbsp;:&nbsp;3&nbsp;:&nbsp;4, so any two strands sound in harmony.</dd></div></dl></div>
+        <div class="touch-play"><p class="touch-says" id="braid-says" aria-live="polite">Three strands, waiting. Touch one. If the tones stay silent, tap a strand once to wake the sound.</p>
         
         <div class="widget-container braid-widget" style="margin-top: auto; position: relative; height: 100px; overflow: hidden; background: rgba(0,0,0,0.3); border-radius: 4px; padding: 5px;">
           <svg id="braid-svg" width="100%" height="100%" viewBox="0 0 300 80" preserveAspectRatio="none">
@@ -1343,16 +1373,20 @@
           </div>
         </div>
       </div>
+      </div>
       <div class="hub-card somatic-card" id="metronome-card">
+        <div class="touch-text">
         <span class="face-glyph" title="Safety Metronome">⎈</span>
         <span class="card-tag">Rhythmic Sanctuary</span>
         <span class="card-kind">Touch</span>
         <div class="card-title">The Metronome of Safety</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Rest a finger on the canvas and breathe with the pulse. Fifty scattered points gather into a golden spiral as the breath steadies.</div>
+        <div class="card-desc">Press and hold the canvas and breathe with the pulse at the center. While you hold, fifty scattered points gather into a golden spiral; when you release, the points scatter again.</div><dl class="touch-ctx"><div><dt>In your hand</dt><dd>A pulse that completes one breath every ten seconds (0.1&nbsp;Hz, six breaths a minute) and fifty points of light.</dd></div><div><dt>Born from</dt><dd>Safety as rhythm: a slow, steady breath tells the nervous system the room is safe. The spiral sets each point at the golden angle, 137.5&deg;, from the point before.</dd></div></dl></div>
+        <div class="touch-play"><p class="touch-says" id="metronome-says" aria-live="polite">Press and hold to begin. The pulse keeps time either way.</p>
         
         <div class="widget-container metronome-widget" style="margin-top: auto; position: relative;">
           <canvas id="metronome-canvas" style="width: 100%; height: 140px; background: rgba(0, 0, 0, 0.4); border-radius: 4px; display: block; cursor: pointer; touch-action: none;"></canvas>
         </div>
+      </div>
       </div>
       </div>
     </section>
@@ -1371,7 +1405,7 @@
         <span class="card-tag">Somatic Narrative</span>
         <span class="card-kind">Read &middot; 4 min</span>
         <div class="card-title">Pain Creates Stories</div>
-        <div class="card-desc">A Steeping Note on why the nervous system builds a story around every wound, and why the story often outlasts the pain. Introduces the Crystal Silo Effect and the Conscious Pause as the author&rsquo;s instrument.</div>
+        <div class="card-desc">A Steeping Note on why the nervous system builds a story around every wound, and why the story often outlasts the pain. The note writes the Crystal Silo Effect as an equation and offers the Conscious Pause as the way back through the story.</div>
         <div class="card-arrow">ENTER THE STORY →</div>
       </a>
       <a href="vault/HDM_Silent_Treatment/index.html" class="hub-card" data-tone-index="10" data-element="Earth">
@@ -1379,7 +1413,7 @@
         <span class="card-tag">Relational Geometry</span>
         <span class="card-kind">Read &middot; Listen &middot; 4 min</span>
         <div class="card-title">The Silent Treatment</div>
-        <div class="card-desc">Withdrawal studied as relational geometry, in four steps: recognition, the Crystal Silo Effect, Surface Tension and the Diamond of the Self. Closes with a generative sound piece.</div>
+        <div class="card-desc">Withdrawal between people, studied as relational geometry in four steps: recognition, the Crystal Silo Effect, Surface Tension and the Diamond of the Self. The module closes with a generative sound piece, so turn sound on.</div>
         <div class="card-arrow">NAVIGATE THE SILENCE →</div>
       </a>
       <a href="resonance-library.html" class="hub-card" data-tone-index="5" data-element="Water">
@@ -1387,7 +1421,7 @@
         <span class="card-tag">Sonic Architecture</span>
         <span class="card-kind">Touch &middot; Read</span>
         <div class="card-title">The Resonance Library</div>
-        <div class="card-desc">Ten thinking logs on the mathematics of feeling, arranged as a ten-pointed star. Choose any point to enter; each log links onward to neighboring logs.</div>
+        <div class="card-desc">Ten thinking logs, one for each recurring HDM variable (the PING, Surface Tension, the Reeb Vector, Trust Velocity and six more), arranged as a ten-pointed star. Choose any point of the star to enter; each log links onward to the logs beside it.</div>
         <div class="card-arrow">LISTEN TO THE ARCHITECTURE →</div>
       </a>
       <a href="explorers/atmospheric-records.html" class="hub-card" data-tone-index="8" data-element="Air">
@@ -1395,7 +1429,7 @@
         <span class="card-tag">Acoustic Greenhouse</span>
         <span class="card-kind">Read &middot; 16 min</span>
         <div class="card-title">The Atmospheric Records</div>
-        <div class="card-desc">An observational essay on confusion and hunger as one event seen from two moments in time. Golden phrases open bloom points along the way.</div>
+        <div class="card-desc">An observational essay on confusion and hunger as one event seen from two moments in time, told through a farmer, a field and a blueprint. Golden phrases along the way open bloom points: pauses built into the reading.</div>
         <div class="card-arrow">INHABIT THE ATMOSPHERE →</div>
       </a>
       <a href="explorers/sovereign-modes.html" class="hub-card" data-tone-index="3" data-element="Fire">
@@ -1403,7 +1437,7 @@
         <span class="card-tag">Epistemological Foundation</span>
         <span class="card-kind">Read &middot; 3 min</span>
         <div class="card-title">The Sovereign Modes</div>
-        <div class="card-desc">Four kinds of truth (poetic, symbolic, mathematical and empirical) and the work each one does. Read the Sovereign Modes first to know which kind of claim an HDM statement makes. Includes the Research Forge, the Academy&rsquo;s bibliography.</div>
+        <div class="card-desc">Four kinds of truth (poetic, symbolic, mathematical and empirical) and the work each kind does. Reading the Sovereign Modes first shows you which kind of claim each HDM statement makes. The page also holds the Research Forge, the Academy&rsquo;s bibliography.</div>
         <div class="card-arrow">FIND YOUR INSTRUMENTS →</div>
       </a>
       </div>
@@ -1424,7 +1458,7 @@
         <span class="card-tag">Where the Field Began</span>
         <span class="card-kind">Read &middot; Touch &middot; Keep &middot; 13 min</span>
         <div class="card-title">HDM Meets Ethnomathematics</div>
-        <div class="card-desc">The founding white paper of Human Development Mathematics, traced through the Sona of Angola, the Litema of Lesotho and the Kolam of Tamil Nadu. Set your Development State Profile across seven dimensions, read your Surface Tension Index, and copy the result.</div>
+        <div class="card-desc">The founding white paper of Human Development Mathematics, traced through three living mathematical traditions: the Sona of Angola, the Litema of Lesotho and the Kolam of Tamil Nadu. Set your Development State Profile on seven sliders, read your Surface Tension Index (the distance between Purpose and Trust), and copy the profile to keep.</div>
         <div class="card-arrow">EXPERIENCE THE PATTERNS →</div>
       </a>
       <a href="phase-state-laboratory.html" class="hub-card" data-tone-index="2" data-element="Air">
@@ -1432,7 +1466,7 @@
         <span class="card-tag">Research Framework</span>
         <span class="card-kind">Read &middot; Touch &middot; 4 min</span>
         <div class="card-title">Phase-State Observatory</div>
-        <div class="card-desc">How people and systems change state, shown through the De Jong attractor and category theory. Cycle the attractor, switch between four lenses, and take the Mars Walk PING: four questions for locating your own phase state.</div>
+        <div class="card-desc">How people and systems change state, shown through the De Jong attractor and the language of category theory. Cycle the attractor, switch between four lenses, and answer the Mars Walk PING: four questions for locating your own phase state.</div>
         <div class="card-arrow">INHABIT THE OBSERVATORY →</div>
       </a>
       <a href="explorers/index.html" class="hub-card" data-tone-index="4" data-element="Earth">
@@ -1440,7 +1474,7 @@
         <span class="card-tag">Tactile Mathematics</span>
         <span class="card-kind">Touch &middot; Listen</span>
         <div class="card-title">The Micro Explorers Laboratory</div>
-        <div class="card-desc">The doorway to the Academy&rsquo;s smaller instruments: the Transformation Lyre, the De Jong Attractor, the Frequency Resonance Mandala, the Conscious Pause Timeline, the Stoneware Builder and more. Each one shows a single phase state you can handle.</div>
+        <div class="card-desc">The workshop of the Academy&rsquo;s smaller instruments, each built around one phase state you can hold in your hands: the Transformation Lyre, the De Jong Attractor, the Frequency Resonance Mandala, the Conscious Pause Timeline, the Stoneware Builder and more.</div>
         <div class="card-arrow">ENGAGE THE INSTRUMENTS →</div>
       </a>
       <a href="explorers/dodecahedron-explorer.html" class="hub-card" data-tone-index="14" data-element="Ether">
@@ -1448,7 +1482,7 @@
         <span class="card-tag">Interactive Geometry</span>
         <span class="card-kind">Touch &middot; Listen</span>
         <div class="card-title">The Interactive Dodecahedron Explorer</div>
-        <div class="card-desc">The twelve faces of human development on one solid, each tuned to its own pentatonic tone. Rotate the dodecahedron, choose a face, and read that face&rsquo;s reflection.</div>
+        <div class="card-desc">The twelve faces of human development on one solid, each face tuned to its own pentatonic tone. Rotate the dodecahedron, choose a face, and read the reflection written for that face.</div>
         <div class="card-arrow">ENTER THE SHAPE →</div>
       </a>
       <a href="explorers/phi-explorer.html" class="hub-card" data-tone-index="15" data-element="Earth">
@@ -1464,15 +1498,17 @@
         <span class="card-tag">Full Equation</span>
         <span class="card-kind">Read &middot; 6 min</span>
         <div class="card-title">Disengendered Mathematics</div>
-        <div class="card-desc">A Steeping Note on the pattern before the permission: who was kept out of mathematics, and why every excluded data point makes an equation less precise. Introduces X&nbsp;=&nbsp;&Aring; and UNION.</div>
+        <div class="card-desc">A Steeping Note on the pattern before the permission: who was kept out of mathematics, and why each excluded data point makes an equation less precise. The note introduces X&nbsp;=&nbsp;&Aring;, where the variable X becomes a person, and UNION as the corrected equation.</div>
         <div class="card-arrow">COMPLETE THE EQUATION →</div>
       </a>
       <div class="hub-card somatic-card" id="shadow-card">
+        <div class="touch-text">
         <span class="face-glyph" title="Shadow Caster">⌖</span>
         <span class="card-tag">Proportional Shadow</span>
         <span class="card-kind">Touch</span>
         <div class="card-title">Shadows of a Richer Structure</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Move the light from left to right and watch the shadow of the pentagram change shape. The flat shadow is one view of a fuller structure.</div>
+        <div class="card-desc">Move the light from left to right and watch the black shadow of the gold pentagram lean, stretch and soften.</div><dl class="touch-ctx"><div><dt>In your hand</dt><dd>A light on a slider, a gold pentagram inside a pentagon, and the shadow the pentagram casts.</dd></div><div><dt>Born from</dt><dd>Projection: what you see of a person or a pattern is a shadow cast from one angle of light. The form stays whole while the shadow changes. Every crossing in a pentagram divides its line in the golden ratio, &phi;.</dd></div></dl></div>
+        <div class="touch-play"><p class="touch-says" id="shadow-says" aria-live="polite">Light straight on: the shadow sits close beneath the form, nearly true to the form.</p>
         
         <div class="widget-container shadow-widget" style="margin-top: auto; display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.3); border-radius: 4px; padding: 15px; overflow: hidden; position: relative;">
           <div style="position: relative; width: 100px; height: 100px;">
@@ -1506,12 +1542,15 @@
           </div>
         </div>
       </div>
+      </div>
       <div class="hub-card somatic-card" id="preference-card" style="transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+        <div class="touch-text">
         <span class="face-glyph" id="pref-glyph" title="Preference State">Φ</span>
         <span class="card-tag">Geometric Tone</span>
         <span class="card-kind">Touch</span>
         <div class="card-title" id="pref-title">The Architecture of Preference</div>
-        <div class="card-desc" id="pref-desc" style="margin-bottom: 20px;">Toggle between &phi; and &psi;. &phi; opens the card into golden spacing; &psi; contracts the card to a single grey point. One switch, two structures of perspective.</div>
+        <div class="card-desc" id="pref-desc">Flip the switch between &phi; and &psi;. &phi; opens the card into golden spacing; &psi; contracts the card toward a single grey point.</div><dl class="touch-ctx"><div><dt>In your hand</dt><dd>One switch between two numbers: &phi;&nbsp;=&nbsp;1.618&hellip; and &psi;&nbsp;=&nbsp;&minus;0.618&hellip;</dd></div><div><dt>Born from</dt><dd>Both numbers answer one equation, x&sup2;&nbsp;=&nbsp;x&nbsp;+&nbsp;1. Together &phi;&nbsp;+&nbsp;&psi;&nbsp;=&nbsp;1 and &phi;&nbsp;&times;&nbsp;&psi;&nbsp;=&nbsp;&minus;1. Preference is the choice of which answer to live inside: expansion or contraction.</dd></div></dl></div>
+        <div class="touch-play"><p class="touch-says" id="pref-says" aria-live="polite">&phi;, expansion: 1.618&hellip; The card breathes outward.</p>
         
         <div class="widget-container pref-widget" style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 15px; padding: 10px 0;">
           <span style="font-family: var(--font-display); font-size: 18px; color: var(--gold); font-weight: bold; opacity: 0.8; transition: all 0.4s;" id="pref-phi-label">φ</span>
@@ -1524,6 +1563,7 @@
           
           <span style="font-family: var(--font-display); font-size: 18px; color: #888; font-weight: bold; opacity: 0.4; transition: all 0.4s;" id="pref-psi-label">ψ</span>
         </div>
+      </div>
       </div>
       </div>
     </section>
@@ -1542,7 +1582,7 @@
         <span class="card-tag">Contemplative Somatic Game</span>
         <span class="card-kind">Touch &middot; Keep</span>
         <div class="card-title">BLOOM: An Inner Game</div>
-        <div class="card-desc">A contemplative game on the twelve chambers of the dodecahedron. Name an unresolved tension as your stone, choose a posture, draw Oracle cards, write reflections, and download your Somatic Alignment Journal at the harvest.</div>
+        <div class="card-desc">A contemplative game across the twelve chambers of the dodecahedron. Name an unresolved tension as your stone, choose a posture, draw Oracle cards and write reflections; at the harvest, download your Somatic Alignment Journal.</div>
         <div class="card-arrow">EMBARK ON THE PATH →</div>
       </a>
       <a href="dodecahedral-capstones.html" class="hub-card" data-tone-index="6" data-element="Ether">
@@ -1550,7 +1590,7 @@
         <span class="card-tag">Macro Maturation</span>
         <span class="card-kind">Read &middot; Touch &middot; 8 min</span>
         <div class="card-title">Dodecahedral Capstones</div>
-        <div class="card-desc">Humanity&rsquo;s maturation mapped to the twelve faces of the dodecahedron, from Seed to Harvest. Hover any face to read that face&rsquo;s architecture and the HDM variable at work there.</div>
+        <div class="card-desc">Humanity&rsquo;s maturation mapped to the twelve faces of the dodecahedron, from Seed to Harvest. Hover any face to read the architecture of that stage and the HDM variable at work in the stage.</div>
         <div class="card-arrow">WITNESS THE BLOOM →</div>
       </a>
       <a href="explorers/time-is-a-bloom.html" class="hub-card gated-content dormant-field" data-tone-index="9" data-element="Water">
@@ -1558,7 +1598,7 @@
         <span class="card-tag">Advanced Steeping Note</span>
         <span class="card-kind">Read &middot; 2 min</span>
         <div class="card-title">Time is a Bloom</div>
-        <div class="card-desc">A Steeping Note on time as a blooming shape: cyclical, simultaneous and relational, with Surface Tension as the turbulence before each change of phase.</div>
+        <div class="card-desc">A Steeping Note on time as a blooming shape: cyclical, simultaneous and relational. Surface Tension appears here as the turbulence at the edge of the attractor, just before each change of phase.</div>
         <div class="card-arrow">READ THE STEEPING NOTE →</div>
       </a>
       <a href="the-crossover.html" class="hub-card" data-tone-index="7" data-element="Ether">
@@ -3110,6 +3150,7 @@
             }
 
             el.addEventListener('mouseenter', triggerStrand);
+            el.addEventListener('click', triggerStrand);
             el.addEventListener('touchstart', function(e) {
               triggerStrand();
             }, { passive: true });
@@ -3123,7 +3164,7 @@
           if (!slider || !wrapper) return;
 
           function updateShadow() {
-            const val = parseFloat(slider.value);
+            const val = -parseFloat(slider.value);
             const tx = val * 0.7;
             const ty = 8 + Math.abs(val) * 0.12;
             const skewX = val * 0.35;
@@ -3276,6 +3317,77 @@
       }
     })();
   </script>
+
+  <!-- TOUCH SURFACES :: clarifying responses for the five hand-held instruments -->
+  <script>
+  (function () {
+    function say(id, text, arrived) {
+      var el = document.getElementById(id); if (!el) return;
+      if (el.textContent !== text) el.textContent = text;
+      el.classList.toggle('is-arrived', !!arrived);
+    }
+    // 1. Conscious Pause :: read the same ratio the slider writes
+    var ratio = document.getElementById('pause-ratio-text');
+    if (ratio) new MutationObserver(function () {
+      var p = parseFloat(ratio.textContent) || 0;
+      if (Math.abs(p - 61.8) < 2) say('pause-says', 'Balance at 61.8%. The formula below describes a flow on a sphere where every point has one direction of motion and every path closes into a circle. There is always a direction.', true);
+      else if (p > 61.8) say('pause-says', 'Past the balance point. Ease back toward 61.8%.');
+      else if (p > 50) say('pause-says', 'Close. Slow down; the balance point is near.');
+      else if (p > 0) say('pause-says', 'Gathering. The balance point sits further along.');
+    }).observe(ratio, { childList: true, characterData: true, subtree: true });
+
+    // 2. Strands :: remember which strands have sounded
+    var names = { 'strand-mind': 'Mind', 'strand-body': 'Body', 'strand-spirit': 'Spirit' }, heard = {};
+    Object.keys(names).forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      function touched() {
+        heard[id] = true;
+        var n = Object.keys(heard).length;
+        if (n === 3) say('braid-says', 'All three strands sounded: 2 : 3 : 4, a perfect fifth and a perfect fourth inside one octave. Mind, Body and Spirit, one chord.', true);
+        else say('braid-says', names[id] + ' sounded. ' + (n === 1 ? 'Two strands remain.' : 'One strand remains.'));
+      }
+      el.addEventListener('mouseenter', touched); el.addEventListener('click', touched);
+      el.addEventListener('touchstart', touched, { passive: true });
+    });
+
+    // 3. Metronome :: breath cues on the same 10-second clock the canvas draws
+    var canvas = document.getElementById('metronome-canvas'), holding = false, heldFrom = 0, timer = null;
+    function cue() {
+      var phase = (Date.now() / 10000) % 1;
+      var inhale = phase < 0.5, left = Math.ceil(((inhale ? 0.5 : 1) - phase) * 10);
+      var breaths = Math.floor((Date.now() - heldFrom) / 10000);
+      say('metronome-says', (inhale ? 'Breathe in' : 'Breathe out') + ' \u00b7 ' + left + (breaths ? '   ::   ' + breaths + (breaths === 1 ? ' full breath held' : ' full breaths held') : ''), breaths > 0);
+    }
+    function start() { if (holding) return; holding = true; heldFrom = Date.now(); cue(); timer = setInterval(cue, 250); }
+    function end() {
+      if (!holding) return; holding = false; clearInterval(timer);
+      var b = Math.floor((Date.now() - heldFrom) / 10000);
+      say('metronome-says', b ? 'Released after ' + b + (b === 1 ? ' breath' : ' breaths') + '. The points scatter again; the rhythm stays.' : 'Released. Hold through one full breath, ten seconds, to feel the spiral settle.');
+    }
+    if (canvas) {
+      canvas.addEventListener('mousedown', start); canvas.addEventListener('touchstart', start, { passive: true });
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(function (ev) { canvas.addEventListener(ev, end); });
+    }
+
+    // 4. Shadow :: name where the light stands
+    var light = document.getElementById('light-slider');
+    function shadow() {
+      var v = parseFloat(light.value), side = v > 0 ? 'right' : 'left', away = v > 0 ? 'left' : 'right', a = Math.abs(v);
+      if (a < 6) say('shadow-says', 'Light straight on: the shadow sits close beneath the form, nearly true to the form.');
+      else if (a < 30) say('shadow-says', 'Light from the ' + side + ': the shadow leans ' + away + ' and begins to stretch. The pentagram itself is unchanged.');
+      else say('shadow-says', 'Light low on the ' + side + ': the shadow stretches ' + away + ' and blurs. Same pentagram, a thinner view of the pentagram.', true);
+    }
+    if (light) light.addEventListener('input', shadow);
+
+    // 5. Preference :: name the root you chose
+    var pref = document.getElementById('pref-toggle');
+    if (pref) pref.addEventListener('change', function () {
+      if (this.checked) say('pref-says', '\u03c8, contraction: \u22120.618\u2026 Same equation, the other answer.', true);
+      else say('pref-says', '\u03c6, expansion: 1.618\u2026 The card breathes outward.');
+    });
+  })();
+  </script>
+
 
   <!-- TRUE APPLICATION ROOT :: PJAX & Global Audio Context -->
   <script src="js/app.js?v=1.61803"></script>

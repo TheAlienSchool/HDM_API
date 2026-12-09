@@ -261,7 +261,7 @@ A wayfinding row under the entry. These are plain questions; the visitor recogni
 | --- | --- | --- |
 | How can trust be measured? | Trust Velocity → Phase-State Observatory | The Modeler's real inquiry |
 | Why do the same patterns keep repeating? | The Crystal Silo Effect → The Silent Treatment | The Memeticist's real inquiry |
-| What does the body know before the mind does? | PING™ → The Visceral Resonance Field | The Somatic Practitioner's real inquiry |
+| What does the body know through me? | PING™ → The Visceral Resonance Field | The Somatic Practitioner's real inquiry |
 
 ---
 

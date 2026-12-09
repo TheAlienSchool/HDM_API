@@ -844,9 +844,28 @@ class EcosystemApp {
         for (const oldScript of scripts) {
             const newScript = document.createElement("script");
             if (oldScript.src) {
-                const alreadyLoaded = Array.from(document.querySelectorAll('script[src]'))
-                    .some(el => el.src === oldScript.src);
+                // Compare by file path, ignoring ?v= cache tags: the hub loads
+                // app.js?v=1.61803 while explorers load app.js, and an exact match
+                // let shared engines load (and run) a second time.
+                const fileOf = u => { try { const x = new URL(u, location.href); return x.origin + x.pathname; } catch (e) { return u; } };
+                // The body swap above removed the old <script> tags, so the DOM alone
+                // forgets what already ran. The browser's resource log remembers.
+                const loaded = window.__hdmLoadedScripts || (window.__hdmLoadedScripts = new Set());
+                performance.getEntriesByType('resource')
+                    .forEach(r => { if (r.initiatorType === 'script') loaded.add(fileOf(r.name)); });
+                document.querySelectorAll('script[src]').forEach(el => loaded.add(fileOf(el.src)));
+                const wanted = fileOf(oldScript.src);
+                let alreadyLoaded = false;
+                if (loaded.has(wanted)) {
+                    // Skip a repeat only when running the file again would throw anyway
+                    // (top-level class/const/let). Page-init scripts still re-run per visit.
+                    try {
+                        const src = await (await fetch(oldScript.src)).text();
+                        alreadyLoaded = /^(?:class|const|let)\s/m.test(src);
+                    } catch (e) { alreadyLoaded = false; }
+                }
                 if (!alreadyLoaded) {
+                    loaded.add(wanted);
                     await new Promise(resolve => {
                         newScript.src = oldScript.src;
                         newScript.onload = resolve;
