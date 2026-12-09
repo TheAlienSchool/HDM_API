@@ -33,9 +33,9 @@
   var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   var OPTIONS = [
-    { id: 'calm',  cls: 'c-calm',  name: 'Calm motion',   hint: 'Stills animation, glow, pulse and flicker.' },
+    { id: 'calm',  cls: 'c-calm',  name: 'Calm motion',   hint: 'Stills glow, pulse and flicker, and slows every drawing to half speed.' },
     { id: 'quiet', cls: 'c-quiet', name: 'Quiet sound',   hint: 'Silences every tone, chime and drone.' },
-    { id: 'gentle', cls: 'c-gentle', name: 'Gentle sound', hint: 'The whole field 12 dB softer, with hover chimes resting. Drone, arrivals and your own instruments stay.' },
+    { id: 'gentle', cls: 'c-gentle', name: 'Gentle sound', hint: 'Every sound 12 dB softer, and the hover chimes rest. The low hum, the two-note arrival on each page, and every instrument you play keep sounding, softly.' },
     { id: 'read',  cls: 'c-read',  name: 'Readable text', hint: 'A clear letterform, upright text, wider spacing, left-aligned lines.' },
     { id: 'large', cls: 'c-large', name: 'Larger text',   hint: 'Raises reading text to a more comfortable size.' },
     { id: 'soft',  cls: 'c-soft',  name: 'Soft color',    hint: 'Lowers saturation and glare for sensitive eyes.' },
@@ -106,11 +106,12 @@
 
     // Readable text
     'html.c-read body :where(p, li, dd, dt, blockquote, figcaption, label, td, th, a, em, strong, span, div, h1, h2, h3, h4, h5, h6, button, input, textarea, select, summary):not([class*="glyph"]):not(svg *) { font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif !important; font-style: normal !important; }',
+    'html.c-read body :where(em, i, .hia-movement-verb) { font-weight: 700 !important; color: #E8B04B !important; }',
     'html.c-read body :where(p, li, dd, blockquote) { line-height: 1.75 !important; letter-spacing: 0.012em !important; word-spacing: 0.08em !important; text-align: left !important; hyphens: none !important; }',
     'html.c-read body :where(p, li, dd) { max-width: 68ch; }',
 
     // Larger text
-    'html.c-large body :where(p, li, dd, blockquote, .card-desc, .touch-says, .hia-path-desc, label) { font-size: max(1.16em, 17px) !important; }',
+    'html.c-large body :where(p, li, dd, blockquote, .card-desc, .touch-says, .hia-path-desc, label) { font-size: max(1.16rem, 17px) !important; }',
 
     // Soft color (on the root element, so fixed elements keep their place)
     'html.c-soft { filter: saturate(0.5) brightness(0.95); }',
@@ -120,7 +121,7 @@
     'html.c-line #hdm-reading-line { display: block; }',
 
     // The comfort control
-    '#hdm-comfort-btn { position: fixed; right: 18px; bottom: 20px; z-index: 100000; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 20px; border: 1px solid rgba(196, 98, 45, 0.35); background: rgba(14, 12, 10, 0.82); color: #F0E6D2; font: 600 10px/1 Inter, system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; opacity: 0.55; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 18px rgba(0,0,0,0.45); transition: opacity 0.25s ease, border-color 0.25s ease; }',
+    '#hdm-comfort-btn { position: fixed; right: 18px; bottom: 20px; z-index: 100000; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border-radius: 20px; border: 1px solid rgba(196, 98, 45, 0.35); background: rgba(14, 12, 10, 0.82); color: #F0E6D2; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; opacity: 0.85; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 18px rgba(0,0,0,0.45); transition: opacity 0.25s ease, border-color 0.25s ease; }',
     '#hdm-comfort-btn:hover, #hdm-comfort-btn:focus-visible, #hdm-comfort-btn[aria-expanded="true"] { opacity: 1; border-color: rgba(196, 98, 45, 0.75); }',
     '#hdm-comfort-btn .hdm-c-mark { font-size: 15px; letter-spacing: 0; line-height: 1; color: #E5A93B; }',
     '#hdm-comfort-btn.is-shaped .hdm-c-mark::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 4px; vertical-align: 6px; border-radius: 50%; background: #C4622D; }',
@@ -210,6 +211,18 @@
       if (!g.getAttribute('aria-label')) g.setAttribute('aria-label', t ? t.textContent : 'Face ' + (g.id.replace(/\D+/g, '') || i + 1));
     });
   }
+
+  // ── The trace :: each instrument opened, in the order first found ───
+  function recordVisit() {
+    try {
+      var k = location.pathname.replace(/^\/+/, '').replace(/\.html$/, '');
+      if (!k || k === 'index') return;                  // the hub itself is the starting place
+      var v = JSON.parse(localStorage.getItem('hia_visited_v1') || '{}') || {};
+      if (!v[k]) { v[k] = Date.now(); localStorage.setItem('hia_visited_v1', JSON.stringify(v)); }
+    } catch (e) {}
+  }
+  recordVisit();
+  on(document, 'hdm:page-loaded', recordVisit);
 
   // ── Reading line ────────────────────────────────────────────────────
   var lineY = -100, lineFrame = 0;

@@ -1265,7 +1265,7 @@
             </a>
           </li>
           <li class="hia-path-step">
-            <a href="vault/HDM_Silent_Treatment/index.html" class="hia-path-link">
+            <a href="vault/HDM_Silent_Treatment/index.html#crystal-silo-fundamental" class="hia-path-link">
               <span class="hia-path-move">Name</span>
               <span class="hia-path-name">The Silent Treatment</span>
               <span class="hia-path-where">a relational study &middot; 4 min</span>
@@ -1312,7 +1312,7 @@
       <a href="explorers/becoming-an-action-figure.html" class="hub-card" data-tone-index="1" data-element="Earth">
         <span class="face-glyph" title="Humanity In Action">⏚</span>
         <span class="card-tag">Somatic Grounding</span>
-        <span class="card-kind">Read &middot; 5 min</span>
+        <span class="card-kind">Read &middot; Touch &middot; Keep &middot; 10 min</span>
         <div class="card-title">A Bridge to Our Human Geometry</div>
         <div class="card-desc">A Steeping Note on Humanity in Action, the Academy&rsquo;s core protocol for moving from studying a pattern to standing inside one. The note walks six facets of the &Aring;ction Figure, from first activation through momentum and friction to collaboration.</div>
         <div class="card-arrow">ESTABLISH THE GROUND →</div>
@@ -1411,9 +1411,9 @@
       <a href="vault/HDM_Silent_Treatment/index.html" class="hub-card" data-tone-index="10" data-element="Earth">
         <span class="face-glyph" title="Face VIII · Shadow-work">◐</span>
         <span class="card-tag">Relational Geometry</span>
-        <span class="card-kind">Read &middot; Listen &middot; 4 min</span>
+        <span class="card-kind">Read &middot; Touch &middot; Listen &middot; 8 min</span>
         <div class="card-title">The Silent Treatment</div>
-        <div class="card-desc">Withdrawal between people, studied as relational geometry in four steps: recognition, the Crystal Silo Effect, Surface Tension and the Diamond of the Self. The module closes with a generative sound piece, so turn sound on.</div>
+        <div class="card-desc">Withdrawal between people, studied as relational geometry in four steps: recognition, the Crystal Silo Effect, Surface Tension and the Diamond of the Self. At its center sits the Silo Lab, where each retelling of the same story raises a crystal wall. The module closes with a generative sound piece, so turn sound on.</div>
         <div class="card-arrow">NAVIGATE THE SILENCE →</div>
       </a>
       <a href="resonance-library.html" class="hub-card" data-tone-index="5" data-element="Water">
@@ -1646,7 +1646,7 @@
           a.classList.toggle('is-visited', !!v[keyOf(a.getAttribute('href'))]);
         });
         document.querySelectorAll('.hia-movement').forEach(function (sec) {
-          var links = sec.querySelectorAll('a.hub-card');
+          var links = Array.prototype.filter.call(sec.querySelectorAll('a.hub-card'), trackable);   // held cards wait outside the count
           var opened = 0;
           links.forEach(function (a) { if (a.classList.contains('is-visited')) opened++; });
           var t = sec.querySelector('.hia-movement-trace');
@@ -1660,7 +1660,8 @@
           var a = e.target.closest && e.target.closest('#instruments a.hub-card, .hia-path-link');
           if (!a || !trackable(a)) return;
           var v = load();
-          v[keyOf(a.getAttribute('href'))] = Date.now();
+          var k = keyOf(a.getAttribute('href'));
+          if (!v[k]) v[k] = Date.now();
           save(v);
         }, true);
       }
@@ -3468,6 +3469,7 @@
       }
       handle.addEventListener('keydown', function (e) {
         var step = e.shiftKey ? 5 : 0.5, map = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: 10, PageDown: -10 };
+        var shownNow = parseFloat((document.getElementById('pause-ratio-text') || {}).textContent); if (!isNaN(shownNow)) pct = shownNow;
         if (e.key in map) { e.preventDefault(); setTo(pct + map[e.key]); }
         else if (e.key === 'Home') { e.preventDefault(); setTo(0); }
         else if (e.key === 'End') { e.preventDefault(); setTo(100); }

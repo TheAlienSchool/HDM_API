@@ -95,6 +95,13 @@
     });
     if (th.length) rec.sections.push({ title: 'Magnetism Theater', from: 'Magnetism Theater', lines: th });
 
+    var silo = json('hia_silo_lab_v1');
+    if (silo && typeof silo === 'object' && silo.day) {
+      var sl = ['Days walked :: ' + silo.day, 'Pain ' + silo.pain + ' · Story ' + silo.story + ' · Unoccupied container ' + Math.max(0, silo.story - silo.pain), 'Crystal walls standing :: ' + silo.walls + ' of 7'];
+      if (silo.said) sl.push('Today it feels like :: ' + silo.said);
+      rec.sections.push({ title: 'The Silo Lab', from: 'The Silent Treatment :: the Crystal Silo Effect', lines: sl });
+    }
+
     var ph = [];
     var cross = json('phi_chamber_06_crossings');
     if (cross != null) ph.push('Chamber 06 crossings :: ' + (Array.isArray(cross) ? cross.length : text(cross)));
@@ -110,7 +117,7 @@
   function asText(rec) {
     var out = ['THE RECORD OF THE JOURNEY :: HDM Insights Academy', 'Gathered ' + when(rec.gathered) + ' from this browser.', ''];
     if (rec.path.length) {
-      out.push('YOUR FINDINGS, IN ORDER');
+      out.push('INSTRUMENTS OPENED, IN ORDER');
       rec.path.forEach(function (p, i) { out.push((i + 1) + '. ' + p.name + '  (' + when(p.at) + ')'); });
       out.push('');
     }
@@ -163,13 +170,13 @@
     host.classList.add('hia-journey');
     host.setAttribute('aria-live', 'polite');
     host.appendChild(el('h3', null, 'Your record, gathered'));
-    host.appendChild(el('p', 'hj-lead', 'Phase IV at its first, smallest size: everything the Academy has kept for you in this browser, in one place, in the order you found it.'));
+    host.appendChild(el('p', 'hj-lead', 'Everything the Academy has kept for you in this browser, in one place, in the order you opened it.'));
 
     if (!rec.path.length && !rec.sections.length) {
-      host.appendChild(el('p', 'hj-empty', 'The record is still blank in this browser. Open an instrument from the hub, light a joint of your Åction Figure, or write a PING™ reflection, and it begins here.'));
+      host.appendChild(el('p', 'hj-empty', 'The record is still blank in this browser. Open an instrument from the hub, light a joint of your Åction Figure, or write a PING™ reflection, and the record begins here.'));
     } else {
       if (rec.path.length) {
-        var sec = el('div', 'hj-sec'); sec.appendChild(el('h4', null, 'Your findings, in order'));
+        var sec = el('div', 'hj-sec'); sec.appendChild(el('h4', null, 'Instruments opened, in order'));
         var ol = el('ol');
         rec.path.forEach(function (p) {
           var li = el('li', null, p.name);
@@ -200,5 +207,8 @@
   function mountAll() { document.querySelectorAll('[data-hia-journey]').forEach(render); }
   window.HIAJourney = { collect: collect, asText: asText, render: render, mount: mountAll };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll); else mountAll();
-  (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(document, 'hdm:page-loaded', mountAll);
+  if (!window.__hiaJourneyBound) {
+    window.__hiaJourneyBound = true;
+    (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(document, 'hdm:page-loaded', function () { window.HIAJourney.mount(); });
+  }
 })();

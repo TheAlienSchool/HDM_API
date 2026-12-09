@@ -127,7 +127,7 @@
     room.setAttribute('aria-modal', 'true');
     room.setAttribute('aria-labelledby', 'hdm-tea-title');
     room.innerHTML =
-      '<h2 id="hdm-tea-title" class="tea-sr">Tea on the Moon :: sixty seconds of stillness</h2>' +
+      '<h2 id="hdm-tea-title" class="tea-sr">Tea on the Moon, sixty seconds of stillness</h2>' +
       '<div class="tea-moon" aria-hidden="true"></div>' +
       '<div class="tea-count" aria-hidden="true">Tea on the Moon :: ' + SECONDS + '</div>' +
       '<p class="tea-line">Sixty seconds of stillness. Breathe with the moon. You may return whenever you choose.</p>' +

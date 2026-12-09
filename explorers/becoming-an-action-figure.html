@@ -155,6 +155,10 @@
         .facet h2 { margin-top: 12px; }
         .facet-body { font-family: var(--font-fell); font-size: 19.5px; line-height: 1.85; color: var(--sand-dim); }
         .facet-body p { margin: 0 0 1.3em; }
+        .facet-body .evidence { font-size: 0.92em; border-left: 2px solid rgba(196, 140, 80, 0.45); padding-left: 14px; color: rgba(240, 234, 216, 0.82); }
+        .evidence-tag { display: block; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #C48C50; margin-bottom: 4px; }
+        .evidence-src { display: block; margin-top: 6px; font-family: 'Inter', sans-serif; font-size: 11px; color: rgba(240, 234, 216, 0.55); }
+        .evidence-src a { color: #C48C50; }
         .facet-body em { color: var(--sand); }
         .mode {
             display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 3px;
@@ -309,6 +313,7 @@
         <div class="facet-body">
           <p>Movement begins when curiosity meets courage. Åction is a continuous state of becoming, larger than any single act it produces.</p>
           <p>The first step matters for a simple reason: it turns a possibility into a fact. After the first move, the next move has something to push against. <em>What if your next move is already waiting for you?</em></p>
+          <p class="evidence"><span class="evidence-tag">Empirical note</span> Across 94 studies, people who decided exactly <em>when</em> and <em>where</em> they would take a first step were far more likely to begin, and to reach the goal. The question below asks for exactly that.<span class="evidence-src">Gollwitzer &amp; Sheeran (2006), <em>Advances in Experimental Social Psychology</em> 38, <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">doi:10.1016/S0065-2601(06)38002-1</a></span></p>
         </div>
         <div class="move">
           <label class="move-label" for="in-first">Your move</label>
@@ -360,6 +365,7 @@
         <div class="facet-body">
           <p>Newton&rsquo;s first law says an object in motion stays in motion until a force acts on it. Read here as an image, the law describes creative habit: small, daily micro-Åctions keep a practice moving, and a moving practice is easier to steer than a still one.</p>
           <p>Momentum is mass times velocity, <em>p&nbsp;=&nbsp;m&nbsp;&times;&nbsp;v</em>. A small mass, moved every day, builds real momentum.</p>
+          <p class="evidence"><span class="evidence-tag">Empirical note</span> In about 12,000 daily diaries kept by 238 people at work, the most common feature of their best days was making progress, even a small step.<span class="evidence-src">Amabile &amp; Kramer (2011), <em>The Progress Principle</em>, Harvard Business Review Press</span></p>
         </div>
         <div class="pull-quote">
             Geometry without movement is a cage.<br>Movement within geometry is a dance.
@@ -424,7 +430,7 @@
           <p>Your legacy is built moment by moment, Åction by Åction. Each move leaves a trail other creators can follow. Mindful creation in the present moment turns your story into a source of energy for the people who come after you.</p>
           <p>The last move is to carry your card out of this page. Copy or download it, and the feet touch ground.</p>
         </div>
-        <div class="card-out" id="action-card" aria-live="polite">
+        <div class="card-out" id="action-card">
           <div class="c-head"><span>Åction Card</span><span id="card-date"></span></div>
           <dl>
             <div><dt>First move, within the hour</dt><dd id="card-first"></dd></div>

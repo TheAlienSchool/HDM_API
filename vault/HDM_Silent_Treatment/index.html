@@ -242,6 +242,8 @@
         }
 
 
+        .stat-source { max-width: 640px; margin: 14px auto 0; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.6; color: var(--ink-light); }
+        .stat-source a { color: var(--terra); }
         /* ── The Fundamental :: Silo Lab ── */
         .silo-fundamental .section-description em { color: var(--sand); }
         .silo-equation { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 10px auto 40px; padding: 26px 20px; max-width: 760px; border: 1px solid rgba(196,98,45,0.28); border-radius: 4px; background: rgba(196,98,45,0.04); text-align: center; }
@@ -848,8 +850,9 @@
             </div>
 
             <div class="statistic">
-                <div class="stat-number">61%</div>
-                <p class="stat-description">of people who experience prolonged silent treatment report lasting trust issues in subsequent relationships, according to recent psychological research.</p>
+                <div class="stat-number">74 studies · 14,000+ people</div>
+                <p class="stat-description">When one person presses and the other goes silent, both people carry the cost. Across 74 studies, this pattern is linked with lower satisfaction, less closeness, more anxiety and more physical symptoms, whichever partner withdraws.</p>
+                <p class="stat-source">Schrodt, Witt &amp; Shimkowski (2014), a meta-analysis in <em>Communication Monographs</em> 81(1). <a href="https://doi.org/10.1080/03637751.2013.813632" rel="noopener" target="_blank">doi:10.1080/03637751.2013.813632</a>. These findings are links between patterns, measured across many couples.</p>
             </div>
         </div>
 
@@ -926,7 +929,7 @@
                             <line x1="20" y1="122" x2="310" y2="122" class="silo-axis"></line>
                         </svg>
                         <p class="silo-legend"><span class="lg-story"></span>Story <span class="lg-pain"></span>Pain <span class="lg-gap"></span>Unoccupied container</p>
-                        <p class="silo-readout" id="silo-readout" aria-live="polite">Day 0 · Pain 100 · Story 100 · Unoccupied container 0 · Walls 0 of 7</p>
+                        <p class="silo-readout" id="silo-readout">Day 0 · Pain 100 · Story 100 · Unoccupied container 0 · Walls 0 of 7</p>
                         <label class="silo-today-label" for="silo-today">Today it feels like… <span>(optional, stays on this page)</span></label>
                         <input type="text" id="silo-today" maxlength="90" placeholder="a dull ache, mostly quiet" autocomplete="off">
                         <div class="silo-actions">
@@ -934,7 +937,7 @@
                             <button type="button" id="silo-new">Say how it feels today</button>
                             <button type="button" id="silo-reset" class="silo-quiet-btn">Begin again</button>
                         </div>
-                        <p class="silo-reflection" id="silo-reflection">Begin with either choice. Watch the center, the walls, and the space between the two lines.</p>
+                        <p class="silo-reflection" id="silo-reflection" aria-live="polite">Begin with either choice. Watch the center, the walls, and the space between the two lines.</p>
                     </div>
                 </div>
             </div>
@@ -962,8 +965,9 @@
             </div>
 
             <div class="statistic">
-                <div class="stat-number">Same as Physical Pain</div>
-                <p class="stat-description">Neuroimaging studies reveal that social exclusion activates the dorsal anterior cingulate cortex - the exact same brain region that responds to physical injury.</p>
+                <div class="stat-number">Its own kind of hurt</div>
+                <p class="stat-description">Being left out lights up some of the same brain regions as physical pain. Later research found the brain writes the two in different patterns: rejection is its own kind of hurt, and it is real. Across 120 experiments, even a few minutes of exclusion by strangers in a simple ball-toss game left people feeling clearly worse.</p>
+                <p class="stat-source">Eisenberger, Lieberman &amp; Williams (2003), <em>Science</em> 302. Woo et al. (2014), <em>Nature Communications</em> 5, 5380, <a href="https://doi.org/10.1038/ncomms6380" rel="noopener" target="_blank">doi:10.1038/ncomms6380</a>. Hartgerink, van Beest, Wicherts &amp; Williams (2015), <em>PLoS ONE</em> 10(5), <a href="https://doi.org/10.1371/journal.pone.0127002" rel="noopener" target="_blank">doi:10.1371/journal.pone.0127002</a>.</p>
             </div>
         </div>
 
@@ -1504,7 +1508,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       Tone.start();
       var filt = new Tone.Filter(2400, 'lowpass').toDestination();
-      var core = new Tone.Oscillator({ frequency: 180, type: 'sine', volume: -30 }).connect(filt).start();
+      var core = new Tone.Oscillator({ frequency: 180, type: 'sine', volume: -Infinity }).connect(filt).start();
       var glass = new Tone.FMSynth({ harmonicity: 3.01, modulationIndex: 6, envelope: { attack: 0.002, decay: 0.5, sustain: 0, release: 0.6 }, volume: -24 }).toDestination();
       var open = new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'sine' }, envelope: { attack: 0.05, decay: 0.8, sustain: 0.1, release: 1.8 }, volume: -20 }).toDestination();
       snd = { filt: filt, core: core, glass: glass, open: open };
@@ -1522,8 +1526,27 @@ document.addEventListener('DOMContentLoaded', () => {
     var s = sound(); if (!s) return;
     try { s.filt.frequency.rampTo(2400 / (1 + n * 0.9), 1.2); var t = Tone.now(); s.open.triggerAttackRelease(288, '8n', t, 0.4); s.open.triggerAttackRelease(360, '4n', t + 0.18, 0.5); } catch (e) {}
   }
-  function hush() { if (snd) { try { snd.core.volume.rampTo(-Infinity, 0.4); } catch (e) {} } }
-  (window._originalAddEventListener ? function (t, ty, f) { window._originalAddEventListener.call(t, ty, f); } : function (t, ty, f) { t.addEventListener(ty, f); })(document, 'hdm:comfort', function () { if (quiet()) hush(); else if (snd) { try { snd.core.volume.rampTo(-30, 0.6); } catch (e) {} } });
+  // The center sings for a few breaths after each choice, then rests
+  var restTimer = null;
+  function voice() {
+    if (!snd || quiet()) return;
+    try { snd.core.volume.rampTo(-30, 0.4); } catch (e) {}
+    clearTimeout(restTimer);
+    restTimer = setTimeout(function () { try { snd.core.volume.rampTo(-Infinity, 2.5); } catch (e) {} }, 3500);
+  }
+  function hush() { clearTimeout(restTimer); if (snd) { try { snd.core.volume.rampTo(-Infinity, 0.4); } catch (e) {} } }
+  function release() {
+    hush();
+    if (!snd) return;
+    var s0 = snd; snd = null;
+    setTimeout(function () { ['core', 'filt', 'glass', 'open'].forEach(function (k) { try { s0[k].dispose(); } catch (e) {} }); }, 600);
+  }
+  // Leaving the page ends the sound: on a full unload, and on an in-site page swap
+  window.addEventListener('pagehide', release);
+  var priorUnload = window.hdmPageUnload;
+  window.hdmPageUnload = function () { release(); if (typeof priorUnload === 'function') return priorUnload.apply(this, arguments); };
+  (window._originalAddEventListener ? function (t, ty, f) { window._originalAddEventListener.call(t, ty, f); } : function (t, ty, f) { t.addEventListener(ty, f); })(document, 'hdm:comfort', function () { if (window.__hiaSiloLab !== lab) return; if (quiet()) hush(); });
+  window.__hiaSiloLab = lab;
 
   // ── Drawing ──
   function x(d) { return 20 + d * (290 / MAX_DAYS); }
@@ -1587,7 +1610,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (kind === 'new') { var t = $('silo-today').value.trim().replace(/[.\s]+$/, ''); lastSaid = t || null; } else lastSaid = null;
     draw(true, next);
     if (walls > before) sealSound(walls); else if (kind === 'new') openSound(walls); else sealSound(walls);
+    voice();
     reflect(kind);
+    keep();
   }
 
   function reset() {
@@ -1595,8 +1620,14 @@ document.addEventListener('DOMContentLoaded', () => {
     while (wallsG.firstChild) wallsG.removeChild(wallsG.firstChild);
     $('silo-today').value = '';
     $('silo-reflection').textContent = 'Begin with either choice. Watch the center, the walls, and the space between the two lines.';
+    hush();
     if (snd) { try { snd.filt.frequency.rampTo(2400, 0.8); } catch (e) {} }
     draw(false, 0);
+  }
+  // The walk is kept in this browser, so the Record of the Journey can show it
+  function keep() {
+    var last = days[days.length - 1];
+    try { localStorage.setItem('hia_silo_lab_v1', JSON.stringify({ at: Date.now(), day: days.length - 1, pain: Math.round(last.pain), story: Math.round(last.story), walls: walls, said: lastSaid || null })); } catch (e) {}
   }
 
   $('silo-same').addEventListener('click', function () { step('same'); });

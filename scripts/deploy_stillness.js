@@ -55,7 +55,7 @@ const jsToAdd = `
         envelope: { attack: 4, decay: 0, sustain: 1, release: 8 }
         }).toDestination();
         stillnessDrone.volume.value = -12;
-        stillnessDrone.triggerAttack("E2");
+        stillnessDrone.triggerAttack(81); // HIA lattice (was E2)
     }
 
     let count = 60;

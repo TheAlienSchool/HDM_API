@@ -1,4 +1,6 @@
 /**
+ * Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
+ *
  * HDM Gravity Engine (Phase 3)
  * Equation: (Space & Time + Gravity) * Mars = The Instrument of Observation
  * 
@@ -133,14 +135,26 @@
   }
 
   // YGOR'S PLANETS RESONATOR LOGIC
+  // Tuned to the HIA lattice (144 Hz × just pentatonic) :: see canon/The HIA Tuning Lattice.md
   function firePlanetsResonator(index) {
     if (!bloomAudioCtx) return;
+    if (window.HDMComfort && window.HDMComfort.quiet) return;
     if (bloomAudioCtx.state === 'suspended') bloomAudioCtx.resume();
 
     // The Aether Root
     const baseFreq = 144.0; // Deep drone root (half of 288Hz)
-    // Fibonacci/Phi Harmonic sequence
-    const ratios = [ 1.0, 1.125, 1.25, 1.333, 1.5, 1.618, 1.666, 1.875, 2.0, 2.25, 2.5, 2.618 ];
+    // Twelve planets climb the lattice degree by degree: 144 → 648 (was harmonic + φ ratios)
+    const ratios = [ 1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2, 3, 10 / 3, 4, 9 / 2 ];
+    // Nearest lattice tone, for the spark's fifth
+    const snapHz = window.latticeHz || function (hz) {
+      const R = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3];
+      let best = 144, bd = Infinity;
+      for (let k = -4; k <= 6; k++) for (const r of R) {
+        const f = 144 * r * Math.pow(2, k), d = Math.abs(Math.log2(hz / f));
+        if (d < bd) { bd = d; best = f; }
+      }
+      return best;
+    };
     const freq = baseFreq * ratios[index % 12];
 
     const t = bloomAudioCtx.currentTime;
@@ -178,7 +192,7 @@
     const sparkGain = bloomAudioCtx.createGain();
     
     sparkOsc.type = 'triangle';
-    sparkOsc.frequency.setValueAtTime(freq * 1.5, t); // Perfect fifth above root
+    sparkOsc.frequency.setValueAtTime(snapHz(freq * 1.5), t); // Fifth above root, landed on the lattice
     
     sparkGain.gain.setValueAtTime(0, t);
     sparkGain.gain.linearRampToValueAtTime(0.15, t + 0.1); // Immediate, bright attack
