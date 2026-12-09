@@ -16,6 +16,12 @@
                      time and half the frames, so drawings drift instead
                      of race. Turning Calm off returns to Earth time
                      gradually, so nothing lurches.
+                     One clock inside every frame: while a frame draws,
+                     performance.now() and Date.now() read the same Moon
+                     Time the frame receives, so an animation that keeps
+                     its own clock slows in step. Outside frames (clicks,
+                     timers, input) both clocks keep Earth time, so
+                     durations, debounces and gestures stay exact.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -24,6 +30,8 @@
   var on = function (t, type, fn, o) { (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(t, type, fn, o); };
   var nativeRAF = window.requestAnimationFrame.bind(window);
   var nativeCAF = window.cancelAnimationFrame.bind(window);
+  var nativeNow = performance.now.bind(performance);
+  var nativeDateNow = Date.now;
 
   // ── MOON TIME ────────────────────────────────────────────────────────
   var rate = 1, base = 0, anchor = 0, offset = false;
@@ -34,7 +42,7 @@
     return d;
   }
   function setRate(r) {
-    var now = performance.now();
+    var now = nativeNow();
     var d = dilated(now);
     base = d; anchor = now; offset = true;
     rate = (r === 1 && d < now) ? 1.5 : r;   // return to Earth time at 1.5×, then step aside
@@ -43,6 +51,13 @@
   function calm() { return !!(window.HDMComfort && window.HDMComfort.calm); }
   function skip(t) { return rate < 1 && Math.round(t / (1000 / 60)) % 2 === 1; }
 
+  // Inside a frame, the page's clocks agree with the frame's Moon Time
+  var inFrame = 0;
+  try {
+    performance.now = function () { var n = nativeNow(); return (inFrame && offset) ? dilated(n) : n; };
+    Date.now = function () { var n = nativeDateNow(); if (!inFrame || !offset) return n; var p = nativeNow(); return Math.round(n - (p - dilated(p))); };
+  } catch (e) {}
+
   var ids = new Map(), seq = 0;
   window.requestAnimationFrame = function (cb) {
     if (!offset && rate === 1) return nativeRAF(cb);
@@ -50,7 +65,9 @@
     var run = function (t) {
       if (skip(t)) { ids.set(id, nativeRAF(run)); return; }
       ids.delete(id);
-      cb(dilated(t));
+      var d = dilated(t);
+      inFrame++;
+      try { cb(d); } finally { inFrame--; }
     };
     ids.set(id, nativeRAF(run));
     return id;

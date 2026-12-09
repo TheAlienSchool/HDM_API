@@ -22,11 +22,38 @@
   function json(k) { var v = get(k); if (v == null) return null; try { return JSON.parse(v); } catch (e) { return v; } }
   function keys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); } catch (e) {} return out; }
   function when(ts) { try { return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+  // One name per instrument, shared with the hub cards and the Atlas (the page's own title wins)
   var TITLES = {
-    'becoming-an-action-figure': 'Becoming an Åction Figure', 'ping-tm-course': 'PING™: An Introductory Course',
-    'HDM_Silent_Treatment': 'The Silent Treatment', 'architecture-of-resonance': 'The Martian Stone Fruit Crumble',
-    'bloom-explorer': 'BLOOM', 'magnet-theater': 'Magnetism Theater', 'phi-explorer': 'The φ Explorer',
-    'resonance-map': 'The Map', 'resonance-library': 'The Resonance Library', 'the-crossover': 'The Crossover'
+    'becoming-an-action-figure': 'Becoming an Åction Figure',
+    'visceral-resonance-field': 'The Visceral Resonance Field',
+    'ping-tm-course': 'PING™: An Introductory Course',
+    'pain-creates-stories': 'Pain Creates Stories',
+    'HDM_Silent_Treatment': 'The Silent Treatment',
+    'resonance-library': 'The Resonance Library',
+    'atmospheric-records': 'The Atmospheric Records',
+    'sovereign-modes': 'The Sovereign Modes',
+    'exploratorium': 'The HDM Exploratorium',
+    'phase-state-laboratory': 'The Phase-State Observatory',
+    'dodecahedron-explorer': 'The Dodecahedron Explorer',
+    'phi-explorer': 'The φ Ocean',
+    'disengendered-mathematics': 'Disengendered Mathematics',
+    'bloom-explorer': 'BLOOM: An Inner Game',
+    'dodecahedral-capstones': 'Dodecahedral Capstones',
+    'time-is-a-bloom': 'Time is a Bloom',
+    'the-crossover': 'Two Portals, One Field',
+    'architecture-of-resonance': 'The Martian Stone Fruit Crumble',
+    'dejong-attractor-explorer': 'The De Jong Attractor',
+    'phi-mirror': 'The φ Mirror',
+    'magnet-theater': 'Magnetism Theater',
+    'conscious-pause-timeline': 'Conscious Pause Timeline',
+    'twelve-faces': 'The 12 Faces',
+    'euclidiating-in-finity': 'How to Euclidiate in Finity',
+    'platonic-solids-lab': 'The Transformation Lyre',
+    'laboratory': 'The Resonance Laboratory',
+    'frequency-resonance-mandala': 'The Frequency Resonance Mandala',
+    'fractal-insights-explorer': 'The Fractal Insights Explorer',
+    'stoneware-builder': 'The Stoneware Builder',
+    'resonance-map': 'The Resonance Map'
   };
   function pretty(path) {
     var segs = String(path).split('/'), last = segs.pop().replace(/\.html$/, '').replace(/-v\d+$/, '');
@@ -64,6 +91,7 @@
       if (af.mins) lines.push('Daily micro-Åction :: ' + af.mins + ' minutes (about ' + Math.round(af.mins * 365 / 60) + ' hours a year)');
       if (af.friction) lines.push('Friction named :: ' + af.friction);
       if (af.witness) lines.push('Witness :: ' + af.witness);
+      if (af.mind) lines.push('Fully present in my knowing :: ' + af.mind);
       if (af.carried) lines.push('Carried into the day :: yes');
       if (lines.length) rec.sections.push({ title: 'Åction Card', from: 'Becoming an Åction Figure', lines: lines });
     }

@@ -1238,7 +1238,7 @@
             <a href="exploratorium-v4.html#dsp-snapshot" class="hia-path-link">
               <span class="hia-path-move">Measure</span>
               <span class="hia-path-name">The Development State Profile</span>
-              <span class="hia-path-where">in HDM Meets Ethnomathematics</span>
+              <span class="hia-path-where">in The HDM Exploratorium</span>
               <span class="hia-path-desc">Set seven sliders, Trust Velocity among them. The Surface Tension Index is the distance between Purpose and Trust. Copy your profile when you finish.</span>
             </a>
           </li>
@@ -1313,8 +1313,8 @@
         <span class="face-glyph" title="Humanity In Action">⏚</span>
         <span class="card-tag">Somatic Grounding</span>
         <span class="card-kind">Read &middot; Touch &middot; Keep &middot; 10 min</span>
-        <div class="card-title">A Bridge to Our Human Geometry</div>
-        <div class="card-desc">A Steeping Note on Humanity in Action, the Academy&rsquo;s core protocol for moving from studying a pattern to standing inside one. The note walks six facets of the &Aring;ction Figure, from first activation through momentum and friction to collaboration.</div>
+        <div class="card-title">Becoming an &Aring;ction Figure</div>
+        <div class="card-desc">A bridge to our human geometry: a Steeping Note on Humanity in Action, the Academy&rsquo;s core protocol for moving from studying a pattern to standing inside one. The note walks seven facets of the &Aring;ction Figure, from first activation through momentum, friction and collaboration to the mind, the sphere above the figure.</div>
         <div class="card-arrow">ESTABLISH THE GROUND →</div>
       </a>
       <a href="explorers/visceral-resonance-field.html" class="hub-card" data-tone-index="12" data-element="Water">
@@ -1329,8 +1329,8 @@
         <span class="face-glyph" title="PING™ Introductory Course">⏿</span>
         <span class="card-tag">Speculative Ethnomathematics</span>
         <span class="card-kind">Read &middot; Keep &middot; 14 min</span>
-        <div class="card-title">PING™: Thought Momentum &amp; Resonance</div>
-        <div class="card-desc">Six chapters on PING&trade;, the flash of recognition that arrives before reasoning. Each chapter closes with a reflection you write; your reflections stay in your browser and download together as one archive.</div>
+        <div class="card-title">PING™: An Introductory Course</div>
+        <div class="card-desc">Six chapters on PING&trade;, the flash of recognition that arrives before reasoning: thought momentum and resonance. Each chapter closes with a reflection you write; your reflections stay in your browser and download together as one archive.</div>
         <div class="card-arrow">ENTER THE RESONANCE →</div>
       </a>
       <div class="hub-card somatic-card" id="pause-card" style="transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
@@ -1457,15 +1457,15 @@
           style="font-size: 48px; top: 30px; right: 40px; opacity: 0.1;">⊙</span>
         <span class="card-tag">Where the Field Began</span>
         <span class="card-kind">Read &middot; Touch &middot; Keep &middot; 13 min</span>
-        <div class="card-title">HDM Meets Ethnomathematics</div>
-        <div class="card-desc">The founding white paper of Human Development Mathematics, traced through three living mathematical traditions: the Sona of Angola, the Litema of Lesotho and the Kolam of Tamil Nadu. Set your Development State Profile on seven sliders, read your Surface Tension Index (the distance between Purpose and Trust), and copy the profile to keep.</div>
+        <div class="card-title">The HDM Exploratorium</div>
+        <div class="card-desc">Where HDM meets ethnomathematics: the founding white paper of Human Development Mathematics, traced through three living mathematical traditions: the Sona of Angola, the Litema of Lesotho and the Kolam of Tamil Nadu. Set your Development State Profile on seven sliders, read your Surface Tension Index (the distance between Purpose and Trust), and copy the profile to keep.</div>
         <div class="card-arrow">EXPERIENCE THE PATTERNS →</div>
       </a>
       <a href="phase-state-laboratory.html" class="hub-card" data-tone-index="2" data-element="Air">
         <span class="face-glyph" title="Face IX · Integration">⊗</span>
         <span class="card-tag">Research Framework</span>
         <span class="card-kind">Read &middot; Touch &middot; 4 min</span>
-        <div class="card-title">Phase-State Observatory</div>
+        <div class="card-title">The Phase-State Observatory</div>
         <div class="card-desc">How people and systems change state, shown through the De Jong attractor and the language of category theory. Cycle the attractor, switch between four lenses, and answer the Mars Walk PING: four questions for locating your own phase state.</div>
         <div class="card-arrow">INHABIT THE OBSERVATORY →</div>
       </a>
@@ -1481,7 +1481,7 @@
         <span class="face-glyph" title="Face I · The Seed" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">⌬</span>
         <span class="card-tag">Interactive Geometry</span>
         <span class="card-kind">Touch &middot; Listen</span>
-        <div class="card-title">The Interactive Dodecahedron Explorer</div>
+        <div class="card-title">The Dodecahedron Explorer</div>
         <div class="card-desc">The twelve faces of human development on one solid, each face tuned to its own pentatonic tone. Rotate the dodecahedron, choose a face, and read the reflection written for that face.</div>
         <div class="card-arrow">ENTER THE SHAPE →</div>
       </a>
@@ -2836,8 +2836,13 @@
         }
       }
 
+      var openedFrom = null;   // the control that held focus when the game opened
       function openGame() {
         var o = document.getElementById('dodeca-field'); if (!o) return;
+        if (!o.classList.contains('active')) {
+          var a = document.activeElement;
+          openedFrom = (a && a !== document.body && !o.contains(a)) ? a : null;
+        }
         initGame(); o.classList.add('active'); render();
         document.addEventListener('keydown', gameKeys);
         setTimeout(function () { var f = o.querySelector('.df-face[role="button"]'); if (f) f.focus(); }, 60);
@@ -2855,8 +2860,15 @@
         document.head.appendChild(s);
       }
       function closeGame() {
-        var o = document.getElementById('dodeca-field'); if (o) o.classList.remove('active');
+        var o = document.getElementById('dodeca-field');
+        var wasOpen = !!(o && o.classList.contains('active'));
+        if (o) o.classList.remove('active');
         document.removeEventListener('keydown', gameKeys);
+        if (!wasOpen) return;
+        // Focus lands back where it was when the game opened
+        var back = openedFrom; openedFrom = null;
+        if (back && document.contains(back) && typeof back.focus === 'function') { try { back.focus({ preventScroll: true }); } catch (e) {} }
+        else if (o && o.contains(document.activeElement)) { try { document.activeElement.blur(); } catch (e) {} }
       }
 
       // ── Build Overlay DOM ──────────────────────────────────────

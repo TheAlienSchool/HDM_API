@@ -279,7 +279,7 @@
                 <div id="env-indicator" title="Click to Cycle Ecosystem State">ENVIRONMENT: <span id="env-name">NURTURING ORBIT</span> [CYCLE]</div>
                 SEED GEOMETRY: 41ST EMANATION<br>
                 MATRIX: THE SYNTHESIS WEB<br>
-                <div class="pulse-text" id="status-indicator">SOMATIC STATE: HARMONIC CONVERGENCE</div>
+                <div class="pulse-text" id="status-indicator">SOMATIC STATE: DRIFTING · CLICK A FORM TO HOLD IT</div>
                 <button id="audio-btn">Connect Audio (576Hz)</button>
             </div>
         </div>
@@ -840,14 +840,14 @@
             if (hoveredMesh !== null && hoveredMesh !== undefined) {
                 lockedMesh = hoveredMesh; 
                 controls.autoRotate = false; 
-                statusEl.innerText = "SOMATIC STATE: MELODIC RESONANCE [PAUSED]"; 
+                statusEl.innerText = "SOMATIC STATE: HOLDING ONE FORM · CLICK OPEN SPACE TO RELEASE"; 
                 statusEl.style.color = "var(--warmth)"; 
                 toggleDrone(true); 
                 updatePanel(lockedMesh, true);
             } else {
                 lockedMesh = null; 
                 controls.autoRotate = true; 
-                statusEl.innerText = "SOMATIC STATE: HARMONIC CONVERGENCE"; 
+                statusEl.innerText = "SOMATIC STATE: DRIFTING · CLICK A FORM TO HOLD IT"; 
                 statusEl.style.color = "rgba(255,255,255,0.7)"; 
                 toggleDrone(false); 
                 resetHover();
