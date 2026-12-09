@@ -3,12 +3,12 @@
 
 <head>
   <!-- ── HYPER-SEO METADATA ── -->
-  <meta name="description" content="The HDM Insights Academy (HIA) maps human consciousness, somatic pattern recognition, and ethnomathematics through the lens of the dodecahedron at The Alien School for Creative Thinking.">
+  <meta name="description" content="The HDM Insights Academy (HIA) is the home of Human Development Mathematics, the mathematics of how people change. Notice, name, measure and live trust, tension, warmth, attention and pattern through interactive instruments from The Alien School for Creative Thinking.">
   <meta name="keywords" content="HDM, Human Development Mathematics, The Alien School, Somatic Pattern Recognition, Dodecahedron, Contemplative Gaming, Resonance Library">
   
   <!-- OpenGraph Social Share -->
   <meta property="og:title" content="HDM Insights Academy (HIA) :: The Architecture of Resonance">
-  <meta property="og:description" content="The HDM Insights Academy (HIA) maps human consciousness, somatic pattern recognition, and ethnomathematics through the lens of the dodecahedron at The Alien School for Creative Thinking.">
+  <meta property="og:description" content="The HDM Insights Academy (HIA) is the home of Human Development Mathematics, the mathematics of how people change. Notice, name, measure and live trust, tension, warmth, attention and pattern through interactive instruments from The Alien School for Creative Thinking.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ping-hdm.netlify.app/index.html">
   <meta property="og:image" content="https://ping-hdm.netlify.app/assets/og-image.png">
@@ -19,7 +19,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "HDM Insights Academy (HIA) :: The Architecture of Resonance",
-    "description": "The HDM Insights Academy (HIA) maps human consciousness, somatic pattern recognition, and ethnomathematics through the lens of the dodecahedron at The Alien School for Creative Thinking.",
+    "description": "The HDM Insights Academy (HIA) is the home of Human Development Mathematics, the mathematics of how people change. Notice, name, measure and live trust, tension, warmth, attention and pattern through interactive instruments from The Alien School for Creative Thinking.",
     "url": "https://ping-hdm.netlify.app/index.html",
     "provider": {
       "@type": "Organization",
@@ -980,6 +980,153 @@
   <script src="js/groove-reference-layer.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
+  <style id="hia-entry-styles">
+    /* ══ HIA ENTRY :: four movements, three questions (2026-12-08) ══ */
+    html, body { overflow-x: clip; } /* decorative bg-circles and PING pulses extend past narrow screens */
+    .hia-entry { max-width: 880px; margin: 0 auto; text-align: center; }
+    .hia-title { font-size: clamp(40px, 6.2vw, 78px); margin-bottom: 36px; text-wrap: balance; }
+    .hia-lead { max-width: 660px; margin: 0 auto 56px auto; }
+    .hia-lead p { margin: 0 0 22px 0; }
+    .hia-lead p:last-child { margin-bottom: 0; }
+    .hia-lead-key {
+      font-family: var(--font-display); font-style: italic; color: var(--sand);
+      font-size: clamp(20px, 2.4vw, 24px); line-height: 1.45; padding-top: 6px;
+    }
+
+    .hia-movements-index {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(240, 234, 216, 0.12);
+      border-bottom: 1px solid rgba(240, 234, 216, 0.12);
+      margin: 0 auto; max-width: 880px;
+    }
+    .hia-mi {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 26px 12px 24px; text-decoration: none; color: var(--sand);
+      position: relative; transition: background 0.4s ease;
+    }
+    .hia-mi + .hia-mi { border-left: 1px solid rgba(240, 234, 216, 0.08); }
+    .hia-mi::after {
+      content: ''; position: absolute; left: 50%; bottom: -1px; width: 0; height: 1px;
+      background: var(--terra); transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), left 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hia-mi:hover, .hia-mi:focus-visible { background: rgba(196, 98, 45, 0.05); outline: none; }
+    .hia-mi:hover::after, .hia-mi:focus-visible::after { width: 64%; left: 18%; }
+    .hia-mi-num { font-family: var(--font-display); font-size: 13px; color: var(--terra); letter-spacing: 0.12em; }
+    .hia-mi-verb { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 30px); line-height: 1; }
+    .hia-mi-desc { font-size: 12px; color: var(--ink-light); letter-spacing: 0.02em; }
+
+    .hia-howto {
+      max-width: 660px; margin: 40px auto 0; font-size: 15px; line-height: 1.85;
+      color: var(--ink-light); text-wrap: pretty;
+    }
+
+    /* ── Instrument marks ── */
+    .card-kind {
+      display: inline-block; align-self: flex-start; position: relative; z-index: 1;
+      font-family: var(--font-body); font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; line-height: 1;
+      color: rgba(240, 234, 216, 0.72);
+      border: 1px solid rgba(240, 234, 216, 0.16); border-radius: 2px;
+      padding: 5px 8px 4px; margin: 0 0 16px 0; white-space: nowrap;
+      transition: border-color 0.4s ease, color 0.4s ease;
+    }
+    .card-kind--inline { margin: 0 1px; vertical-align: 2px; }
+    .hub-card:hover .card-kind { border-color: rgba(196, 98, 45, 0.45); color: var(--sand); }
+    .hub-card.is-visited .card-kind::after,
+    .hia-path-link.is-visited .hia-path-move::after {
+      content: '\00a0\00a0\00b7\00a0\00a0Opened'; color: var(--terra);
+    }
+
+    /* ── Wayfinding :: three questions ── */
+    .hia-paths { margin: 120px auto 0; max-width: 1180px; }
+    .hia-paths-head, .hia-movement-head { max-width: 720px; margin: 0 auto 44px; text-align: center; }
+    .hia-paths-title, .hia-movement-title {
+      font-family: var(--font-display); font-weight: 400; color: var(--sand);
+      font-size: clamp(30px, 4vw, 46px); line-height: 1.12; margin: 14px 0 16px; text-wrap: balance;
+    }
+    .hia-movement-num {
+      display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--terra);
+    }
+    .hia-movement-line { font-size: 16px; line-height: 1.75; color: var(--ink-light); margin: 0; text-wrap: pretty; }
+    .hia-paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    @media (max-width: 900px) {
+      .hia-paths-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 56px; max-width: 560px; margin: 0 auto; }
+      .hia-path { grid-row: auto; grid-template-rows: auto; }
+    }
+    .hia-paths-grid { grid-template-rows: auto auto auto auto; }
+    .hia-path {
+      border-top: 1px solid rgba(196, 98, 45, 0.55); padding-top: 22px;
+      display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0;
+    }
+    .hia-path-num { font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-light); }
+    .hia-path-q {
+      font-family: var(--font-display); font-weight: 400; font-style: italic; color: var(--sand);
+      font-size: clamp(22px, 2.3vw, 27px); line-height: 1.25; margin: 10px 0 22px; text-wrap: balance;
+    }
+    .hia-path-steps { list-style: none; margin: 0; padding: 0; display: contents; }
+    .hia-path-step { display: flex; flex-direction: column; }
+    .hia-path-step + .hia-path-step { position: relative; padding-top: 30px; }
+    .hia-path-step + .hia-path-step::before {
+      content: 'then'; position: absolute; top: 6px; left: 22px;
+      font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--ink-light);
+    }
+    .hia-path-step + .hia-path-step::after {
+      content: ''; position: absolute; top: 0; left: 10px; width: 1px; height: 30px;
+      background: linear-gradient(rgba(196, 98, 45, 0.6), rgba(196, 98, 45, 0.1));
+    }
+    .hia-path-link {
+      display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--sand);
+      background: var(--charcoal-light); border: 1px solid rgba(196, 140, 80, 0.15); border-radius: 4px;
+      padding: 20px 22px 22px; height: 100%; box-sizing: border-box;
+      transition: border-color 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease;
+    }
+    .hia-path-link:hover, .hia-path-link:focus-visible {
+      border-color: rgba(196, 98, 45, 0.6); transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--charcoal-light) 0%, rgba(196, 98, 45, 0.06) 100%); outline: none;
+    }
+    .hia-path-move { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); }
+    .hia-path-name { font-family: var(--font-display); font-size: 21px; line-height: 1.25; }
+    .hia-path-where { font-size: 12.5px; font-style: italic; color: var(--ink-light); }
+    .hia-path-desc { font-size: 14.5px; line-height: 1.65; color: rgba(240, 234, 216, 0.86); margin-top: 6px; }
+    .hia-eq {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px;
+      color: var(--sand); background: rgba(0, 0, 0, 0.35); border-left: 2px solid var(--terra);
+      padding: 8px 10px; display: block; margin: 10px 0 8px; line-height: 1.5;
+    }
+
+    /* ── The four movements ── */
+    .hia-movement { margin-top: 128px; scroll-margin-top: 24px; }
+    .hia-movement-verb { font-style: italic; color: var(--terra); }
+    .hia-movement-trace {
+      display: block; min-height: 1em; margin-top: 14px;
+      font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(240, 234, 216, 0.5);
+    }
+    #pause-card { scroll-margin-top: 32px; }
+    #pause-card:target { border-color: var(--terra); }
+    .about-student-section { margin-top: 128px; }
+
+    @media (max-width: 760px) {
+      .hia-movements-index { grid-template-columns: repeat(2, 1fr); }
+      .hia-mi:nth-child(3) { border-left: none; }
+      .hia-mi:nth-child(n+3) { border-top: 1px solid rgba(240, 234, 216, 0.08); }
+      .hia-paths { margin-top: 88px; }
+      .hia-movement { margin-top: 96px; }
+      .hia-lead { margin-bottom: 44px; }
+    }
+    @media (max-width: 600px) {
+      .hia-title { font-size: 38px; text-wrap: balance; }
+      .hia-lead, .hia-howto { text-align: left; }
+      .hia-lead p { font-size: 17px; line-height: 1.7; }
+      .hia-lead-key { text-align: center; }
+      .hia-mi { padding: 20px 8px 18px; }
+      .hia-paths-head, .hia-movement-head { margin-bottom: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hia-path-link, .hia-mi::after { transition: none; }
+      .hia-path-link:hover { transform: none; }
+    }
+  </style>
 </head>
 
 <body>
@@ -1032,217 +1179,141 @@
     style="width: 1200px; height: 1200px; top: -600px; right: -400px; border-color: rgba(196,140,80,0.02);"></div>
 
   <div class="hub-container">
-    <span class="hub-eyebrow">YOU ARE ALREADY INSIDE THE PATTERN</span>
-    <h1 class="hub-title" style="font-size: clamp(32px, 5vw, 64px);">Enter The Dodecahedron :: Observe Your World</h1>
-    <p class="hub-subtitle">
-      The Human Development Mathematics Insights Academy exists because you moved toward it. Your growth nurtured the field of this advancing view of interactive math.
-      <span class="subtitle-divider">::</span>
-      It takes the variables of lived experience :: trust, warmth, presence, pattern, tension :: and makes them measurable, movable, and observable.
-      <span class="subtitle-divider">::</span>
-      You engage this mathematics by moving through it. Each session is an experiment. Each experiment returns a finding meant for your unique experiential calculator.
-    </p>
+    <header class="hia-entry">
+      <span class="hub-eyebrow">The Human Development Mathematics Insights Academy</span>
+      <h1 class="hub-title hia-title">The mathematics of how people change.</h1>
+      <div class="hub-subtitle hia-lead">
+        <p>Trust, tension, warmth, attention and pattern move through every human life. Human Development Mathematics (HDM) treats each of the five as a variable: trust builds or erodes, tension gathers or releases, attention scatters or settles.</p>
+        <p>The HDM Insights Academy is the home of Human Development Mathematics. The Academy names each variable, shows where the body feels each one first, and offers instruments for observing each one in your own life.</p>
+        <p class="hia-lead-key">You engage Human Development Mathematics by moving through four movements.</p>
+      </div>
 
-    <div class="hub-grid" id="instruments">
-      <!-- The Deep Source (Hero) -->
-      <a href="exploratorium-v4.html" class="hub-card featured" data-tone-index="0" data-element="Ether">
-        <span class="face-glyph" title="Face I · The Seed"
-          style="font-size: 48px; top: 30px; right: 40px; opacity: 0.1;">⊙</span>
-        <span class="card-tag">Where the Field Began</span>
-        <div class="card-title">HDM Meets Ethnomathematics</div>
-        <div class="card-desc">The profound collision of geometric human development observations and Indigenous
-          structural wisdom that seeded this entire field. A live learning environment where ethnomathematics and HDM
-          continue to speak to one another.</div>
-        <div class="card-arrow">EXPERIENCE THE PATTERNS →</div>
-      </a>
+      <nav class="hia-movements-index" aria-label="The four movements">
+        <a href="#notice" class="hia-mi"><span class="hia-mi-num">I</span><span class="hia-mi-verb">Notice</span><span class="hia-mi-desc">the pattern in your body</span></a>
+        <a href="#name" class="hia-mi"><span class="hia-mi-num">II</span><span class="hia-mi-verb">Name</span><span class="hia-mi-desc">the pattern in words</span></a>
+        <a href="#measure" class="hia-mi"><span class="hia-mi-num">III</span><span class="hia-mi-verb">Measure</span><span class="hia-mi-desc">the pattern as a variable</span></a>
+        <a href="#live" class="hia-mi"><span class="hia-mi-num">IV</span><span class="hia-mi-verb">Live</span><span class="hia-mi-desc">the pattern as ordinary life</span></a>
+      </nav>
 
-      <!-- A Bridge to Our Human Geometry (Gateway to FIA) -->
+      <p class="hia-howto">The Academy&rsquo;s instruments are arranged below under the four movements. Each card carries a mark for what the instrument asks of you: <span class="card-kind card-kind--inline">Read</span> a Steeping Note, <span class="card-kind card-kind--inline">Touch</span> an interactive explorer, <span class="card-kind card-kind--inline">Listen</span> with sound on, or <span class="card-kind card-kind--inline">Keep</span> what you make. Begin with the movement closest to your question, or with one of three questions people often bring to the Academy.</p>
+    </header>
+
+    <section class="hia-paths" id="questions" aria-labelledby="questions-title">
+      <header class="hia-paths-head">
+        <span class="hia-movement-num">Wayfinding</span>
+        <h2 class="hia-paths-title" id="questions-title">Three questions people bring</h2>
+        <p class="hia-movement-line">Each question opens a path through two instruments. A question that matches your own curiosity is a good place to begin.</p>
+      </header>
+      <div class="hia-paths-grid">
+      <article class="hia-path">
+        <span class="hia-path-num">Question I</span>
+        <h3 class="hia-path-q">How can trust be measured?</h3>
+        <ol class="hia-path-steps">
+          <li class="hia-path-step">
+            <a href="exploratorium-v4.html#dsp-snapshot" class="hia-path-link">
+              <span class="hia-path-move">Measure</span>
+              <span class="hia-path-name">The Development State Profile</span>
+              <span class="hia-path-where">in HDM Meets Ethnomathematics</span>
+              <span class="hia-path-desc">Set seven sliders, Trust Velocity among them. The Surface Tension Index is the distance between Purpose and Trust. Copy your profile when you finish.</span>
+            </a>
+          </li>
+          <li class="hia-path-step">
+            <a href="explorers/ping-tm-course-v4.html#organizational-orrery" class="hia-path-link">
+              <span class="hia-path-move">Notice</span>
+              <span class="hia-path-name">The Organizational Orrery</span>
+              <span class="hia-path-where">in the PING&trade; course, Chapter&nbsp;01</span>
+              <span class="hia-path-desc">Four measures of trust inside a team: Response Velocity, Initiation Ratio, Reciprocity Score and Silence Detection.</span>
+            </a>
+          </li>
+        </ol>
+      </article>
+      <article class="hia-path">
+        <span class="hia-path-num">Question II</span>
+        <h3 class="hia-path-q">Why do the same patterns keep repeating?</h3>
+        <ol class="hia-path-steps">
+          <li class="hia-path-step">
+            <a href="explorers/pain-creates-stories.html" class="hia-path-link">
+              <span class="hia-path-move">Name</span>
+              <span class="hia-path-name">Pain Creates Stories</span>
+              <span class="hia-path-where">a Steeping Note &middot; 4 min</span>
+              <span class="hia-path-desc">The Crystal Silo Effect as an equation: a story changes more slowly than the pain beneath the story, so the story remains after the pain has healed.</span>
+            </a>
+          </li>
+          <li class="hia-path-step">
+            <a href="vault/HDM_Silent_Treatment/index.html" class="hia-path-link">
+              <span class="hia-path-move">Name</span>
+              <span class="hia-path-name">The Silent Treatment</span>
+              <span class="hia-path-where">a relational study &middot; 4 min</span>
+              <span class="hia-path-desc">The same effect between two people, traced in four steps, from the first moment of recognition to the Diamond of the Self.</span>
+            </a>
+          </li>
+        </ol>
+      </article>
+      <article class="hia-path">
+        <span class="hia-path-num">Question III</span>
+        <h3 class="hia-path-q">What does the body know before the mind does?</h3>
+        <ol class="hia-path-steps">
+          <li class="hia-path-step">
+            <a href="explorers/visceral-resonance-field.html" class="hia-path-link">
+              <span class="hia-path-move">Notice</span>
+              <span class="hia-path-name">The Visceral Resonance Field</span>
+              <span class="hia-path-where">a Steeping Note &middot; 5 min</span>
+              <span class="hia-path-desc">The Signal Function, the essay&rsquo;s central equation:<span class="hia-eq">Signal = Sensation &times; Attention &divide; Accumulated Noise</span>Less noise, clearer signal.</span>
+            </a>
+          </li>
+          <li class="hia-path-step">
+            <a href="#pause-card" class="hia-path-link">
+              <span class="hia-path-move">Notice</span>
+              <span class="hia-path-name">The Physics of the Conscious Pause</span>
+              <span class="hia-path-where">on this page, in Movement&nbsp;I</span>
+              <span class="hia-path-desc">One slider. Move the slider slowly toward the point of balance at 61.8% and feel attention steady.</span>
+            </a>
+          </li>
+        </ol>
+      </article>
+      </div>
+    </section>
+
+    <div class="hia-movements" id="instruments">
+
+    <section class="hia-movement" id="notice" aria-labelledby="notice-title">
+      <header class="hia-movement-head">
+        <span class="hia-movement-num">Movement I</span>
+        <h2 class="hia-movement-title" id="notice-title"><span class="hia-movement-verb">Notice</span> the pattern in your body.</h2>
+        <p class="hia-movement-line">Every HDM variable is felt in the body before the variable has a name. The instruments in this movement train attention on that first signal.</p>
+        <span class="hia-movement-trace" data-trace-for="notice"></span>
+      </header>
+      <div class="hub-grid">
       <a href="explorers/becoming-an-action-figure.html" class="hub-card" data-tone-index="1" data-element="Earth">
         <span class="face-glyph" title="Humanity In Action">⏚</span>
         <span class="card-tag">Somatic Grounding</span>
+        <span class="card-kind">Read &middot; 5 min</span>
         <div class="card-title">A Bridge to Our Human Geometry</div>
-        <div class="card-desc">Static mathematics finds its full charge through a living body. Dive into the philosophy of
-          Humanity in Action :: a grounding Steeping Note on becoming an Action Figure before entering the deep
-          mechanics of the Fractal Insights Explorer.</div>
+        <div class="card-desc">A Steeping Note on Humanity in Action, the core protocol of the Academy, in six modes. Read the note to move from studying a pattern to standing inside one.</div>
         <div class="card-arrow">ESTABLISH THE GROUND →</div>
       </a>
-
-      <!-- Deep Research Axis -->
-      <a href="phase-state-laboratory.html" class="hub-card" data-tone-index="2" data-element="Air">
-        <span class="face-glyph" title="Face IX · Integration">⊗</span>
-        <span class="card-tag">Research Framework</span>
-        <div class="card-title">Phase-State Observatory</div>
-        <div class="card-desc">The unifying axis of our inquiry. Here, we trace the geometry of how humans actually change.
-          Witness how Platonic solids, the golden ratio, and strange attractors reflect the geometry of our own becoming.</div>
-        <div class="card-arrow">INHABIT THE OBSERVATORY →</div>
-      </a>
-
-      <!-- Epistemological Guardrails -->
-      <a href="explorers/sovereign-modes.html" class="hub-card" data-tone-index="3" data-element="Fire">
-        <span class="face-glyph" title="Sovereign Modes">⌖</span>
-        <span class="card-tag">Epistemological Foundation</span>
-        <div class="card-title">The Sovereign Modes</div>
-        <div class="card-desc">Poetry, myth, mathematics, and science — four distinct instruments for meeting the same reality.
-          Where the distinctions between them become navigable — and each becomes more powerful.</div>
-        <div class="card-arrow">FIND YOUR INSTRUMENTS →</div>
-      </a>
-
-      <!-- Interactive Explorers -->
-      <a href="explorers/index.html" class="hub-card" data-tone-index="4" data-element="Earth">
-        <span class="face-glyph" title="Face IV · Forming">⬡</span>
-        <span class="card-tag">Tactile Mathematics</span>
-        <div class="card-title">The Micro Explorers Laboratory</div>
-        <div class="card-desc">Where the invisible topology of HDM becomes tangible. Through the Resonance Mandala, the
-          Timeline, and the Stoneware Builder, mathematics is removed from the intellect and placed into the hands.
-          Insight that arrives through the hands lands deeper.</div>
-        <div class="card-arrow">ENGAGE THE INSTRUMENTS →</div>
-      </a>
-
-      <!-- Interactive Dodecahedron Explorer -->
-      <a href="explorers/dodecahedron-explorer.html" class="hub-card" data-tone-index="14" data-element="Ether">
-        <span class="face-glyph" title="Face I · The Seed" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">⌬</span>
-        <span class="card-tag">Interactive Geometry</span>
-        <div class="card-title">The Interactive Dodecahedron Explorer</div>
-        <div class="card-desc">Twelve faces of collective transformation. Each face represents a distinct mode of human development and is mapped to a unique pentatonic frequency. Rotate, hover, and listen to the geometric structure of awareness.</div>
-        <div class="card-arrow">ENTER THE SHAPE →</div>
-      </a>
-
-      <!-- BLOOM: An Inner Game -->
-      <a href="explorers/bloom-explorer.html" class="hub-card" data-tone-index="0" data-element="Fire" style="border-color: rgba(196, 98, 45, 0.3);">
-        <span class="face-glyph" title="BLOOM" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">◉</span>
-        <span class="card-tag">Contemplative Somatic Game</span>
-        <div class="card-title">BLOOM: An Inner Game</div>
-        <div class="card-desc">Bring a stone. The board will reveal what it's made of. Traverse twelve pentagonal chambers of the dodecahedron's net projection, draw Oracle guidance, and distribute the somatic weight of your unresolved tension into structural alignment.</div>
-        <div class="card-arrow">EMBARK ON THE PATH →</div>
-      </a>
-
-      <!-- The φ Ocean -->
-      <a href="explorers/phi-explorer.html" class="hub-card" data-tone-index="15" data-element="Earth">
-        <span class="face-glyph" title="Phi Golden Ratio" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">Φ</span>
-        <span class="card-tag">Harmonic Boundary</span>
-        <div class="card-title">The φ Ocean</div>
-        <div class="card-desc">Eight chambers of organic growth and resonance. Wander the logarithmic spiral, sync with the 0.10 Hz breathing coherence field, and gather residue in the lineage hall.</div>
-        <div class="card-arrow">ENTER THE CHAMBERS →</div>
-      </a>
-
-      <!-- The Resonance Library -->
-      <a href="resonance-library.html" class="hub-card" data-tone-index="5" data-element="Water">
-        <span class="face-glyph" title="Face VII · Initiation">⟡</span>
-        <span class="card-tag">Sonic Architecture</span>
-        <div class="card-title">The Resonance Library</div>
-        <div class="card-desc">The acoustic and structural records mapping the frequency of our maturation. This is a
-          sonic research instrument preserving the exact resonance that birthed the Phase-States. Insight arrives here
-          through the ear as much as the eye.</div>
-        <div class="card-arrow">LISTEN TO THE ARCHITECTURE →</div>
-      </a>
-
-      <!-- Dodecahedral Capstones -->
-      <a href="dodecahedral-capstones.html" class="hub-card" data-tone-index="6" data-element="Ether">
-        <span class="face-glyph" title="Face XII · Harvest">◉</span>
-        <span class="card-tag">Macro Maturation</span>
-        <div class="card-title">Dodecahedral Capstones</div>
-        <div class="card-desc">The twelve faces of civilization’s collective maturation, mapped to the geometry that
-          distributes surface tension perfectly. Here we observe the truth of our development: time possesses a shape.
-          It expands as a geometric bloom.</div>
-        <div class="card-arrow">WITNESS THE BLOOM →</div>
-      </a>
-
-      <!-- The Crossover -->
-      <a href="the-crossover.html" class="hub-card" data-tone-index="7" data-element="Ether">
-        <span class="face-glyph" title="Face VI · Relationship">⊕</span>
-        <span class="card-tag">Integration Architecture</span>
-        <div class="card-title">Two Portals, One Field</div>
-        <div class="card-desc">The Exploratorium reveals the mathematics to the mind. The Songline transmits it through
-          the body. This is the synthesis station :: the precise coordinate where those two modes of knowing dissolve
-          into a singular, embodied truth.</div>
-        <div class="card-arrow">ENTER THE SYNTHESIS →</div>
-      </a>
-
-      <!-- The Atmospheric Records -->
-      <a href="explorers/atmospheric-records.html" class="hub-card" data-tone-index="8" data-element="Air">
-        <span class="face-glyph" title="Synthesis Station">༄</span>
-        <span class="card-tag">Acoustic Greenhouse</span>
-        <div class="card-title">The Atmospheric Records</div>
-        <div class="card-desc">Where the math lives in the air. An observational essay that moves between deep thought
-          and somatic reading. This is where mathematics and lived confusion share the same room.</div>
-        <div class="card-arrow">INHABIT THE ATMOSPHERE →</div>
-      </a>
-
-      <!-- Time is a Bloom (Steeping Note) -->
-      <a href="explorers/time-is-a-bloom.html" class="hub-card gated-content dormant-field" data-tone-index="9" data-element="Water">
-        <span class="face-glyph" title="Axis Mundi">⎈</span>
-        <span class="card-tag">Advanced Steeping Note</span>
-        <div class="card-title">Time is a Bloom</div>
-        <div class="card-desc">Time, observed mathematically, possesses a shape. This is that observation — made audible,
-          made navigable, made felt in the body that is living it.</div>
-        <div class="card-arrow">READ THE STEEPING NOTE →</div>
-      </a>
-
-      <!-- The Silent Treatment -->
-      <a href="vault/HDM_Silent_Treatment/index.html" class="hub-card gated-content dormant-field" data-tone-index="10" data-element="Earth">
-        <span class="face-glyph" title="Face VIII · Shadow-work">◐</span>
-        <span class="card-tag">Relational Geometry</span>
-        <div class="card-title">The Silent Treatment</div>
-        <div class="card-desc">Silence functions as an active architecture. Invisible, geometric, and precise.
-          Understanding its structure provides the map. And once the map is felt, the navigation changes forever.</div>
-        <div class="card-arrow">NAVIGATE THE SILENCE →</div>
-      </a>
-
-      <!-- THE INNER WORK :: Pain Creates Stories -->
-      <a href="explorers/pain-creates-stories.html" class="hub-card" data-tone-index="11" data-element="Fire">
-        <span class="face-glyph" title="The Story Protocol">◑</span>
-        <span class="card-tag">Somatic Narrative</span>
-        <div class="card-title">Pain Creates Stories</div>
-        <div class="card-desc">The nervous system builds a story around every wound. The Crystal Silo Effect. The
-          Conscious Pause as the author's instrument. X as substrate :: the wound as the most honest data point.</div>
-        <div class="card-arrow">ENTER THE STORY →</div>
-      </a>
-
-      <!-- THE INNER WORK :: Visceral Resonance Field -->
       <a href="explorers/visceral-resonance-field.html" class="hub-card" data-tone-index="12" data-element="Water">
         <span class="face-glyph" title="Field Intelligence">◎</span>
         <span class="card-tag">Body Mathematics</span>
+        <span class="card-kind">Read &middot; 5 min</span>
         <div class="card-title">The Visceral Resonance Field</div>
-        <div class="card-desc">The body receives before the mind names. PING as somatic mathematics. The Signal Function.
-          Sixty seconds of stillness as a precision instrument :: calibration, not rest.</div>
+        <div class="card-desc">A Steeping Note on how the body registers a signal before the mind explains it. Includes the Signal Function and Tea on the Moon, a sixty-second stillness practice.</div>
         <div class="card-arrow">ENTER THE FIELD →</div>
       </a>
-
-      <!-- THE INNER WORK :: Disengendered Mathematics -->
-      <a href="explorers/disengendered-mathematics.html" class="hub-card" data-tone-index="13" data-element="Air">
-        <span class="face-glyph" title="Pattern Before Permission">∑</span>
-        <span class="card-tag">Full Equation</span>
-        <div class="card-title">Disengendered Mathematics</div>
-        <div class="card-desc">Pattern before permission. The excluded data point as the most interesting mathematics.
-          X = Å. UNION as the correct equation :: nonidentical intelligences, one coherent field.</div>
-        <div class="card-arrow">COMPLETE THE EQUATION →</div>
-      </a>
-
-      <!-- Speculative Ethnomathematics :: PING™ introductory course -->
       <a href="explorers/ping-tm-course-v4.html" class="hub-card" data-tone-index="16" data-element="Ether">
         <span class="face-glyph" title="PING™ Introductory Course">⏿</span>
         <span class="card-tag">Speculative Ethnomathematics</span>
+        <span class="card-kind">Read &middot; Keep &middot; 14 min</span>
         <div class="card-title">PING™: Thought Momentum &amp; Resonance</div>
-        <div class="card-desc">Embark on the introductory course. Trace the lineage from the Mars 2026 Math Club, Vanessa Rosa's Little Martians, and Bora basketry geometry into modern resonant organizational intelligence.</div>
+        <div class="card-desc">The introductory course on PING&trade;, the flash of recognition that arrives before reasoning. Six chapters, each closing with a reflection you write, keep in your browser and download as an archive.</div>
         <div class="card-arrow">ENTER THE RESONANCE →</div>
       </a>
-    </div>
-
-    <!-- THE φ OCEAN :: Somatic Blog Gateways -->
-    <div class="somatic-blogs-header" style="text-align: center; margin: 80px 0 40px;">
-      <span class="hub-eyebrow" style="color: var(--gold);">THE φ OCEAN :: PHASE 1</span>
-      <h2 style="font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px); font-weight: 400; margin: 10px 0 20px;">Somatic Blog Gateways</h2>
-      <p style="font-size: 16px; color: var(--ink-light); max-width: 600px; margin: 0 auto; line-height: 1.6;">
-        Direct entry points of somatic awareness. Engage with the widgets below to calibrate your perspective.
-      </p>
-    </div>
-
-    <div class="somatic-grid">
-      <!-- 1. The Physics of the Conscious Pause -->
       <div class="hub-card somatic-card" id="pause-card" style="transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
         <span class="face-glyph" title="Conscious Pause">Å</span>
         <span class="card-tag">Somatic Calibration</span>
+        <span class="card-kind">Touch</span>
         <div class="card-title">The Physics of the Conscious Pause</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Let your touch linger. Drag the slider slowly to locate the center of the breath. At the point of balance, the underlying field reveals itself.</div>
+        <div class="card-desc" style="margin-bottom: 20px;">Drag the slider slowly. At 61.8%, the golden point of balance, the card opens and the Reeb vector field formula appears.</div>
         
         <div class="widget-container pause-widget" style="margin-top: auto;">
           <div class="slider-track" id="pause-slider-track" style="position: relative; height: 10px; background: rgba(240, 234, 216, 0.1); border-radius: 5px; cursor: pointer; margin-bottom: 12px;">
@@ -1254,13 +1325,12 @@
 
         <div class="formula-display" id="pause-formula" style="display: none; margin-top: 15px; padding: 12px; background: rgba(0, 0, 0, 0.4); border-left: 2px solid var(--gold); border-radius: 4px; font-family: monospace; font-size: 11px; color: var(--gold); line-height: 1.4; white-space: pre-wrap;"></div>
       </div>
-
-      <!-- 2. Thinking with Your Hands -->
       <div class="hub-card somatic-card" id="braid-card">
         <span class="face-glyph" title="Strand Braider">ï</span>
         <span class="card-tag">Tactile Harmony</span>
+        <span class="card-kind">Touch &middot; Listen</span>
         <div class="card-title">Thinking with Your Hands</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Trace the strands of Mind, Body, and Spirit. As your touch crosses them, they sound in harmonic intervals.</div>
+        <div class="card-desc" style="margin-bottom: 20px;">Trace the three strands of Mind, Body and Spirit. Each strand sounds its own tone as your touch crosses that strand: 144, 216 and 288&nbsp;Hz.</div>
         
         <div class="widget-container braid-widget" style="margin-top: auto; position: relative; height: 100px; overflow: hidden; background: rgba(0,0,0,0.3); border-radius: 4px; padding: 5px;">
           <svg id="braid-svg" width="100%" height="100%" viewBox="0 0 300 80" preserveAspectRatio="none">
@@ -1273,13 +1343,136 @@
           </div>
         </div>
       </div>
+      <div class="hub-card somatic-card" id="metronome-card">
+        <span class="face-glyph" title="Safety Metronome">⎈</span>
+        <span class="card-tag">Rhythmic Sanctuary</span>
+        <span class="card-kind">Touch</span>
+        <div class="card-title">The Metronome of Safety</div>
+        <div class="card-desc" style="margin-bottom: 20px;">Rest a finger on the canvas and breathe with the pulse. Fifty scattered points gather into a golden spiral as the breath steadies.</div>
+        
+        <div class="widget-container metronome-widget" style="margin-top: auto; position: relative;">
+          <canvas id="metronome-canvas" style="width: 100%; height: 140px; background: rgba(0, 0, 0, 0.4); border-radius: 4px; display: block; cursor: pointer; touch-action: none;"></canvas>
+        </div>
+      </div>
+      </div>
+    </section>
 
-      <!-- 3. Shadows of a Richer Structure -->
+
+    <section class="hia-movement" id="name" aria-labelledby="name-title">
+      <header class="hia-movement-head">
+        <span class="hia-movement-num">Movement II</span>
+        <h2 class="hia-movement-title" id="name-title"><span class="hia-movement-verb">Name</span> the pattern in words.</h2>
+        <p class="hia-movement-line">A pattern with a name can be recognized when the pattern returns. The instruments in this movement give HDM&rsquo;s variables, and the stories built around them, their words.</p>
+        <span class="hia-movement-trace" data-trace-for="name"></span>
+      </header>
+      <div class="hub-grid">
+      <a href="explorers/pain-creates-stories.html" class="hub-card" data-tone-index="11" data-element="Fire">
+        <span class="face-glyph" title="The Story Protocol">◑</span>
+        <span class="card-tag">Somatic Narrative</span>
+        <span class="card-kind">Read &middot; 4 min</span>
+        <div class="card-title">Pain Creates Stories</div>
+        <div class="card-desc">A Steeping Note on why the nervous system builds a story around every wound, and why the story often outlasts the pain. Introduces the Crystal Silo Effect and the Conscious Pause as the author&rsquo;s instrument.</div>
+        <div class="card-arrow">ENTER THE STORY →</div>
+      </a>
+      <a href="vault/HDM_Silent_Treatment/index.html" class="hub-card" data-tone-index="10" data-element="Earth">
+        <span class="face-glyph" title="Face VIII · Shadow-work">◐</span>
+        <span class="card-tag">Relational Geometry</span>
+        <span class="card-kind">Read &middot; Listen &middot; 4 min</span>
+        <div class="card-title">The Silent Treatment</div>
+        <div class="card-desc">Withdrawal studied as relational geometry, in four steps: recognition, the Crystal Silo Effect, Surface Tension and the Diamond of the Self. Closes with a generative sound piece.</div>
+        <div class="card-arrow">NAVIGATE THE SILENCE →</div>
+      </a>
+      <a href="resonance-library.html" class="hub-card" data-tone-index="5" data-element="Water">
+        <span class="face-glyph" title="Face VII · Initiation">⟡</span>
+        <span class="card-tag">Sonic Architecture</span>
+        <span class="card-kind">Touch &middot; Read</span>
+        <div class="card-title">The Resonance Library</div>
+        <div class="card-desc">Ten thinking logs on the mathematics of feeling, arranged as a ten-pointed star. Choose any point to enter; each log links onward to neighboring logs.</div>
+        <div class="card-arrow">LISTEN TO THE ARCHITECTURE →</div>
+      </a>
+      <a href="explorers/atmospheric-records.html" class="hub-card" data-tone-index="8" data-element="Air">
+        <span class="face-glyph" title="Synthesis Station">༄</span>
+        <span class="card-tag">Acoustic Greenhouse</span>
+        <span class="card-kind">Read &middot; 16 min</span>
+        <div class="card-title">The Atmospheric Records</div>
+        <div class="card-desc">An observational essay on confusion and hunger as one event seen from two moments in time. Golden phrases open bloom points along the way.</div>
+        <div class="card-arrow">INHABIT THE ATMOSPHERE →</div>
+      </a>
+      <a href="explorers/sovereign-modes.html" class="hub-card" data-tone-index="3" data-element="Fire">
+        <span class="face-glyph" title="Sovereign Modes">⌖</span>
+        <span class="card-tag">Epistemological Foundation</span>
+        <span class="card-kind">Read &middot; 3 min</span>
+        <div class="card-title">The Sovereign Modes</div>
+        <div class="card-desc">Four kinds of truth (poetic, symbolic, mathematical and empirical) and the work each one does. Read the Sovereign Modes first to know which kind of claim an HDM statement makes. Includes the Research Forge, the Academy&rsquo;s bibliography.</div>
+        <div class="card-arrow">FIND YOUR INSTRUMENTS →</div>
+      </a>
+      </div>
+    </section>
+
+
+    <section class="hia-movement" id="measure" aria-labelledby="measure-title">
+      <header class="hia-movement-head">
+        <span class="hia-movement-num">Movement III</span>
+        <h2 class="hia-movement-title" id="measure-title"><span class="hia-movement-verb">Measure</span> the pattern as a variable.</h2>
+        <p class="hia-movement-line">In this movement each variable takes a number, a shape or a direction. Move a slider, rotate a solid or change a parameter, and the structure responds.</p>
+        <span class="hia-movement-trace" data-trace-for="measure"></span>
+      </header>
+      <div class="hub-grid">
+      <a href="exploratorium-v4.html" class="hub-card featured" data-tone-index="0" data-element="Ether">
+        <span class="face-glyph" title="Face I · The Seed"
+          style="font-size: 48px; top: 30px; right: 40px; opacity: 0.1;">⊙</span>
+        <span class="card-tag">Where the Field Began</span>
+        <span class="card-kind">Read &middot; Touch &middot; Keep &middot; 13 min</span>
+        <div class="card-title">HDM Meets Ethnomathematics</div>
+        <div class="card-desc">The founding white paper of Human Development Mathematics, traced through the Sona of Angola, the Litema of Lesotho and the Kolam of Tamil Nadu. Set your Development State Profile across seven dimensions, read your Surface Tension Index, and copy the result.</div>
+        <div class="card-arrow">EXPERIENCE THE PATTERNS →</div>
+      </a>
+      <a href="phase-state-laboratory.html" class="hub-card" data-tone-index="2" data-element="Air">
+        <span class="face-glyph" title="Face IX · Integration">⊗</span>
+        <span class="card-tag">Research Framework</span>
+        <span class="card-kind">Read &middot; Touch &middot; 4 min</span>
+        <div class="card-title">Phase-State Observatory</div>
+        <div class="card-desc">How people and systems change state, shown through the De Jong attractor and category theory. Cycle the attractor, switch between four lenses, and take the Mars Walk PING: four questions for locating your own phase state.</div>
+        <div class="card-arrow">INHABIT THE OBSERVATORY →</div>
+      </a>
+      <a href="explorers/index.html" class="hub-card" data-tone-index="4" data-element="Earth">
+        <span class="face-glyph" title="Face IV · Forming">⬡</span>
+        <span class="card-tag">Tactile Mathematics</span>
+        <span class="card-kind">Touch &middot; Listen</span>
+        <div class="card-title">The Micro Explorers Laboratory</div>
+        <div class="card-desc">The doorway to the Academy&rsquo;s smaller instruments: the Transformation Lyre, the De Jong Attractor, the Frequency Resonance Mandala, the Conscious Pause Timeline, the Stoneware Builder and more. Each one shows a single phase state you can handle.</div>
+        <div class="card-arrow">ENGAGE THE INSTRUMENTS →</div>
+      </a>
+      <a href="explorers/dodecahedron-explorer.html" class="hub-card" data-tone-index="14" data-element="Ether">
+        <span class="face-glyph" title="Face I · The Seed" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">⌬</span>
+        <span class="card-tag">Interactive Geometry</span>
+        <span class="card-kind">Touch &middot; Listen</span>
+        <div class="card-title">The Interactive Dodecahedron Explorer</div>
+        <div class="card-desc">The twelve faces of human development on one solid, each tuned to its own pentatonic tone. Rotate the dodecahedron, choose a face, and read that face&rsquo;s reflection.</div>
+        <div class="card-arrow">ENTER THE SHAPE →</div>
+      </a>
+      <a href="explorers/phi-explorer.html" class="hub-card" data-tone-index="15" data-element="Earth">
+        <span class="face-glyph" title="Phi Golden Ratio" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">Φ</span>
+        <span class="card-tag">Harmonic Boundary</span>
+        <span class="card-kind">Touch &middot; Listen</span>
+        <div class="card-title">The φ Ocean</div>
+        <div class="card-desc">The golden ratio, &phi; &asymp; 1.618, taught by hand. Drag a slider to the golden split, animate the Fibonacci spiral, reveal &phi; inside the pentagon, then travel the eight chambers of the &phi; Ocean.</div>
+        <div class="card-arrow">ENTER THE CHAMBERS →</div>
+      </a>
+      <a href="explorers/disengendered-mathematics.html" class="hub-card" data-tone-index="13" data-element="Air">
+        <span class="face-glyph" title="Pattern Before Permission">∑</span>
+        <span class="card-tag">Full Equation</span>
+        <span class="card-kind">Read &middot; 6 min</span>
+        <div class="card-title">Disengendered Mathematics</div>
+        <div class="card-desc">A Steeping Note on the pattern before the permission: who was kept out of mathematics, and why every excluded data point makes an equation less precise. Introduces X&nbsp;=&nbsp;&Aring; and UNION.</div>
+        <div class="card-arrow">COMPLETE THE EQUATION →</div>
+      </a>
       <div class="hub-card somatic-card" id="shadow-card">
         <span class="face-glyph" title="Shadow Caster">⌖</span>
         <span class="card-tag">Proportional Shadow</span>
+        <span class="card-kind">Touch</span>
         <div class="card-title">Shadows of a Richer Structure</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Adjust the light angle below. Observe how the 2D projection shifts, revealing the deeper, unwritten dimensions of the wireframe.</div>
+        <div class="card-desc" style="margin-bottom: 20px;">Move the light from left to right and watch the shadow of the pentagram change shape. The flat shadow is one view of a fuller structure.</div>
         
         <div class="widget-container shadow-widget" style="margin-top: auto; display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.3); border-radius: 4px; padding: 15px; overflow: hidden; position: relative;">
           <div style="position: relative; width: 100px; height: 100px;">
@@ -1313,13 +1506,12 @@
           </div>
         </div>
       </div>
-
-      <!-- 4. The Architecture of Preference -->
       <div class="hub-card somatic-card" id="preference-card" style="transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
         <span class="face-glyph" id="pref-glyph" title="Preference State">Φ</span>
         <span class="card-tag">Geometric Tone</span>
+        <span class="card-kind">Touch</span>
         <div class="card-title" id="pref-title">The Architecture of Preference</div>
-        <div class="card-desc" id="pref-desc" style="margin-bottom: 20px;">Commit to a structural mode. Toggle below to witness how perspective expands the field into gold spacing (φ) or contracts it into a single grey point (ψ).</div>
+        <div class="card-desc" id="pref-desc" style="margin-bottom: 20px;">Toggle between &phi; and &psi;. &phi; opens the card into golden spacing; &psi; contracts the card to a single grey point. One switch, two structures of perspective.</div>
         
         <div class="widget-container pref-widget" style="margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 15px; padding: 10px 0;">
           <span style="font-family: var(--font-display); font-size: 18px; color: var(--gold); font-weight: bold; opacity: 0.8; transition: all 0.4s;" id="pref-phi-label">φ</span>
@@ -1333,19 +1525,98 @@
           <span style="font-family: var(--font-display); font-size: 18px; color: #888; font-weight: bold; opacity: 0.4; transition: all 0.4s;" id="pref-psi-label">ψ</span>
         </div>
       </div>
-
-      <!-- 5. The Metronome of Safety -->
-      <div class="hub-card somatic-card" id="metronome-card">
-        <span class="face-glyph" title="Safety Metronome">⎈</span>
-        <span class="card-tag">Rhythmic Sanctuary</span>
-        <div class="card-title">The Metronome of Safety</div>
-        <div class="card-desc" style="margin-bottom: 20px;">Rest your finger upon the canvas. Synchronize your inhalation and exhalation. Feel the 50 scattered nodes draw together into a coherent golden spiral.</div>
-        
-        <div class="widget-container metronome-widget" style="margin-top: auto; position: relative;">
-          <canvas id="metronome-canvas" style="width: 100%; height: 140px; background: rgba(0, 0, 0, 0.4); border-radius: 4px; display: block; cursor: pointer; touch-action: none;"></canvas>
-        </div>
       </div>
+    </section>
+
+
+    <section class="hia-movement" id="live" aria-labelledby="live-title">
+      <header class="hia-movement-head">
+        <span class="hia-movement-num">Movement IV</span>
+        <h2 class="hia-movement-title" id="live-title"><span class="hia-movement-verb">Live</span> the pattern as ordinary life.</h2>
+        <p class="hia-movement-line">Knowledge settles when a pattern runs as ordinary life. The instruments in this movement hold practice, time and the long view.</p>
+        <span class="hia-movement-trace" data-trace-for="live"></span>
+      </header>
+      <div class="hub-grid">
+      <a href="explorers/bloom-explorer.html" class="hub-card" data-tone-index="0" data-element="Fire" style="border-color: rgba(196, 98, 45, 0.3);">
+        <span class="face-glyph" title="BLOOM" style="font-size: 32px; opacity: 0.15; top: 30px; right: 40px; position: absolute;">◉</span>
+        <span class="card-tag">Contemplative Somatic Game</span>
+        <span class="card-kind">Touch &middot; Keep</span>
+        <div class="card-title">BLOOM: An Inner Game</div>
+        <div class="card-desc">A contemplative game on the twelve chambers of the dodecahedron. Name an unresolved tension as your stone, choose a posture, draw Oracle cards, write reflections, and download your Somatic Alignment Journal at the harvest.</div>
+        <div class="card-arrow">EMBARK ON THE PATH →</div>
+      </a>
+      <a href="dodecahedral-capstones.html" class="hub-card" data-tone-index="6" data-element="Ether">
+        <span class="face-glyph" title="Face XII · Harvest">◉</span>
+        <span class="card-tag">Macro Maturation</span>
+        <span class="card-kind">Read &middot; Touch &middot; 8 min</span>
+        <div class="card-title">Dodecahedral Capstones</div>
+        <div class="card-desc">Humanity&rsquo;s maturation mapped to the twelve faces of the dodecahedron, from Seed to Harvest. Hover any face to read that face&rsquo;s architecture and the HDM variable at work there.</div>
+        <div class="card-arrow">WITNESS THE BLOOM →</div>
+      </a>
+      <a href="explorers/time-is-a-bloom.html" class="hub-card gated-content dormant-field" data-tone-index="9" data-element="Water">
+        <span class="face-glyph" title="Axis Mundi">⎈</span>
+        <span class="card-tag">Advanced Steeping Note</span>
+        <span class="card-kind">Read &middot; 2 min</span>
+        <div class="card-title">Time is a Bloom</div>
+        <div class="card-desc">A Steeping Note on time as a blooming shape: cyclical, simultaneous and relational, with Surface Tension as the turbulence before each change of phase.</div>
+        <div class="card-arrow">READ THE STEEPING NOTE →</div>
+      </a>
+      <a href="the-crossover.html" class="hub-card" data-tone-index="7" data-element="Ether">
+        <span class="face-glyph" title="Face VI · Relationship">⊕</span>
+        <span class="card-tag">Integration Architecture</span>
+        <span class="card-kind">Read &middot; 6 min</span>
+        <div class="card-title">Two Portals, One Field</div>
+        <div class="card-desc">The plan that joins the Exploratorium and the Digital Songline: how the Seven Octaves organize the glossary, and five phases toward a living ecosystem that keeps a record of each traveler&rsquo;s journey.</div>
+        <div class="card-arrow">ENTER THE SYNTHESIS →</div>
+      </a>
+      </div>
+    </section>
+
     </div>
+
+    <!-- HIA TRACE :: which instruments this browser has opened (local only) -->
+    <script>
+    (function () {
+      var KEY = 'hia_visited_v1';
+      function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+      function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+      function keyOf(href) {
+        try { return new URL(href, location.href).pathname.replace(/^\/+/, '').replace(/\.html$/, ''); }
+        catch (e) { return href; }
+      }
+      function trackable(a) {
+        var h = a && a.getAttribute('href');
+        if (!h || h.charAt(0) === '#') return false;
+        if (a.classList.contains('dormant-field') && !document.body.classList.contains('magnet-resonance-established')) return false;
+        return true;
+      }
+      function paint() {
+        var v = load();
+        document.querySelectorAll('#instruments a.hub-card, .hia-path-link').forEach(function (a) {
+          if (!trackable(a)) return;
+          a.classList.toggle('is-visited', !!v[keyOf(a.getAttribute('href'))]);
+        });
+        document.querySelectorAll('.hia-movement').forEach(function (sec) {
+          var links = sec.querySelectorAll('a.hub-card');
+          var opened = 0;
+          links.forEach(function (a) { if (a.classList.contains('is-visited')) opened++; });
+          var t = sec.querySelector('.hia-movement-trace');
+          if (t) t.textContent = opened ? 'Opened in this browser :: ' + opened + ' of ' + links.length : '';
+        });
+      }
+      if (!window.__hiaTraceBound) {
+        window.__hiaTraceBound = true;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('#instruments a.hub-card, .hia-path-link');
+          if (!a || !trackable(a)) return;
+          var v = load();
+          v[keyOf(a.getAttribute('href'))] = Date.now();
+          save(v);
+        }, true);
+      }
+      paint();
+    })();
+    </script>
 
     <div class="about-student-section" id="student">
       <span class="about-student-eyebrow">The Inquirer at the Center</span>
@@ -1421,7 +1692,8 @@
 
   <!-- THE GLOBAL THRESHOLD PING + SONNET ENGINE AWAKENING -->
   <script>
-    const portalPingEngine = new PortalPingEngineTone();
+    // var + window cache: PJAX re-runs this script on every return to the hub
+    var portalPingEngine = window.portalPingEngine || (window.portalPingEngine = new PortalPingEngineTone());
 
     // GrooveReferenceLayer — the shared context that makes all instruments
     // feel like they're performing together, not in separate rooms
@@ -1462,7 +1734,7 @@
   <!-- HUB CARD SONIFICATION — The 14 Instruments of the Piano -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      var cards = document.querySelectorAll('#instruments .hub-card');
+      var cards = document.querySelectorAll('#instruments a.hub-card');
       cards.forEach(function (card) {
         var idx = parseInt(card.dataset.toneIndex || '0', 10);
 
@@ -1487,7 +1759,7 @@
   <!-- DYNAMIC CARD VISUALIZATIONS (Phase 7 Visceral Identity) -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      var cards = document.querySelectorAll('#instruments .hub-card');
+      var cards = document.querySelectorAll('#instruments a.hub-card');
       cards.forEach(function (card) {
         if (card.classList.contains('dormant-field')) return;
 
