@@ -36,7 +36,7 @@
   var PAGE_MOVES = [
     [/becoming-an-action-figure|visceral-resonance|ping-tm-course|magnet-theater|conscious-pause/, 'notice'],
     [/pain-creates-stories|silent_treatment|resonance-library|atmospheric-records|sovereign-modes|twelve-faces|euclidiating/, 'name'],
-    [/exploratorium|phase-state|dodecahedron-explorer|phi-|platonic|dejong|de-jong|laboratory|frequency-resonance|fractal-insights|disengendered|explorers\/(index\.html)?$/, 'measure'],
+    [/exploratorium|phase-state|dodecahedron-explorer|many-thinks|phi-|platonic|dejong|de-jong|laboratory|frequency-resonance|fractal-insights|disengendered|explorers\/(index\.html)?$/, 'measure'],
     [/bloom|capstones|stoneware|time-is-a-bloom|crossover|architecture-of-resonance/, 'live']
   ];
 

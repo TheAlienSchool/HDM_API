@@ -36,6 +36,7 @@
     'phase-state-laboratory': 'The Phase-State Observatory',
     'dodecahedron-explorer': 'The Dodecahedron Explorer',
     'phi-explorer': 'The φ Ocean',
+    'many-thinks': 'Many Things Can Be Triangle At Once',
     'disengendered-mathematics': 'Disengendered Mathematics',
     'bloom-explorer': 'BLOOM: An Inner Game',
     'dodecahedral-capstones': 'Dodecahedral Capstones',
