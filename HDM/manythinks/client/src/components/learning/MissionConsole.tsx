@@ -138,7 +138,7 @@ function ChapterMission({
       >
         <div className="mission-header">
           <span className="eyebrow">
-            Mission console · Evidence over arrival
+            Your practice for this chapter
           </span>
           <h2 id="invitation-mission-title">We begin by noticing.</h2>
         </div>

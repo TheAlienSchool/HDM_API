@@ -7,6 +7,7 @@ import {
   type JourneyEvent,
   type JourneyState,
 } from "@/lib/journeyEngine";
+import { INNER_KEY } from "@/lib/storageKeys";
 
 export const JOURNEY_STORAGE_KEY = "many-thinks-journey-v2";
 export const LEGACY_STORAGE_KEY = "many-thinks-adventure-v1";
@@ -58,6 +59,13 @@ function loadJourney(): { state: JourneyState; storageAvailable: boolean } {
 export default function useJourney() {
   const [initial] = useState(loadJourney);
   const [state, internalDispatch] = useReducer(reducer, initial.state);
+  const [earlierSave, setEarlierSave] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(BACKUP_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
   const [storageAvailable, setStorageAvailable] = useState(
     initial.storageAvailable
   );
@@ -93,6 +101,8 @@ export default function useJourney() {
       window.localStorage.removeItem(JOURNEY_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_STORAGE_KEY);
       window.localStorage.removeItem(BACKUP_STORAGE_KEY);
+      window.localStorage.removeItem(INNER_KEY);
+      setEarlierSave(null);
     } catch {
       setStorageAvailable(false);
     }
@@ -117,6 +127,7 @@ export default function useJourney() {
     exportSave,
     importSave,
     previewSave,
+    earlierSave,
   };
 }
 

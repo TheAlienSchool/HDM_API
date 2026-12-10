@@ -850,6 +850,16 @@
             <div class="card-ping">[ ENTER THE CHAMBERS ]</div>
         </a>
 
+        <!-- Many Things Can Be Triangle At Once (built from HDM/manythinks) -->
+        <a href="many-thinks.html" class="explorer-card">
+            <div class="card-eyebrow">A Playable Geometry Book · Seven Chapters</div>
+            <div class="card-title">Many Things Can Be Triangle At Once</div>
+            <div class="card-description">
+                Cut a triangle and find a smaller copy of it inside. Change its sides, compare the pieces, and follow the triangle into the pentagon and the five Platonic solids.
+            </div>
+            <div class="card-ping">[ OPEN THE BOOK ]</div>
+        </a>
+
         <!-- Standalone BLOOM: An Inner Game -->
         <a href="bloom-inner-game.html" class="explorer-card">
             <div class="card-eyebrow">Faces 1-12 · Standalone Inner Game</div>
@@ -1390,7 +1400,7 @@
 
 <!-- TEA ON THE MOON PROTOCOL -->
 <script>
-  let _isStillnessActivating = false;
+  var _isStillnessActivating = false; // var: the page swap runs this script again on a return visit
   window.initiateStillness = async function() {
     if(_isStillnessActivating) return;
     _isStillnessActivating = true;

@@ -25,7 +25,7 @@ flowchart TB
     end
     subgraph DEEP["The Deep :: source waters, for study"]
         D0["canon/ :: KzA's written canon, cited in code comments"]
-        D1["research/ :: scar_wash/ :: magnetism/"]
+        D1["research/ :: research_notes/ :: reports/ :: scar_wash/ :: magnetism/"]
         D2["Crumble/ :: Phi to Explore/ :: planning/ :: studio/"]
         D3["root .md briefs (29 files)"]
     end
@@ -53,7 +53,7 @@ flowchart TB
 | Git pack size | 824 MB |
 | Redundant bytes in tracked duplicates | 390 MB across 101 groups |
 | Largest duplicate pairs | Dodeca_insight + assets 162 MB · HDM + research 60 MB · HDM + scar_wash 57 MB · HDM + canon 53 MB · HDM + assets 52 MB |
-| Folders no live page references | HDM, canon, research, scar_wash, Crumble, planning, magnetism, studio, Phi to Explore, scratch, testing |
+| Folders no live page references | HDM, canon, research, research_notes, reports, scar_wash, Crumble, planning, magnetism, studio, Phi to Explore, scratch, testing |
 | Live riddle sentences (`python scripts/riddler_scan.py`) | 0, with each kept line and its reason in `scripts/riddler_kept.txt` |
 
 ## Currents worth knowing
@@ -61,6 +61,9 @@ flowchart TB
 - **The live site serves the Surface, the Currents and the Reef.** `.vercelignore` keeps the Deep, the Seabed, the Harbor, root briefs, documents and private media off Vercel: 430 of 715 tracked files. A link check over the 94 served pages and scripts found 0 links into ignored files. The GitHub repository is public, so everything tracked there stays readable on GitHub.
 - **`*.pdf` is ignored, and PDFs are still tracked.** The ignore rule arrived after the files did, so it guards only new ones.
 - **The three root pages** `disengendered-mathematics.html`, `pain-creates-stories.html` and `visceral-resonance-field.html` are small forwarding pages to their `explorers/` homes. They stay, so older links keep working.
+
+- **One instrument has a build step.** `explorers/many-thinks.html` and `explorers/many-thinks-app/` are built from `HDM/manythinks/` with `node scripts/build-hia.mjs`. Edit the source there.
+- **`reports/` and `research_notes/` stay off the live site.** They hold working research for the instruments.
 
 ## Keeping the water clear
 

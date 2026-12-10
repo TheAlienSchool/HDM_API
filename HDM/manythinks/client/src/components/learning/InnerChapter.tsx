@@ -13,14 +13,17 @@ import {
   trigramPair,
   type SixLines,
 } from "@/lib/innerGeometry";
+import { readShelf, INNER_KEY } from "@/lib/innerShelf";
+import InnerHouse from "./InnerHouse";
 
 export type InnerChapterProps = { eligible: boolean; onExit: () => void };
-type Stage = "build" | "transform" | "reflect";
+type Stage = "build" | "transform" | "reflect" | "house";
 type Operation = "flip" | "complement" | "rotate" | "reflect";
 const stageTitles: Record<Stage, string> = {
   build: "01 / Build a deliberate pattern",
   transform: "02 / Transform, then compare",
   reflect: "03 / Brew a better question",
+  house: "04 / The house of sixty-four teas",
 };
 
 /** Parent owns eligibility and conditional import. The guard also protects direct mounting. */
@@ -95,7 +98,15 @@ function CupPattern({
 }
 
 function EligibleChapter({ onExit }: { onExit: () => void }) {
-  const [stage, setStage] = useState<Stage>("build");
+  const [stage, setStage] = useState<Stage>(() => {
+    try {
+      return readShelf(localStorage.getItem(INNER_KEY)).length
+        ? "house"
+        : "build";
+    } catch {
+      return "build";
+    }
+  });
   const [lines, setLines] = useState<SixLines>(() => linesFromValue(13));
   const [previous, setPrevious] = useState<SixLines | null>(null);
   const [lastOperation, setLastOperation] = useState<Operation | null>(null);
@@ -187,7 +198,9 @@ function EligibleChapter({ onExit }: { onExit: () => void }) {
           ? "Two possibilities. Six positions."
           : stage === "transform"
             ? "Change the order. Track the invariant."
-            : "Let the question breathe."}
+            : stage === "reflect"
+              ? "Let the question breathe."
+              : "The kettle is on."}
       </h2>
 
       <div
@@ -584,7 +597,14 @@ function EligibleChapter({ onExit }: { onExit: () => void }) {
             check the invariant. We can return to the proof and pass the
             question along.
           </p>
-          <button type="button" className="primary-btn" onClick={onExit}>
+          <button
+            type="button"
+            className="primary-btn"
+            onClick={() => setStage("house")}
+          >
+            There is one more door
+          </button>{" "}
+          <button type="button" className="text-button" onClick={onExit}>
             Return with a deliberate question
           </button>{" "}
           <button
@@ -595,6 +615,28 @@ function EligibleChapter({ onExit }: { onExit: () => void }) {
             Explore another transformation
           </button>
         </div>
+      )}
+
+      {stage === "house" && (
+        <>
+          <InnerHouse
+            lines={lines}
+            onLines={next => {
+              setPrevious(lines);
+              setLines(next);
+            }}
+          />
+          <button type="button" className="primary-btn" onClick={onExit}>
+            Return to the book
+          </button>{" "}
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => setStage("build")}
+          >
+            Revisit the first lesson
+          </button>
+        </>
       )}
 
       <details className="inner-step">

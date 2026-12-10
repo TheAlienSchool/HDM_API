@@ -944,6 +944,7 @@
           <a class="wisdom-card atlas-card" href="explorers/dodecahedron-explorer.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Dodecahedron Explorer</h3><p>Twelve faces on one solid, each tuned to a pentatonic tone, with paths traced and reflections kept.</p></a>
           <a class="wisdom-card atlas-card" href="explorers/phi-explorer.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The &phi; Ocean</h3><p>The golden ratio taught by hand: the Phi-String Abacus, eight chambers and the Lineage Hall of sound and healing.</p></a>
           <a class="wisdom-card atlas-card" href="explorers/platonic-solids-lab.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Transformation Lyre</h3><p>Five Platonic solids as five strings, each dual to another, with Euler&rsquo;s V &minus; E + F counted live.</p></a>
+          <a class="wisdom-card atlas-card" href="explorers/many-thinks.html"><span class="atlas-kind">Touch · Read · Keep</span><h3 class="card-title">Many Things Can Be Triangle At Once</h3><p>Cut a triangle and find a smaller copy of it inside. A geometry book you play, from a single point to the five Platonic solids.</p></a>
           <a class="wisdom-card atlas-card" href="explorers/dejong-attractor-explorer.html"><span class="atlas-kind">Touch</span><h3 class="card-title">The De Jong Attractor</h3><p>Four hidden parameters carve a whole landscape of attraction. Move the sliders and watch the chaos settle into form.</p></a>
           <a class="wisdom-card atlas-card" href="explorers/laboratory.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Resonance Laboratory</h3><p>The dodecahedron and the De Jong attractor as a pair: a visible phase state beside its invisible parameters.</p></a>
           <a class="wisdom-card atlas-card" href="explorers/frequency-resonance-mandala.html"><span class="atlas-kind">Touch · Listen</span><h3 class="card-title">The Frequency Resonance Mandala</h3><p>Session 5, the face of Imagination. Answer &ldquo;Who do I think I am?&rdquo; and, if you choose, let your microphone sound the steep.</p></a>
@@ -1127,7 +1128,7 @@
     })();
 
     // ── Sonification Integration Engine ──
-    const mapAudioController = {
+    var mapAudioController = { // var: the page swap runs this script again on a return visit
       initialized: false,
       
       init() {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   fitPoints,
   isoscelesTriangle,
@@ -10,6 +10,8 @@ import {
 import { observe } from "@/lib/observe";
 
 export type TriangleLabProps = { mode?: "classify" | "split" | "golden" };
+/** At this ratio the remainder's angles are in the exact ratio 1 : 2 : 4. */
+const HEPTAGONAL_RATIO = 1 / (2 * Math.sin(Math.PI / 14));
 type Selection = "whole" | "green" | "blue" | "cut";
 const ink = "#20211e",
   copyFill = "#e5e5e1",
@@ -28,16 +30,16 @@ const points = (vertices: Point[]) =>
 export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
   const id = useId();
   const [ratio, setR] = useState(
-    mode === "classify" ? 1.25 : mode === "golden" ? 1.62 : 2
+    mode === "classify" ? 1.25 : 2
   );
-  const [revealed, setRevealed] = useState(false);
+  const [revealed, setRevealed] = useState(mode === "golden");
+  const [ruler, setRuler] = useState(100);
   const [selection, setSelection] = useState<Selection>("whole");
-  const exactExplored = useRef(false);
   useEffect(() => {
-    setR(mode === "classify" ? 1.25 : mode === "golden" ? 1.62 : 2);
-    setRevealed(false);
+    setR(mode === "classify" ? 1.25 : 2);
+    setRevealed(mode === "golden");
+    setRuler(100);
     setSelection("whole");
-    exactExplored.current = false;
   }, [mode]);
   const classify = mode === "classify";
   const r = Math.min(
@@ -107,7 +109,6 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
     }
     if (
       mode === "golden" &&
-      exactExplored.current &&
       value !== PHI &&
       Math.abs(value - PHI) < 0.05
     ) {
@@ -128,12 +129,13 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
     setRevealed(true);
     setSelection("whole");
     if (mode === "golden") {
-      exactExplored.current = true;
       observe("golden", "golden-exact");
     } else if (mode === "split") {
       observe("split", "split-reveal");
     }
   };
+  const gap = r - 1 / r - 1; // AD minus BD
+  const nearSeven = !classify && Math.abs(r - HEPTAGONAL_RATIO) < 0.02;
   const summary =
     selection === "cut"
       ? "Segment BD has length 1 base unit."
@@ -146,7 +148,7 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
           {classify
             ? "One triangle, two classifications"
             : mode === "golden"
-              ? "Compare exact equality with a nearby value"
+              ? "Hunt for the golden setting"
               : "Cut once. Find the same shape."}
         </h3>
         <span className="chip">BC = 1 unit</span>
@@ -267,9 +269,9 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
           <input
             id={`${id}-ratio`}
             type="range"
-            min={classify ? 0.55 : 1.05}
+            min={classify ? 0.55 : ruler === 100 ? 1.05 : 1 + 1 / ruler}
             max={classify ? 2.5 : 3}
-            step={0.01}
+            step={1 / ruler}
             value={r}
             aria-valuetext={
               r === PHI
@@ -279,7 +281,11 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
             onChange={event => changeRatio(Number(event.target.value))}
           />
           <output htmlFor={`${id}-ratio`}>
-            {r === PHI ? "φ (exact)" : `r ${eq(r)} ${fmt(r)} u`}
+            {r === PHI
+              ? "φ (exact)"
+              : Math.abs(r - Math.SQRT2) < 1e-9
+                ? "√2 (exact)"
+                : `r ${eq(r)} ${fmt(r)} u`}
           </output>
         </label>
         {classify ? (
@@ -329,6 +335,18 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
             <button type="button" className="small-btn" onClick={setGolden}>
               Exact golden ratio φ
             </button>
+            {mode === "split" && (
+              <button
+                type="button"
+                className="small-btn"
+                onClick={() => {
+                  setR(Math.SQRT2);
+                  if (!revealed) revealCut();
+                }}
+              >
+                Equal areas: r = √2
+              </button>
+            )}
             {mode === "golden" && (
               <button
                 type="button"
@@ -338,6 +356,47 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
                 Nearby: r = 1.62
               </button>
             )}
+          </div>
+        )}
+        {mode === "golden" && (
+          <div className="phi-hunt">
+            <p aria-live="polite">
+              <strong>
+                {r === PHI
+                  ? "AD = BD. The remainder has two equal sides. You found the golden setting."
+                  : Math.abs(gap) < 0.02
+                    ? `Very warm. AD and BD differ by about ${Math.abs(gap) < 0.0005 ? Math.abs(gap).toExponential(1) : fmt(Math.abs(gap))} u.`
+                    : `AD is ${gap > 0 ? "longer" : "shorter"} than BD by about ${fmt(Math.abs(gap))} u. Make them match.`}
+              </strong>
+            </p>
+            <div role="group" aria-label="Choose a ruler" className="chip-row">
+              {[3, 7, 10, 100].map(n => (
+                <button
+                  key={n}
+                  type="button"
+                  className={`chip${ruler === n ? " active" : ""}`}
+                  aria-pressed={ruler === n}
+                  onClick={() => {
+                    setRuler(n);
+                    if (n === 100) return;
+                    setSelection("whole");
+                    changeRatio(Math.max(1 + 1 / n, Math.round(r * n) / n));
+                  }}
+                >
+                  Ruler marked in 1/{n}s
+                </button>
+              ))}
+            </div>
+            <details>
+              <summary>Can any ruler land on it?</summary>
+              <p>
+                Suppose it could: r = p/q, in lowest terms. The golden test r −
+                1/r = 1 becomes p² − pq − q² = 0. In lowest terms, p and q are
+                both odd, or one is odd and one is even. In every case p² − pq −
+                q² comes out odd. Zero is even. So every mark on every such
+                ruler misses, and the button sets φ exactly.
+              </p>
+            </details>
           </div>
         )}
         <div role="group" aria-label="Inspect a shape">
@@ -420,6 +479,39 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
             1/r², and has its own side lengths and angles. Its angle set differs
             from ABC throughout this construction.
           </p>
+          {Math.abs(r - Math.SQRT2) < 1e-9 && (
+            <p>
+              <strong>The line has a new job.</strong> At r = √2, D is the
+              midpoint of AC, so BD is a median: both pieces hold exactly half
+              the area.
+            </p>
+          )}
+          {r === PHI && (
+            <p>
+              <strong>The line has a new job.</strong> At φ, BD cuts the 72°
+              angle at B into 36° and 36°: it is an angle bisector.
+            </p>
+          )}
+          {nearSeven && (
+            <p>
+              <strong>You found a hidden neighbor.</strong>{" "}
+              {r === HEPTAGONAL_RATIO ? (
+                "The remainder’s angles are exactly 1, 2 and 4 sevenths of 180°. φ lives in the five-sided polygon. This one lives in the seven-sided polygon."
+              ) : (
+                <button
+                  type="button"
+                  className="small-btn"
+                  onClick={() => {
+                    setR(HEPTAGONAL_RATIO);
+                    setRevealed(true);
+                    setSelection("blue");
+                  }}
+                >
+                  Meet it exactly
+                </button>
+              )}
+            </p>
+          )}
           <p>
             {r === PHI
               ? "At exact φ, φ − 1/φ = 1, so AD = BD = 1. Remainder ABD is isosceles and obtuse, with angles 36°, 36°, and 108°: a golden gnomon. Copy BCD and whole ABC are acute golden triangles."
@@ -427,8 +519,8 @@ export default function TriangleLab({ mode = "split" }: TriangleLabProps) {
           </p>
           {mode === "golden" && (
             <p>
-              We set exact φ, inspect Remainder ABD, then try nearby r = 1.62 to
-              compare exact equality with a close measurement.
+              We hunt with the slider, try another ruler, then set exact φ and
+              inspect Remainder ABD.
             </p>
           )}
         </div>

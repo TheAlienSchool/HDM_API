@@ -38,10 +38,10 @@ body {
   letter-spacing: 0.03em;
 }
 .brand strong small {
-  font-size: 10px;
+  font-size: 11px;
 }
 .brand > span > small {
-  font-size: 9px;
+  font-size: 11px;
 }
 .brand .gold-glyph {
   color: #c9a84c;
@@ -70,7 +70,7 @@ body {
   border: 1px solid #cccfc4;
   padding: 8px 10px;
   font-family: "IBM Plex Mono";
-  font-size: 9px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .practice-pill span {
@@ -83,7 +83,7 @@ body {
   justify-content: space-between;
   padding: 14px 0;
   font-family: "IBM Plex Mono";
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: #6c7065;
 }
@@ -116,7 +116,7 @@ body {
   align-items: center;
   gap: 9px;
   font-family: "IBM Plex Mono";
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.11em;
   line-height: 1.7;
   color: #bcbfb5;
@@ -201,7 +201,7 @@ body {
   flex-direction: column;
   gap: 7px;
   font-family: "IBM Plex Mono";
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.09em;
   color: #5c6255;
   margin-top: 39px;
@@ -240,7 +240,7 @@ body {
   gap: 20px;
   justify-content: space-between;
   font-family: "IBM Plex Mono";
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   z-index: 3;
   color: #3a3d35;
@@ -309,7 +309,7 @@ body {
   backdrop-filter: blur(6px);
 }
 .stage-controls > span {
-  font-size: 8px;
+  font-size: 11px;
   font-family: "IBM Plex Mono";
   letter-spacing: 0.08em;
   margin-right: auto;
@@ -329,7 +329,7 @@ body {
 }
 .stage-controls output {
   font-family: "IBM Plex Mono";
-  font-size: 10px;
+  font-size: 11px;
   min-width: 29px;
   text-align: center;
 }
@@ -342,7 +342,7 @@ body {
   justify-content: space-between;
   gap: 15px;
   font-family: "IBM Plex Mono";
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.045em;
   color: #575d4e;
   z-index: 3;
@@ -361,13 +361,13 @@ body {
   padding: 18px 23px;
   text-align: left;
   font-family: "IBM Plex Mono";
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.065em;
   min-height: 58px;
 }
 .transmission-status {
   margin-left: auto;
-  font-size: 8px;
+  font-size: 11px;
   color: #747b68;
 }
 .transmission-copy {
@@ -379,7 +379,7 @@ body {
 }
 .transmission-copy > div > span {
   font-family: "IBM Plex Mono";
-  font-size: 9px;
+  font-size: 11px;
   color: #636b59;
 }
 .transmission-copy h2 {
@@ -392,7 +392,7 @@ body {
   margin-bottom: 15px;
 }
 .transmission-copy small {
-  font-size: 10px;
+  font-size: 11px;
   color: #68705e;
   line-height: 1.7;
 }
@@ -445,7 +445,7 @@ body {
 }
 .route-heading > span {
   font-family: "IBM Plex Mono";
-  font-size: 8px;
+  font-size: 11px;
   color: #788168;
 }
 .route-line {
@@ -464,7 +464,7 @@ body {
 }
 .route-line > span:first-child {
   font-family: "IBM Plex Mono";
-  font-size: 10px;
+  font-size: 11px;
   color: #889077;
   min-width: 23px;
 }
@@ -477,7 +477,7 @@ body {
   display: block;
 }
 .route-label small {
-  font-size: 10px;
+  font-size: 11px;
   color: #7c8370;
   line-height: 1.7;
   display: block;
@@ -485,7 +485,7 @@ body {
 }
 .route-status {
   font-family: "IBM Plex Mono";
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -522,13 +522,13 @@ body {
   padding-bottom: 18px;
 }
 .abacus-top .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.09em;
   color: #c1cbb5;
 }
 .abacus-serial {
   font-family: "IBM Plex Mono";
-  font-size: 7px;
+  font-size: 11px;
   color: #8f9c82;
 }
 .abacus-body {
@@ -556,7 +556,7 @@ body {
 }
 .rail-label {
   font-family: "IBM Plex Mono";
-  font-size: 7px;
+  font-size: 11px;
   width: 13px;
 }
 .rail-track {
@@ -592,7 +592,7 @@ body {
 }
 .rail-count {
   font-family: "IBM Plex Mono";
-  font-size: 8px;
+  font-size: 11px;
   min-width: 29px;
   text-align: right;
 }
@@ -622,7 +622,7 @@ body {
 }
 .crank-assembly > span {
   font-family: "IBM Plex Mono";
-  font-size: 6px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: #8c9a7e;
 }
@@ -635,7 +635,7 @@ body {
 }
 .crank-assembly strong small {
   font-family: "IBM Plex Mono";
-  font-size: 6px;
+  font-size: 11px;
   display: block;
   letter-spacing: 0.05em;
   color: #a9b69b;
@@ -659,7 +659,7 @@ body {
 }
 .engine-caption-note {
   font-family: "IBM Plex Mono";
-  font-size: 7px;
+  font-size: 11px;
   color: #748466;
   line-height: 1.8;
   display: block;
@@ -674,7 +674,7 @@ body {
 }
 .abacus-bottom > span {
   font-family: "IBM Plex Mono";
-  font-size: 6px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   color: #a6b598;
 }
@@ -695,7 +695,7 @@ body {
   margin-left: -23px;
   padding: 15px 23px;
   text-align: left;
-  font-size: 10px;
+  font-size: 11px;
 }
 .abacus-practice:hover {
   background: #343d2c;
@@ -719,7 +719,7 @@ body {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 9px;
+  font-size: 11px;
   font-family: "IBM Plex Mono";
   color: #747d67;
 }
@@ -749,7 +749,7 @@ body {
   background: #c9a84c;
 }
 .chapter-strip button > small {
-  font-size: 9px;
+  font-size: 11px;
 }
 .scene-toolbar {
   display: flex;
@@ -780,7 +780,7 @@ body {
   box-shadow: 0 1px 5px #3b442417;
 }
 .scene-toolbar > .text-button {
-  font-size: 9px;
+  font-size: 11px;
   color: #6a7658;
 }
 .lesson-spread {
@@ -811,7 +811,7 @@ body {
   line-height: 1.8;
 }
 .pseudo-note > span {
-  font-size: 8px;
+  font-size: 11px;
   color: #6a7a59;
 }
 .term {
@@ -836,7 +836,7 @@ body {
   font-size: 12px;
 }
 .story-choice small {
-  font-size: 10px;
+  font-size: 11px;
 }
 .mission.active {
   border-color: #71845e;
@@ -964,7 +964,7 @@ body {
 }
 .proof-number {
   font-family: "IBM Plex Mono";
-  font-size: 10px;
+  font-size: 11px;
   color: #859572;
   min-width: 24px;
 }
@@ -1151,7 +1151,7 @@ body {
   font-size: 12px;
 }
 .book-bottom small {
-  font-size: 9px;
+  font-size: 11px;
 }
 .primary-btn {
   background: #293522;
@@ -1172,10 +1172,10 @@ body {
   gap: 15px;
 }
 .site-footer .text-button {
-  font-size: 9px;
+  font-size: 11px;
 }
 .site-footer a {
-  font-size: 10px;
+  font-size: 11px;
   text-underline-offset: 3px;
 }
 .save-tools {
@@ -1222,7 +1222,7 @@ body {
   border-bottom: 1px solid #cbd7ba;
 }
 .journal-entry span {
-  font-size: 9px;
+  font-size: 11px;
   font-family: "IBM Plex Mono";
   color: #82956c;
 }
@@ -1232,7 +1232,7 @@ body {
   margin: 9px 0 0;
 }
 .engine-note {
-  font-size: 10px;
+  font-size: 11px;
   color: #7a8e63;
   line-height: 1.8;
   margin-top: 18px;
@@ -1393,7 +1393,7 @@ body {
     font-size: 65px;
   }
   .cover-eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .cover-invitation {
     gap: 25px;
@@ -1437,15 +1437,15 @@ body {
     font-size: 25px;
   }
   .brand strong {
-    font-size: 9px;
+    font-size: 11px;
     max-width: 190px;
     line-height: 1.4;
   }
   .brand > span > small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .brand strong small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .header-controls {
     gap: 5px;
@@ -1464,7 +1464,7 @@ body {
     display: none;
   }
   .top-coordinate {
-    font-size: 7px;
+    font-size: 11px;
     padding: 13px 0;
   }
   .cinematic-cover {
@@ -1482,7 +1482,7 @@ body {
     letter-spacing: -0.065em;
   }
   .cover-eyebrow {
-    font-size: 7px;
+    font-size: 11px;
     margin-bottom: 23px;
     letter-spacing: 0.06em;
   }
@@ -1491,7 +1491,7 @@ body {
     margin: 22px 0;
   }
   .cover-coordinates {
-    font-size: 7px;
+    font-size: 11px;
     margin-top: 25px;
   }
   .cover-actions {
@@ -1505,7 +1505,7 @@ body {
     margin-left: 6px;
   }
   .cover-map-btn {
-    font-size: 10px;
+    font-size: 11px;
   }
   .cover-stage {
     width: 100%;
@@ -1517,11 +1517,11 @@ body {
   .pseudo-portrait {
     object-position: 50% 45%;
   }
-  .stage-top {
-    font-size: 7px;
+  .stage-top span {
+    font-size: 11px;
   }
   .stage-caption {
-    font-size: 6px;
+    font-size: 11px;
   }
   .stage-reticle {
     inset: 48px 22px 90px;
@@ -1536,15 +1536,15 @@ body {
     gap: 8px;
   }
   .stage-controls > span {
-    font-size: 7px;
+    font-size: 11px;
   }
   .transmission-bar > button {
     padding: 16px;
-    font-size: 7px;
+    font-size: 11px;
     gap: 9px;
   }
   .transmission-status {
-    font-size: 6px;
+    font-size: 11px;
   }
   .transmission-copy {
     grid-template-columns: 1fr;
@@ -1589,10 +1589,10 @@ body {
   }
   .abacus-serial {
     display: inline;
-    font-size: 6px;
+    font-size: 11px;
   }
   .abacus-top .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .abacus-body {
     gap: 30px;
@@ -1620,7 +1620,7 @@ body {
     font-size: 13px;
   }
   .route-status {
-    font-size: 7px;
+    font-size: 11px;
   }
   .chapter-heading h1 {
     font-size: 39px;
@@ -1640,7 +1640,7 @@ body {
   .scene-tabs button {
     flex: 1;
     justify-content: center;
-    font-size: 10px;
+    font-size: 11px;
     padding: 8px 7px;
     gap: 5px;
   }
@@ -1706,7 +1706,7 @@ body {
     gap: 18px;
   }
   .book-bottom small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .modal-content {
     padding: 25px 21px;
@@ -1729,7 +1729,7 @@ body {
     padding: 0 14px;
   }
   .brand strong {
-    font-size: 8px;
+    font-size: 11px;
     max-width: 165px;
   }
   .cover-title-block {
@@ -1742,16 +1742,16 @@ body {
     gap: 10px;
   }
   .cover-map-btn {
-    font-size: 9px;
+    font-size: 11px;
   }
   .stage-controls > span {
-    font-size: 6px;
+    font-size: 11px;
   }
   .stage-controls {
     gap: 6px;
   }
   .top-coordinate > span:last-child {
-    font-size: 6px;
+    font-size: 11px;
   }
   .route-mini-track {
     display: none;
@@ -1834,12 +1834,12 @@ body {
     padding: 11px;
   }
   .chapter-strip button > small {
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.4;
     white-space: normal;
   }
   .chapter-strip button > span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .book-content {
     padding-top: 0;
@@ -1918,7 +1918,7 @@ body {
   margin-top: 16px;
 }
 .proof-step .proof-number {
-  font-size: 10px;
+  font-size: 11px;
   display: inline;
   margin-right: 8px;
 }
@@ -2060,7 +2060,7 @@ body {
     font-size: 14px;
   }
   .mission-console .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .inner-step h2 {
     font-size: 23px;
@@ -2096,3 +2096,38 @@ body {
 .practice-invitation p { font-size: 14px; line-height: 1.75; max-width: 62ch; }
 .practice-aside { font-size: 12px; margin: 16px 0 0; }
 #practice-place:focus { outline: none; }
+
+/* The house of sixty-four teas */
+.tea-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  align-items: center;
+  margin: 20px 0;
+}
+.tea-card {
+  padding: 24px;
+  background: #fbfbf7;
+  border: 1px solid #b9bcb0;
+  min-height: 340px;
+}
+.inner-chapter .tea-card h3 { font-size: 26px; line-height: 1.2; margin: 8px 0 16px; }
+.inner-chapter .tea-card .tea-question { font-size: 20px; line-height: 1.45; margin-top: 16px; }
+.tea-note { font-size: 14px; margin-top: 12px; color: #55594f; }
+.tea-ring { width: 100%; max-width: 400px; margin: 0 auto; }
+.tea-dot { cursor: pointer; }
+.tea-house .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.tea-house select { max-width: 100%; padding: 10px; border: 1px solid #b9bcb0; background: #fbfbf7; }
+.tea-heading { font-size: 20px; margin: 28px 0 12px; }
+.tea-treasures { display: grid; gap: 10px; padding: 0; list-style: none; }
+.tea-treasures li { display: grid; gap: 2px; padding: 12px 14px; background: #fbfbf7; font-size: 15px; }
+
+.phi-hunt { margin: 16px 0; padding: 16px; border: 1px solid #b9bcb0; }
+.phi-hunt p { font-size: 15px; line-height: 1.6; }
+.phi-hunt .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+@media (max-width: 600px) {
+  .brand strong,
+  .brand > span > small { font-size: 9.5px; letter-spacing: -0.01em; white-space: nowrap; }
+  .top-coordinate, .top-coordinate > span:last-child { font-size: 10px; letter-spacing: -0.02em; }
+  .stage-top span { font-size: 9.5px; letter-spacing: 0; }
+}

@@ -1,52 +1,88 @@
-# HDM Insights Academy (HIA)
-**One Mathemagical Universe of Breakthrough**
+<p align="center">
+  <a href="https://hdm.thealienschool.com"><img src="assets/icons/icon-192.png" width="96" alt="The Articulated Å, mark of the HDM Insights Academy: a circle, two legs and a stone"></a>
+</p>
 
-**Live Repository Deployment:** [https://hdm.thealienschool.com/](https://hdm.thealienschool.com/)
+<h1 align="center">HDM Insights Academy</h1>
 
-*Kamau Zuberi Akabueze (KzA) · kzakabueze@gmail.com*  
-*Founder, THE ÅLïEN SCõÖL (tÅs) for Creative Thïnking*
+<p align="center"><strong>A mathematical exploration of change and agency</strong></p>
+
+<p align="center">
+  <a href="https://hdm.thealienschool.com">Enter the Academy</a> ·
+  <a href="https://hdm.thealienschool.com/resonance-map.html">See the Map</a> ·
+  <a href="https://hdm.thealienschool.com/what-were-revising.html">What We’re Revising</a>
+</p>
 
 ---
 
-## What Lives Here
+What might we learn by exploring trust, tension, warmth, attention and pattern as mathematics?
 
-This repository contains the full source code and architectural framework for the **HDM Insights Academy (HIA)**.
+The **HDM Insights Academy (HIA)** is the home of **Human Development Mathematics (HDM)**, created by Kamau Zuberi Akabueze (KzA), founder of THE ÅLïEN SCöÕL (tÅs) for Creative Thïnking. The Academy is a free website of interactive instruments and essays. You bring the question. You are the map maker.
 
-The HIA is a living field :: not a collection of pages, not a standard platform, and not a product. It is a precision-built personal research laboratory for the active expansion of understanding in **Human Development Mathematics (HDM)**, **PING™ methodology**, ethnomathematics, and the receptivity of Steeping Notes as living research artifacts.
+> **You are not alone.**
 
-### The Insight Instruments
+## Begin with a question
 
-The HIA operates as a single experiential field that hot-swaps distinct **Insight Instruments** (Laboratories and Explorers) without interrupting its core acoustic and systemic foundation. 
+| A question people bring | A place to begin |
+|---|---|
+| How can trust be measured? | [The HDM Exploratorium](https://hdm.thealienschool.com/exploratorium-v4.html) |
+| Why do the same patterns keep repeating? | [Pain Creates Stories](https://hdm.thealienschool.com/explorers/pain-creates-stories.html) |
+| What does the body know through me? | [The Visceral Resonance Field](https://hdm.thealienschool.com/explorers/visceral-resonance-field.html) |
 
-| Layer | Entry Path | Description |
+## Four movements
+
+The instruments are arranged by what they invite you to do. Each one asks you to **read**, **touch**, **listen** or **keep** something.
+
+| | Movement | Instruments to try |
 |---|---|---|
-| **HIA Hub** | `/index.html` | The unified orientation architecture. Connects macro philosophy with micro tactile embodiment. |
-| **Macro Laboratories** | `/phase-state-laboratory.html`, `/resonance-library.html` | Wide-scope philosophical research fields tracing the catalyst topology of human growth. |
-| **Micro Explorers Hub** | `/explorers/index.html` | A dedicated launchpad for highly interactive spatial instruments. Where the Laboratories hold inquiry, the Explorers perform it. |
-| **Synthesis Station** | `/the-crossover.html` | The coordinate where mathematical understanding and somatic reality become a singular embodied truth. |
+| I | **Notice** the pattern in your body | [PING™: An Introductory Course](https://hdm.thealienschool.com/explorers/ping-tm-course-v4.html) · [Becoming an Åction Figure](https://hdm.thealienschool.com/explorers/becoming-an-action-figure.html) |
+| II | **Name** the pattern in words | [The Silent Treatment](https://hdm.thealienschool.com/vault/HDM_Silent_Treatment/index.html) · [The Resonance Library](https://hdm.thealienschool.com/resonance-library.html) |
+| III | **Measure** the pattern as a variable | [The φ Ocean](https://hdm.thealienschool.com/explorers/phi-explorer.html) · [The Dodecahedron Explorer](https://hdm.thealienschool.com/explorers/dodecahedron-explorer.html) · [Many Things Can Be Triangle At Once](https://hdm.thealienschool.com/explorers/many-thinks.html) |
+| IV | **Live** the pattern as ordinary life | [BLOOM: An Inner Game](https://hdm.thealienschool.com/explorers/bloom-explorer.html) · [Two Portals, One Field](https://hdm.thealienschool.com/the-crossover.html) |
+
+The [Map](https://hdm.thealienschool.com/resonance-map.html) holds them all.
+
+## Common questions
+
+**What is Human Development Mathematics?**
+An exploration that treats trust, tension, warmth, attention and pattern as variables. Trust may build or erode. Tension may gather or release. Attention may scatter or settle. HDM offers ways to observe those changes in your own life.
+
+**Who is the Academy for?**
+Anyone curious. Our imagined reader is seven years old, in wonder.
+
+**Does it cost anything, or need an account?**
+The site is free and opens without an account. Most progress stays in your own browser. A few instruments, such as BLOOM and The Atmospheric Records, use online services to save or respond to what you enter.
+
+**Is it finished?**
+The Academy is an exploration, so it stays open to correction. [What We’re Revising](https://hdm.thealienschool.com/what-were-revising.html) shows what changed and why.
+
+## For builders
+
+The site is plain HTML, CSS and JavaScript. To run it on your own computer:
+
+```sh
+git clone https://github.com/TheAlienSchool/HDM_API.git
+cd HDM_API
+npx http-server . -c-1
+```
+
+Then open `http://localhost:8080`. The repository carries years of images and sound, so the first download is large.
+
+| To find | Look in |
+|---|---|
+| The hub | `index.html` |
+| The instruments | `explorers/` |
+| Shared sound, comfort settings and page transitions | `js/` |
+| Glossary data | `active-insights/` |
+| Everything else, drawn as one ocean | [`REPO_MAP.md`](REPO_MAP.md) |
+
+Two habits keep the writing clear: say what is so, in words a seven-year-old could follow, and run `python scripts/riddler_scan.py path/to/page.html` before a page ships.
+
+## Share what you notice
+
+A question, a correction or a pattern you spotted is welcome. [Write to the school](https://www.thealienschool.com/contact), or open an issue here. Your insight may become the next entry in What We’re Revising.
+
+**To cite the Academy:** Akabueze, Kamau Zuberi. *HDM Insights Academy: A mathematical exploration of change and agency.* THE ÅLïEN SCöÕL (tÅs) for Creative Thïnking. https://hdm.thealienschool.com
 
 ---
 
-## Governing Architecture
-
-The HIA is built precisely around the assertion: **Insight cannot be forced. It can only be invited.**
-
-### 1. The Acoustic Foundation
-The sonic layer is the primary pedagogical instrument of the HIA. It is not decorative.
-- **144Hz Continuous Drone:** The ground state of the entire field.
-- **288Hz Tactile Hover Chime:** Sonic confirmation that Åttention has landed safely.
-- **MembraneSynth Navigation PING:** The breakthrough signal acknowledging navigation into the next layer of inquiry.
-
-### 2. The Routing Continuity
-To reflect that inquiry does not die between thoughts, the browser never reloads between spaces. All transitions are handled via PJAX injection (`/js/app.js`), allowing the 144Hz drone to act as an un-breaking connective tissue across all pages. 
-
----
-
-## Core Frequency
-
-> *"Complexity in the architecture serves only to deliver simplicity in the experience."*
-
-**X = Å** · From Alienation to Awareness. The wound becomes the gift.  
-**UNION** :: Unified Nonidentical Intelligences Operating Naturally.
-
-*Earth is our workplace.*
+<p align="center"><em>Follow your curiosity, to ignite your creativity.</em></p>

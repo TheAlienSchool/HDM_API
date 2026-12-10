@@ -564,13 +564,13 @@
                                 In ancient geometry, a <strong>gnomon</strong> is a shape of partnership. It is the extra piece that, when added to an existing shape, scales it up into a larger version of itself while keeping its exact proportions. For a golden triangle, the gnomon is a partner triangle. When we split a golden triangle, we divide it into two parts: a smaller copy of the original triangle, and its gnomon. These two parts are proportioned exactly by the golden ratio φ ≈ 1.618.
                             </p>
                             <div class="formula-block" id="chamber-formula-display">
-                                Whole + Gnomon = φ × Whole
+                                Copy + Gnomon = φ² × Copy
                             </div>
                             <p style="margin-bottom: 1.618rem; line-height: 1.9;">
-                                This scaling is defined by the relation <strong>Whole + Gnomon = φ × Whole</strong>. If a starting shape is assigned a size of 1, adding a gnomon of size φ - 1 (approx 0.618) yields a new scaled shape of size φ. Because φ - 1 = 1/φ, the gnomon is the exact reciprocal proportion of the original whole, ensuring the new combined shape remains geometrically similar to the starting one.
+                                This scaling is defined by the relation <strong>Copy + Gnomon = φ² × Copy</strong> (measured by area). Give the small copy an area of 1. Its gnomon has an area of φ (about 1.618), and together they make 1 + φ = φ² (about 2.618). Every side of the larger triangle is φ times as long as before, so the combined shape keeps the same angles as the copy it grew from.
                             </p>
                             <p>
-                                In systems of growth, this geometry reveals a beautiful truth about resistance. When a system encounters friction, or pushes against its boundary, that resistance behaves like a gnomon. Rather than destroying the system, it provides the precise structure needed for the next scale of self-organization. This recursive growth of triangular boundaries forms the architectural foundation for the five regular solids explored in the <a href="platonic-solids-lab.html" style="color: var(--gold); text-decoration: underline;">Platonic Solids Lab</a>. Resistance is not a failure of containment; it is the mathematical condition for expansion.
+                                In systems of growth, this geometry reveals a beautiful truth about resistance. When a system encounters friction, or pushes against its boundary, that resistance behaves like a gnomon. Rather than destroying the system, it provides the precise structure needed for the next scale of self-organization. To find the golden cut by hand, play <a href="many-thinks.html" style="color: var(--gold); text-decoration: underline;">Many Things Can Be Triangle At Once</a>. Resistance is not a failure of containment; it is the mathematical condition for expansion.
                             </p>
                         </div>
 
@@ -587,7 +587,7 @@
                     <section aria-labelledby="experiential-heading">
                         <div class="experiential-block sticky" id="experiential-content">
                             <h2 id="experiential-heading" class="page-eyebrow" style="margin-bottom: 12px; color: var(--gold-pale); font-style: normal;">Experiential Register</h2>
-                            "Tap either base angle of the glowing triangle. With each touch, the space flips $180^\circ$ and collapses inward, leaving a triangular residue :: the gnomon. Once the inversion reaches the third level, name the challenge in your life that feels like inversion. Watch your words weave into the geometry, forming the necessary piece for the next expansion. Attune to the interval."
+                            "Tap either base angle of the glowing triangle. With each touch, the space flips 180° and collapses inward, leaving a triangular residue :: the gnomon. Once the inversion reaches the third level, name the challenge in your life that feels like inversion. Watch your words weave into the geometry, forming the necessary piece for the next expansion. Attune to the interval."
                         </div>
                     </section>
 
@@ -674,11 +674,11 @@
             num: '04',
             name: 'The Gnomon Builder',
             key: '04',
-            formula: 'Whole + Gnomon = φ × Whole',
+            formula: 'Copy + Gnomon = φ² × Copy',
             n: 4,
             prevUrl: 'phi-chamber-03.html',
             nextUrl: 'phi-chamber-05.html', // Point to Chamber 05 Shadow Theater next!
-            experientialText: '"Tap either base angle of the glowing triangle. With each touch, the space flips $180^\circ$ and collapses inward, leaving a triangular residue :: the gnomon. Once the inversion reaches the third level, name the challenge in your life that feels like inversion. Watch your words weave into the geometry, forming the necessary piece for the next expansion. Attune to the interval."'
+            experientialText: '"Tap either base angle of the glowing triangle. With each touch, the space flips 180° and collapses inward, leaving a triangular residue :: the gnomon. Once the inversion reaches the third level, name the challenge in your life that feels like inversion. Watch your words weave into the geometry, forming the necessary piece for the next expansion. Attune to the interval."'
         };
 
         const PHI = 1.6180339887;
@@ -1197,7 +1197,7 @@
                 // Build initial triangle centered on canvas
                 const cx = canvasWidth / 2;
                 const cy = canvasHeight / 2;
-                const b = Math.min(180, canvasWidth * 0.35); // base width
+                const b = Math.min(180, canvasWidth * 0.35, canvasHeight * 0.45); // base width, short enough to show the apex
                 const s = PHI * b; // side width
                 const h = b * Math.sqrt(PHI * PHI - 0.25); // height
 
@@ -1248,8 +1248,8 @@
                     // Bisect angle at left base A
                     // meeting point D on opposite side BC
                     const D = {
-                        x: B.x + (C.x - B.x) / PHI,
-                        y: B.y + (C.y - B.y) / PHI
+                        x: B.x + (C.x - B.x) / (PHI * PHI),
+                        y: B.y + (C.y - B.y) / (PHI * PHI)
                     };
                     return {
                         triangle: { A: B, B: D, C: A }, // new active triangle (apex is A, base B, D)
@@ -1259,8 +1259,8 @@
                     // Bisect angle at right base B
                     // meeting point D on opposite side AC
                     const D = {
-                        x: A.x + (C.x - A.x) / PHI,
-                        y: A.y + (C.y - A.y) / PHI
+                        x: A.x + (C.x - A.x) / (PHI * PHI),
+                        y: A.y + (C.y - A.y) / (PHI * PHI)
                     };
                     return {
                         triangle: { A: A, B: D, C: B }, // new active triangle (apex is B, base A, D)

@@ -47,7 +47,7 @@ export default function AnalogAbacus({
               <span className="rail-track">
                 {Array.from({ length: 7 }, (_, b) => (
                   <span
-                    className={`abacus-bead ${b < Math.round((row.value / Math.max(1, row.max)) * 7) ? "charged" : ""}`}
+                    className={`abacus-bead ${b < Math.floor((row.value / Math.max(1, row.max)) * 7) ? "charged" : ""}`}
                     key={b}
                   />
                 ))}

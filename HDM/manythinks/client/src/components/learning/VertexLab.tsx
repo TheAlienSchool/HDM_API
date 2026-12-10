@@ -288,6 +288,14 @@ export default function VertexLab() {
           {status}
           {candidate ? `: ${candidate.name}` : ""}.
         </strong>
+        {candidate && (
+          <>
+            <br />
+            The gaps of a whole solid always total 720°. 720° ÷{" "}
+            {format(remaining)}° = <strong>{720 / remaining} corners</strong> on
+            the {candidate.name.toLowerCase()}.
+          </>
+        )}
       </div>
       <p className="lab-note">
         {remaining > 0

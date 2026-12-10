@@ -66,7 +66,7 @@ const prompts: Partial<Record<ChapterId, string>> = {
   split:
     "We reveal the cut, inspect the copy BCD, and inspect the remainder ABD. The whole stays available as our reference.",
   golden:
-    "We set exact φ, compare a nearby value, then return to exact φ and inspect the remainder. A decimal appearance and an exact relationship carry different evidence.",
+    "We move r until AD and BD almost match, then set exact φ and inspect the remainder. Close and exact are different kinds of evidence.",
   pentagon:
     "We reveal the triangle, trace the star, and rotate the pentagon. The view moves while the proportions stay together.",
   solids:
@@ -83,6 +83,7 @@ export default function Home() {
     exportSave,
     importSave,
     previewSave,
+    earlierSave,
   } = useJourney();
   const [nav, setNav] = useState<Navigation>(loadNavigation);
   const [mode, setMode] = useState<SceneMode>("guide");
@@ -264,6 +265,17 @@ export default function Home() {
       "Our journey archive is ready. This file carries local learning evidence and reflections."
     );
   }
+  function downloadEarlier() {
+    if (!earlierSave) return;
+    const url = URL.createObjectURL(
+      new Blob([earlierSave], { type: "application/json" })
+    );
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "many-things-earlier-save.json";
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   async function restoreFile(file: File) {
     if (file.size > 2_000_000) {
       setSaveMessage(
@@ -405,7 +417,9 @@ export default function Home() {
         <span className="current-coordinate">
           {nav.chapter === "letter"
             ? "THE OPENING MOVE"
-            : `CHAPTER ${current.number} / 07 LEARNING CHAPTERS`}
+            : nav.chapter === "return"
+              ? "THE RETURN"
+              : `CHAPTER ${current.number} / 07 LEARNING CHAPTERS`}
           {practising && (
             <>
               {" "}
@@ -767,6 +781,12 @@ export default function Home() {
             <Upload size={13} />
             Restore archive
           </button>
+          {earlierSave && (
+            <button className="text-button" onClick={downloadEarlier}>
+              <Download size={13} />
+              Keep an earlier save
+            </button>
+          )}
           <button
             className="text-button"
             onClick={() => setResetConfirm(!resetConfirm)}

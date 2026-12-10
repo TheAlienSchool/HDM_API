@@ -40,8 +40,8 @@ export default function CinematicCover({
             At Once<span className="title-period">.</span>
           </h1>
           <p className="cover-deck">
-            One shape. Several truths.
-            <br />A whole new way to see the pieces.
+            One triangle can have several true names.
+            <br />Move it, and see which names stay.
           </p>
           <div className="cover-actions">
             <button
@@ -122,10 +122,6 @@ export default function CinematicCover({
             >
               <RotateCcw size={13} />
             </button>
-          </div>
-          <div className="stage-caption">
-            <span>COLLECT THE UNDERSTANDING.</span>
-            <span>THE FIGURE COMES WITH QUESTIONS.</span>
           </div>
         </div>
       </section>

@@ -15,3 +15,7 @@ New Mexico Museum of Art, **Woodstock, New York | Hexagram #4 – Meng/Youthful 
 Six binary lines are stored bottom-to-top, with broken = 0 and solid = 1; line 1 carries the 2^0 weight. A bit flip has Hamming distance 1, a complement changes all six bits, reversal exchanges top and bottom, and rotation is a cyclic permutation of positions. These are explicitly defined operations on a six-position sequence. They are our computational bridge, rather than a complete account of I Ching transformations. Trigram and hexagram traditional names, readings, predictions, and oracle lookup tables are omitted.
 
 The tea-cup row transformation is original interface art. The reflection prompts are original lesson copy. Geometry connections discuss stated invariants and ordering, retaining the exact conditions for the golden triangle and regular-polygon relationships.
+
+## The house of sixty-four teas (December 2026)
+
+`lib/innerShelf.ts` pairs each six-line pattern with its received King Wen place, a plain English name, an invented tea and an original question. All questions and tea names are new writing; nothing is quoted from a translation, from Human Design or from the Gene Keys. `innerShelf.test.ts` checks the mapping by the pairing rule (each odd–even pair is turned over, or complemented when it reads the same both ways), checks that repeated nuclear patterns narrow 64 → 16 → 4, and checks that the ring equals the Human Design gate wheel, where facing gates are complements.
