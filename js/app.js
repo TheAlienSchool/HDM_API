@@ -3224,7 +3224,7 @@ class EcosystemApp {
             },
             {
                 name: "The Stone Forger's Way",
-                url: 'https://wayof.netlify.app',
+                url: 'https://wayof.thealienschool.com',
                 desc: 'A sanctuary where the deep understanding of a Stone is actively explored through archetypal embodiment and structural grounding.',
                 label: '⬡ WITNESS',
                 freq: 648
