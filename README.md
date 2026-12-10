@@ -1,7 +1,7 @@
 # HDM Insights Academy (HIA)
 **One Mathemagical Universe of Breakthrough**
 
-**Live Repository Deployment:** [https://hdmathematics.netlify.app/](https://hdmathematics.netlify.app/)
+**Live Repository Deployment:** [https://hdm.thealienschool.com/](https://hdm.thealienschool.com/)
 
 *Kamau Zuberi Akabueze (KzA) · kzakabueze@gmail.com*  
 *Founder, THE ÅLïEN SCõÖL (tÅs) for Creative Thïnking*

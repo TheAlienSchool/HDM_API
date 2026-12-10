@@ -15,7 +15,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 # into all HTML files in the HIA codebase.
 # ============================================================
 
-SITE_URL = "https://ping-hdm.netlify.app"
+SITE_URL = "https://hdm.thealienschool.com"
 OG_IMAGE_URL = f"{SITE_URL}/assets/og-image.png"
 
 # Hand-curated SEO Metadata lookup for major pages

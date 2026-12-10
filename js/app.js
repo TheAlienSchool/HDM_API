@@ -3050,7 +3050,7 @@ class EcosystemApp {
         `;
 
         const urlSubtitle = document.createElement('div');
-        urlSubtitle.textContent = 'hdmathematics.netlify.app';
+        urlSubtitle.textContent = 'hdm.thealienschool.com';
         urlSubtitle.style.cssText = `
             font-size: 10px;
             letter-spacing: 0.25em;
