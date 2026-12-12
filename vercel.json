@@ -37,6 +37,10 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/explorers", "destination": "/explorers/index.html", "permanent": false },
+    { "source": "/explorers/:page([a-z0-9-]+-[a-z0-9-]+|laboratory)", "destination": "/explorers/:page.html", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/.netlify/functions/invoke-reviewer",

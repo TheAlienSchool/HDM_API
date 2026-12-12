@@ -1154,6 +1154,17 @@
             harpSynth.volume.value = -16;
             activeSynths.push(harpSynth, harpChorus);
 
+            // The rave band: plays only while Marstastic Mode is on
+            const kick = new Tone.MembraneSynth({ pitchDecay: 0.04, octaves: 5, envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.2 }, volume: -5 }).toDestination();
+            const hatFilter = new Tone.Filter(7000, "highpass").toDestination();
+            const hat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.05, sustain: 0 }, volume: -15 }).connect(hatFilter);
+            const clapFilter = new Tone.Filter(1600, "bandpass").toDestination();
+            const clap = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.001, decay: 0.16, sustain: 0 }, volume: -6 }).connect(clapFilter);
+            const acid = new Tone.MonoSynth({ oscillator: { type: "sawtooth" }, filter: { Q: 5, type: "lowpass" }, envelope: { attack: 0.005, decay: 0.18, sustain: 0.15, release: 0.1 }, filterEnvelope: { attack: 0.005, decay: 0.16, sustain: 0.1, release: 0.1, baseFrequency: 110, octaves: 3.4 }, volume: -11 }).toDestination();
+            activeSynths.push(kick, hat, hatFilter, clap, clapFilter, acid);
+            const ACID = [0, null, null, 12, null, null, 7, null, 0, null, 12, null, null, 10, null, 7];
+            let beat16 = 0;
+
             bassDrone.triggerAttack("E2");
 
             const variations = [
@@ -1224,6 +1235,18 @@
                 step++;
             }, "8n");
 
+            Tone.Transport.scheduleRepeat((time) => {
+                const b = beat16++ % 16;
+                if (!isMarstastic) return;
+                if (b % 4 === 0) kick.triggerAttackRelease("C1", "8n", time);
+                if (b % 4 === 2) hat.triggerAttackRelease("32n", time);
+                if (b % 8 === 4) clap.triggerAttackRelease("16n", time);
+                if (ACID[b] !== null) {
+                    const root = 36 + Tone.Frequency(variations[variationIdx][0]).toMidi() % 12;
+                    acid.triggerAttackRelease(Tone.Frequency(root + ACID[b], "midi").toFrequency(), "16n", time, b % 8 === 0 ? 0.95 : 0.7);
+                }
+            }, "16n");
+
             Tone.Transport.bpm.value = (typeof isMarstastic !== 'undefined' && isMarstastic) ? 144 : 72;
             Tone.Transport.start();
             
@@ -1232,6 +1255,14 @@
             btn.style.background = "var(--copper)";
             btn.style.color = "var(--background)";
         });
+
+        // Leaving the page stops the score
+        window.hdmPageUnload = function () {
+            if (!isDronePlaying) return;
+            isDronePlaying = false;
+            try { Tone.Transport.stop(); Tone.Transport.cancel(0); activeSynths.forEach(s => s.dispose()); } catch (e) {}
+            activeSynths = [];
+        };
 
         // ─── MARSTASTIC MODE (DODECA-FIELD) · MARS '27 ─────────────
         // Three doors: the header button, the code ↑ ↑ ↓ ↓ P M, and the address
@@ -1361,11 +1392,12 @@
             initiateMarstasticMode(false);
             // Browsers wait for a gesture before sound: the first tap starts the score.
             const firstTap = (e) => {
+                if ((e.type === 'pointerdown') !== (e.pointerType === 'mouse')) return;   // a finger wakes audio when it lifts
                 if (e.target && e.target.closest && e.target.closest('#btn-earth, #btn-drone, #btn-marstastic')) return;
-                window.removeEventListener('pointerdown', firstTap, true);
+                ['pointerdown', 'pointerup'].forEach(t => window.removeEventListener(t, firstTap, true));
                 if (isMarstastic) { startScore(); const n = document.getElementById('mars-banner-note'); if (n && !(window.HDMComfort && window.HDMComfort.calm)) n.textContent = ''; }
             };
-            window.addEventListener('pointerdown', firstTap, true);
+            ['pointerdown', 'pointerup'].forEach(t => window.addEventListener(t, firstTap, true));
         }
         // ── TEA ON THE MOON PROTOCOL ──
         let isStillnessActivating = false;

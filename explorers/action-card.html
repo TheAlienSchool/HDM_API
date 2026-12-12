@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Your Åction Card · HDM Insights Academy</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* The ÅCTION CARD, pulled as a relief print: three inks on sand paper, set in the type of the Exploratorium.
+     Every plate is cut in the browser from the visitor's own answers, kept on their device.
+     Three covers take turns: I Horizon, II Tide, III Grove. */
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 22px 16px 28px; background: #0e0e0e; font-family: Inter, sans-serif; }
+  .issue { width: 100%; }
+  canvas { display: block; width: min(100%, calc((100vh - 120px) * 2 / 3)); min-width: min(100%, 340px); max-width: 1000px; height: auto; margin: 0 auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  nav button, nav a { font: 600 12px/1 Inter, sans-serif; letter-spacing: .3em; text-transform: uppercase; min-height: 48px; padding: 14px 22px; display: inline-flex; align-items: center;
+    color: #f0ead8; background: transparent; border: 1px solid rgba(240,234,216,.4); border-radius: 0; text-decoration: none; cursor: pointer; }
+  nav button:first-child { background: #c4622d; color: #0e0e0e; border-color: #c4622d; }
+  nav button:hover, nav a:hover { border-color: #f0ead8; }
+  nav :focus-visible { outline: 2px solid #c4622d; outline-offset: 3px; }
+  #says { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: no-preference) {
+    canvas { animation: rise 1.4s cubic-bezier(.16,1,.3,1) both; }
+    canvas.turn { animation: turn .8s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes turn { from { opacity: .15; } }
+  }
+  @media print {
+    @page { margin: 0; }
+    body { background: #fff; padding: 0; display: block; } nav { display: none; }
+    canvas { width: auto; height: 99vh; max-width: 100%; animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="issue"><canvas id="cover" width="2000" height="3000" role="img" aria-label="Your Åction Card"></canvas></main>
+<nav aria-label="Your card">
+  <button type="button" id="save">Save the print</button>
+  <button type="button" id="another">Another cover</button>
+  <button type="button" id="print">Print it</button>
+  <a href="becoming-an-action-figure.html#action-card">Back to your figure</a>
+</nav>
+<p id="says" aria-live="polite"></p>
+
+<script>
+(function () {
+  var s = {}; try { s = JSON.parse(localStorage.getItem('hia_action_figure_v1')) || {}; } catch (e) {}
+  var W = 1000, H = 1500, S = 2, TAU = Math.PI * 2, cv = document.getElementById('cover'), main = cv.getContext('2d');
+  var PAPER = '#F0EAD8', KEY = '#1D1915', TERRA = '#C4622D';
+  var DISPLAY = '"Playfair Display", Georgia, serif', FELL = '"IM Fell English", Georgia, serif', SANS = 'Inter, "Helvetica Neue", sans-serif';
+  var when = new Date(s.date || Date.now());
+  var rand = function (n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  // ── the plates: one per ink. Each holds only where its ink lands. ──
+  var NAMES = ['key', 'a', 'b'], PL = {}, g;
+  NAMES.forEach(function (n) { var c = document.createElement('canvas'); c.width = W * S; c.height = H * S; PL[n] = c.getContext('2d'); });
+  var layer = document.createElement('canvas'); layer.width = W * S; layer.height = H * S; var LY = layer.getContext('2d');
+  function on(n) { g = PL[n]; g.fillStyle = g.strokeStyle = '#000'; }
+  function each(fn) { NAMES.forEach(function (n) { on(n); fn(n); }); }
+  function carve(fn) { g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = g.strokeStyle = '#000'; fn(); g.restore(); }
+
+  // ── tools of the cutting table ──
+  function path(pts, close) { g.beginPath(); pts.forEach(function (p, i) { i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); if (close !== false) g.closePath(); }
+  function ball(x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); }
+  function line(w, pts) { path(pts, false); g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
+  function rim(w) { g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
+  // Engraved line: parallel cuts whose weight carries the tone
+  function hatch(b, ang, gap, wf, clip) {
+    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, c = Math.cos(ang), sn = Math.sin(ang), seg = 7, P = {};
+    for (var d = -R; d <= R; d += gap) for (var t = -R; t < R; t += seg) {
+      var ax = cx + t * c - d * sn, ay = cy + t * sn + d * c, ex = ax + seg * c, ey = ay + seg * sn, mx = (ax + ex) / 2, my = (ay + ey) / 2;
+      if (mx < b[0] - seg || mx > b[2] + seg || my < b[1] - seg || my > b[3] + seg) continue;
+      var w = wf(mx, my); if (!(w > 0.18)) continue; var k = Math.min(28, Math.round(w * 4));
+      (P[k] || (P[k] = new Path2D())).moveTo(ax, ay); P[k].lineTo(ex, ey);
+    }
+    g.save(); if (clip) { clip(); g.clip(); } g.lineCap = 'round';
+    for (var q in P) { g.lineWidth = q / 4; g.stroke(P[q]); } g.restore();
+  }
+  // Halftone screen: the printer's dot
+  function dots(b, ang, gap, rf, clip) {
+    var cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, c = Math.cos(ang), sn = Math.sin(ang), P = new Path2D();
+    for (var u = -R; u <= R; u += gap) for (var v = -R; v <= R; v += gap) {
+      var x = cx + u * c - v * sn, y = cy + u * sn + v * c; if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
+      var r = Math.min(rf(x, y), gap * 0.62); if (r > 0.35) { P.moveTo(x + r, y); P.arc(x, y, r, 0, TAU); }
+    }
+    g.save(); if (clip) { clip(); g.clip(); } g.fill(P); g.restore();
+  }
+  function spaced(px) { if ('letterSpacing' in g) g.letterSpacing = px + 'px'; }
+  function wrap(t, w) {
+    var out = [], cur = '';
+    String(t).split(/\s+/).forEach(function (word) {
+      while (g.measureText(word).width > w && word.length > 1) { var n = word.length; while (n > 1 && g.measureText(word.slice(0, n)).width > w) n--; if (cur) { out.push(cur); cur = ''; } out.push(word.slice(0, n)); word = word.slice(n); }
+      var t2 = cur ? cur + ' ' + word : word;
+      if (cur && g.measureText(t2).width > w) { out.push(cur); cur = word; } else cur = t2;
+    });
+    if (cur) out.push(cur); return out;
+  }
+  // Set type at the largest size that fits its measure. o.top fixes the top edge.
+  function set(t, x, y, w, h, max, font, o) {
+    o = o || {}; var size = max, lines, lead = o.lead || 1.15, min = o.min || 10;
+    spaced(o.track || 0);
+    for (; size > min; size -= 0.5) { g.font = (o.style || '') + ' ' + size + 'px ' + font; lines = wrap(t, w); if (lines.length * size * lead <= h && (!o.lines || lines.length <= o.lines)) break; }
+    g.font = (o.style || '') + ' ' + size + 'px ' + font; lines = wrap(t, w);
+    var room = Math.max(1, Math.min(o.lines || 99, Math.floor(h / (size * lead))));
+    if (lines.length > room) { lines = lines.slice(0, room); lines[room - 1] = lines[room - 1].replace(/\s*\S{0,2}$/, '…'); }
+    var tall = lines.length * size * lead, cy = o.top != null ? o.top + tall / 2 : y;
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    if (!o.dry) lines.forEach(function (l, i) { var ly = cy + (i - (lines.length - 1) / 2) * size * lead; o.outline ? g.strokeText(l, x, ly) : g.fillText(l, x, ly); });
+    spaced(0);
+    return { size: size, top: cy - tall / 2, bottom: cy + tall / 2 };
+  }
+
+  // ── the picture block, locked up in the forme ──
+  var PX = 70, PY = 330, PW = 860, PH = 850, K = 0.86;
+  function pic(y0, fn) {
+    NAMES.forEach(function (n) { var c = PL[n]; c.save(); c.beginPath(); c.rect(PX, PY, PW, PH); c.clip(); c.translate(PX, PY); c.scale(K, K); c.translate(0, -y0); });
+    fn();
+    NAMES.forEach(function (n) { PL[n].restore(); });
+  }
+  function stars(seed, n, top, bottom) { var r = rand(seed); carve(function () { for (var i = 0; i < n; i++) { var y = top + Math.pow(r(), 1.5) * (bottom - top), x = r() * W, big = r() > 0.94; ball(x, y, big ? 2.4 : 0.8 + r() * 1.2); g.fill(); if (big) { line(1, [[x - 7, y], [x + 7, y]]); line(1, [[x, y - 7], [x, y + 7]]); } } }); }
+  // Six facets, six stars: each is cut open when its answer is written
+  function constellation(pts) {
+    on('key'); g.setLineDash([1.5, 7]); path(pts.slice(0, 5)); rim(1.1); path([pts[1], pts[5]], false); rim(1.1); g.setLineDash([]);
+    pts.forEach(function (p, i) {
+      var lit = [s.first, s.verb, s.mins, s.friction, s.witness, s.mind][i];
+      each(function () { carve(function () { ball(p[0], p[1], lit ? 16 : 7); g.fill(); }); });
+      on('key');
+      if (lit) { var st = []; for (var k = 0; k < 16; k++) { var a = k / 16 * TAU, rr = k % 2 ? 3.2 : (k % 4 ? 8 : 15); st.push([p[0] + Math.cos(a) * rr, p[1] + Math.sin(a) * rr]); } path(st); g.fill(); }
+      else { ball(p[0], p[1], 3.4); rim(1.2); }
+    });
+  }
+  // A small printed cartouche: words on bare paper, ruled in black
+  function cartouche(head, text, x, y, w) {
+    on('key'); var m = set(text, x, 0, w - 26, 56, 23, FELL, { style: 'italic', lines: 2, min: 15, top: 0, lead: 1.08, dry: true });
+    var hgt = 34 + (m.bottom - m.top) + 12, top = y - hgt;
+    each(function () { carve(function () { g.fillRect(x - w / 2, top, w, hgt); }); });
+    on('key'); g.lineWidth = 1.4; g.strokeRect(x - w / 2 + 3, top + 3, w - 6, hgt - 6); g.lineWidth = 0.6; g.strokeRect(x - w / 2 + 7, top + 7, w - 14, hgt - 14);
+    on('a'); set(head.toUpperCase(), x, top + 21, w - 30, 14, 11, SANS, { style: '600', track: 3, lines: 1 });
+    on('key'); set(text, x, 0, w - 26, 56, 23, FELL, { style: 'italic', lines: 2, min: 15, top: top + 32, lead: 1.08 });
+  }
+  function tiny(x, y) { on('key'); ball(x, y - 30, 4.5); g.fill(); path([[x - 6, y - 24], [x + 6, y - 24], [x + 9, y], [x - 9, y]]); g.fill(); line(2.4, [[x + 5, y - 22], [x + 14, y - 35]]); }
+  function cloud(cs) { g.beginPath(); cs.forEach(function (c) { g.moveTo(c[0] + c[2], c[1]); g.arc(c[0], c[1], c[2], 0, TAU); }); }
+
+  // ── the being: one block, cut once, printed into each world. Feet at (660, 1250). ──
+  function being(o) {
+    function T() { g.translate(o.x, o.y); g.scale(o.s * (o.flip ? -1 : 1), o.s); g.translate(-660, -1250); }
+    function Hd() { g.translate(586, 726); g.scale(0.82, 0.82); g.translate(-586, -704); }
+    function cloak() {
+      g.beginPath(); g.moveTo(512, 746); g.bezierCurveTo(452, 792, 330, 874, 200, 1060);
+      g.bezierCurveTo(240, 1058, 286, 1080, 330, 1096); g.bezierCurveTo(360, 1108, 386, 1118, 404, 1128);
+      g.bezierCurveTo(440, 1160, 462, 1200, 478, 1244); g.quadraticCurveTo(560, 1236, 656, 1246);
+      g.bezierCurveTo(654, 1000, 652, 850, 642, 754); g.bezierCurveTo(610, 724, 550, 724, 512, 746); g.closePath();
+    }
+    function sleeve() { g.beginPath(); g.moveTo(626, 772); g.quadraticCurveTo(662, 800, 666, 852); g.lineTo(646, 860); g.quadraticCurveTo(636, 814, 612, 792); g.closePath(); }
+    function tunic() { path([[614, 762], [640, 756], [654, 1244], [620, 1242]]); }
+    function neck() { path([[571, 700], [598, 700], [601, 746], [572, 746]]); }
+    function hair() { g.beginPath(); g.ellipse(566, 628, 56, 53, -0.15, 0, TAU); }
+    function face() { g.beginPath(); g.moveTo(588, 598); g.bezierCurveTo(612, 602, 624, 618, 622, 636); g.lineTo(633, 656); g.quadraticCurveTo(632, 661, 623, 663); g.quadraticCurveTo(628, 668, 624, 672); g.quadraticCurveTo(628, 679, 621, 683); g.quadraticCurveTo(624, 695, 611, 699); g.quadraticCurveTo(596, 702, 582, 690); g.lineTo(572, 650); g.closePath(); }
+    function profile() { g.beginPath(); g.moveTo(612, 604); g.bezierCurveTo(620, 612, 624, 624, 622, 636); g.lineTo(633, 656); g.quadraticCurveTo(632, 661, 623, 663); g.moveTo(627, 669); g.quadraticCurveTo(628, 676, 621, 683); g.quadraticCurveTo(624, 695, 611, 699); }
+    function hand() { g.beginPath(); g.ellipse(665, 862, 12, 16, 0.1, 0, TAU); }
+    function boot() { g.beginPath(); g.ellipse(670, 1248, 21, 7, 0, 0, TAU); }
+    function staff() { path([[668, 700], [676, 1250]], false); }
+    function edge() { g.beginPath(); g.moveTo(642, 754); g.bezierCurveTo(654, 850, 656, 1000, 658, 1240); }
+    var FOLDS = [[[556, 768], [512, 900, 500, 1060, 522, 1238]], [[594, 776], [580, 900, 572, 1060, 590, 1240]], [[528, 774], [430, 852, 330, 950, 254, 1060]], [[540, 806], [470, 900, 420, 1000, 372, 1112]], [[620, 790], [618, 950, 616, 1100, 624, 1242]]];
+    function fold(c, dx) { g.beginPath(); g.moveTo(c[0][0] + dx, c[0][1]); g.bezierCurveTo(c[1][0] + dx, c[1][1], c[1][2] + dx, c[1][3], c[1][4] + dx, c[1][5]); }
+    function cut(n, fn) { on(n); g.save(); T(); fn(); g.restore(); }
+    function head(fn) { g.save(); Hd(); fn(); g.restore(); }
+
+    // the block is cut clean out of whatever lies behind it
+    NAMES.forEach(function (n) { cut(n, function () { carve(function () { [cloak, sleeve, tunic, neck, hand, boot].forEach(function (f) { f(); g.fill(); }); head(function () { hair(); g.fill(); face(); g.fill(); }); staff(); rim(12); ball(666, 680, 22); g.fill(); }); }); });
+    // colour plates
+    cut(o.cloak, function () {
+      cloak(); g.fill(); sleeve(); g.fill();
+      carve(function () { edge(); rim(4.5); FOLDS.forEach(function (c) { fold(c, 7); rim(2.2); }); hatch([600, 740, 670, 1250], 1.4, 5, function (x) { return clamp((x - 610) / 14, 0, 2.2); }, cloak); });
+    });
+    cut(o.tunic, function () { tunic(); g.fill(); });
+    o.skin.forEach(function (n) { cut(n, function () { neck(); g.fill(); hand(); g.fill(); head(function () { face(); g.fill(); carve(function () { profile(); rim(2.6); }); }); }); });
+    cut(o.trim, function () {
+      g.beginPath(); g.moveTo(482, 1234); g.quadraticCurveTo(560, 1226, 655, 1236); rim(8);
+      path([[641, 758], [654, 1240]], false); rim(3.2); staff(); rim(6.5); ball(666, 680, 17); rim(4.5);
+      head(function () { ball(583, 666, 4.5); rim(1.8); });
+    });
+    // the key block: line, shade, and the carved light
+    cut('key', function () {
+      hatch([420, 1238, 800, 1270], 0, 3.2, function (x, y) { return 3.2 * clamp(1 - Math.hypot((x - 600) / 170, (y - 1254) / 13), 0, 1); }, function () { g.beginPath(); g.ellipse(600, 1254, 170, 13, 0, 0, TAU); });
+      hatch([190, 730, 670, 1252], 1.05, 5.5, function (x, y) { return 2.4 * clamp((545 - x) / 250 + (y - 1130) / 420, 0, 1); }, cloak);
+      hatch([190, 730, 670, 1252], -0.5, 6.5, function (x, y) { return 1.6 * clamp((470 - x) / 200 + (y - 1160) / 300, 0, 1); }, cloak);
+      cloak(); rim(2.6); sleeve(); rim(2); FOLDS.forEach(function (c) { fold(c, 0); rim(2); });
+      tunic(); rim(2); hatch([612, 750, 660, 1250], 0.1, 3.6, function () { return 0.9; }, tunic);
+      g.setLineDash([2, 7]); g.beginPath(); g.moveTo(482, 1234); g.quadraticCurveTo(560, 1226, 655, 1236); rim(2); g.setLineDash([]);
+      neck(); rim(2); hatch([568, 698, 604, 748], 0.5, 3.2, function (x) { return clamp((592 - x) / 10, 0, 1.4); }, neck);
+      g.beginPath(); g.moveTo(522, 748); g.quadraticCurveTo(584, 778, 642, 752); rim(4);
+      hand(); rim(2); hatch([650, 844, 680, 880], 0.5, 3, function (x) { return clamp((664 - x) / 8, 0, 1.2); }, hand);
+      boot(); g.fill();
+      head(function () {
+        hair(); g.fill();
+        var r = rand(77); carve(function () { for (var i = 0; i < 70; i++) { var a = r() * TAU, d = Math.sqrt(r()) * 48; g.beginPath(); g.arc(566 + Math.cos(a) * d, 628 + Math.sin(a) * d, 3 + r() * 4.5, r() * TAU, r() * TAU + 2.2); rim(1.3); } g.beginPath(); g.ellipse(566, 628, 52, 49, -0.15, -1.2, 0.2); rim(2.4); });
+        face(); rim(2.6);
+        hatch([566, 600, 634, 704], 0.55, 3.3, function (x, y) { return clamp((594 - x) / 14, 0, 1.4) + clamp((y - 684) / 14, 0, 0.8); }, face);
+        line(2.4, [[602, 641], [615, 640]]); g.beginPath(); g.moveTo(601, 631); g.quadraticCurveTo(610, 627, 618, 630); rim(2.2);
+        line(1.6, [[621, 676], [626, 676]]); g.beginPath(); g.arc(584, 652, 7, -1.4, 1.6); rim(2.2);
+      });
+      staff(); rim(11); carve(function () { staff(); rim(6.5); }); ball(666, 680, 17); rim(8); carve(function () { ball(666, 680, 17); rim(4.5); });
+    });
+  }
+
+  // ── I · HORIZON :: key, terra, ochre ──
+  function horizon() {
+    var HZ = 985, k, x, y, r;
+    on('b'); hatch([0, 300, 1000, HZ], 0, 6.5, function (x, y) { return 0.3 + 4.4 * Math.pow((y - 300) / (HZ - 300), 1.7); });
+    on('key'); hatch([0, 300, 1000, 720], 0, 6.5, function (x, y) { return 3.4 * Math.pow(clamp(1 - (y - 300) / 400, 0, 1), 1.3); });
+    on('key'); stars(31, 220, 300, 700); on('b'); stars(31, 220, 300, 700);
+    on('a'); dots([0, 640, 1000, HZ], 0.26, 8, function (x, y) { return 4.6 * clamp(1 - Math.hypot(x - 790, (y - HZ) * 1.7) / 520, 0, 1); });
+    on('a'); ball(790, HZ, 108); g.fill(); each(function (n) { if (n !== 'a') carve(function () { ball(790, HZ, 108); g.fill(); }); }); on('a'); carve(function () { for (var j = 0; j < 6; j++) line(2.2, [[690, HZ - 18 - j * 15], [890, HZ - 18 - j * 15]]); });
+    // the ringed planet: the circle of the Å
+    var px = 590, py = 452, pr = 92;
+    function ring(front, rx, ry) { g.save(); g.translate(px, py); g.rotate(-0.22); g.beginPath(); g.ellipse(0, 0, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.restore(); }
+    each(function () { carve(function () { ring(false, 176, 34); rim(16); }); });
+    on('b'); ring(false, 176, 34); rim(11); on('key'); ring(false, 182, 39); rim(1.6); ring(false, 170, 29); rim(1.6);
+    each(function () { carve(function () { ball(px, py, pr + 2); g.fill(); }); });
+    on('b'); ball(px, py, pr); g.fill(); carve(function () { for (var j = -3; j <= 3; j++) { g.beginPath(); g.moveTo(px - pr, py + j * 24 - 12); g.quadraticCurveTo(px, py + j * 24 + 14, px + pr, py + j * 24 - 26); rim(j % 2 ? 2.4 : 5); } });
+    on('key'); ball(px, py, pr); rim(2.2); hatch([px - pr, py - pr, px + pr, py + pr], -0.65, 4.2, function (x, y) { return clamp(((x - px) * 0.6 + (y - py) * 0.8) / pr + 0.1, 0, 1) * 2.4; }, function () { ball(px, py, pr); });
+    hatch([px - pr, py - pr, px + pr, py + pr], 0.6, 5, function (x, y) { return clamp(((x - px) * 0.6 + (y - py) * 0.8) / pr - 0.35, 0, 1) * 2; }, function () { ball(px, py, pr); });
+    each(function () { carve(function () { ring(true, 176, 34); rim(16); }); });
+    on('b'); ring(true, 176, 34); rim(11); on('key'); ring(true, 182, 39); rim(1.6); ring(true, 170, 29); rim(1.6);
+    constellation([[812, 400], [892, 462], [940, 580], [858, 650], [778, 590], [846, 540]]);
+    // three ranges of distance
+    on('a'); dots([0, 930, 1000, HZ], 0.26, 6, function () { return 1.3; }, function () { path([[0, 948], [120, 942], [250, 950], [420, 960], [600, 955], [800, 948], [1000, 952], [1000, HZ], [0, HZ]]); });
+    var buttes = [[[0, 935], [26, 905], [218, 900], [246, 940], [300, 952], [360, HZ], [0, HZ]], [[650, HZ], [690, 930], [700, 922], [832, 924], [850, 950], [905, 958], [940, HZ]]];
+    buttes.forEach(function (b) { each(function () { carve(function () { path(b); g.fill(); }); }); on('a'); path(b); g.fill(); on('key'); path(b); rim(1.8); hatch([0, 900, 1000, HZ], 1.1, 5, function (x, y) { return 1.4 * clamp((y - 935) / 50, 0, 1); }, function () { path(b); }); });
+    on('a'); carve(function () { line(3, [[30, 907], [214, 902]]); line(3, [[704, 925], [828, 926]]); });
+    // the floor of the desert
+    each(function () { carve(function () { g.fillRect(0, HZ, W, 340); }); });
+    on('b'); g.fillRect(0, HZ, W, 340);
+    on('a'); dots([0, HZ, 1000, 1320], 0.26, 7, function (x, y) { return 3.6 * clamp((y - HZ - 40) / 300, 0, 1); });
+    on('key'); line(1.6, [[0, HZ], [W, HZ]]); r = rand(12);
+    for (k = 1; k < 24; k++) { y = HZ + Math.pow(k, 1.7) * 3.2; if (y > 1300) break; g.beginPath(); for (x = -10; x <= W + 10; x += 16) g.lineTo(x, y + Math.sin(x / (60 + k * 9) + k) * (1 + k * 0.4) + r() * 0.8); rim(0.6 + k * 0.06); }
+    r = rand(4); for (k = 0; k < 26; k++) { var sx = r() * W, sy = HZ + 20 + Math.pow(r(), 1.5) * 260, sz = 2 + (sy - HZ) / 40; g.beginPath(); g.ellipse(sx, sy, sz * 1.6, sz * 0.6, 0, 0, TAU); g.fill(); line(0.8, [[sx - sz * 4, sy + 2], [sx - sz, sy + 2]]); }
+    // friction: weather far off, seen and held
+    if (s.friction) {
+      var cs = [[800, 944, 26], [832, 930, 32], [872, 922, 40], [912, 932, 30], [944, 944, 22]];
+      each(function () { carve(function () { cloud(cs); g.fill(); g.fillRect(778, 940, 190, 16); }); });
+      on('key'); hatch([770, 880, 970, 960], 0, 3.4, function (x, y) { return 0.6 + 1.8 * clamp((y - 900) / 60, 0, 1); }, function () { cloud(cs); g.rect(778, 940, 190, 16); });
+      cs.forEach(function (c) { g.beginPath(); g.arc(c[0], c[1], c[2], Math.PI * 1.05, Math.PI * 1.95); rim(1.8); });
+      for (k = 0; k < 18; k++) { x = 780 + k * 11; line(1.1, [[x, 958], [x - 16, HZ - 2]]); }
+      cartouche('On the horizon', s.friction, 870, 900, 250);
+    }
+    if (s.witness) { tiny(132, 900); cartouche('Witnessing', s.witness, 132, 846, 220); }
+    // the high rock, cut in white line
+    var rock = [[0, 1292], [240, 1264], [380, 1248], [790, 1252], [1000, 1280], [1000, 1500], [0, 1500]];
+    each(function () { carve(function () { path(rock); g.fill(); }); });
+    on('a'); path([[0, 1292], [240, 1264], [380, 1248], [790, 1252], [1000, 1280], [1000, 1294], [790, 1266], [380, 1262], [240, 1278], [0, 1306]]); g.fill();
+    on('key'); path(rock); g.fill(); carve(function () { hatch([0, 1250, 1000, 1500], -0.12, 7, function (x, y) { return clamp(2.6 - (y - 1268) / 22, 0, 2.6); }, function () { path(rock); }); });
+    being({ x: 660, y: 1250, s: 1, cloak: 'a', tunic: 'key', skin: ['a', 'b'], trim: 'b' });
+  }
+
+  // ── II · TIDE :: the Union of Rock and Ocean. Key, terra, sea blue ──
+  function tide() {
+    var HZ = 905, k, x, y, r;
+    on('b'); hatch([0, 300, 1000, HZ], 0, 6, function (x, y) { return 1 + 4.2 * Math.pow(clamp(1 - (y - 300) / (HZ - 300), 0, 1), 0.8); });
+    on('key'); hatch([0, 300, 1000, 560], 0, 6, function (x, y) { return 2.6 * clamp(1 - (y - 300) / 260, 0, 1); });
+    on('b'); stars(53, 300, 300, 860); on('key'); stars(53, 300, 300, 860);
+    // two moons: bare paper, ringed by cut light
+    on('b'); carve(function () { for (var j = 0; j < 9; j++) { ball(250, 600, 132 + j * 11); rim(3.6 - j * 0.35); } });
+    each(function () { carve(function () { ball(250, 600, 118); g.fill(); ball(112, 360, 22); g.fill(); }); });
+    on('key'); ball(250, 600, 118); rim(2); r = rand(61);
+    for (k = 0; k < 16; k++) { var cx = 160 + r() * 180, cy = 510 + r() * 180, cr = 6 + r() * 18; if (Math.hypot(cx - 250, cy - 600) + cr > 116) continue; g.beginPath(); g.arc(cx, cy, cr, 0.4, 3.6); rim(1.1); (function (cx, cy, cr) { dots([cx - cr, cy - cr, cx + cr, cy + cr], 0.3, 4, function () { return 0.9; }, function () { ball(cx, cy, cr * 0.8); }); })(cx, cy, cr); }
+    on('b'); hatch([132, 482, 368, 718], -0.7, 4.2, function (x, y) { return clamp(((x - 250) * 0.6 + (y - 600) * 0.8) / 118 + 0.05, 0, 1) * 2.8; }, function () { ball(250, 600, 117); });
+    on('key'); ball(112, 360, 22); rim(1.6); on('b'); ball(120, 355, 19); g.fill();
+    constellation([[420, 404], [500, 446], [548, 520], [492, 584], [420, 548], [468, 490]]);
+    // the sea, its waves cut white, the moon's path cut whiter
+    each(function () { carve(function () { g.fillRect(0, HZ, W, 600); }); });
+    on('b'); g.fillRect(0, HZ, W, 600);
+    carve(function () { for (var j = 1; j < 34; j++) { var wy = HZ + Math.pow(j, 1.75) * 2.3; if (wy > 1480) break; g.beginPath(); for (var wx = -10; wx <= W + 10; wx += 14) g.lineTo(wx, wy + Math.sin(wx / (30 + j * 6) + j * 1.7) * (0.8 + j * 0.35)); rim(0.5 + j * 0.05); } });
+    r = rand(17); carve(function () { for (var j = 0; j < 80; j++) { var my = HZ + 4 + Math.pow(j / 80, 1.8) * 540, sp = 14 + (my - HZ) * 0.5; for (var i = 0; i < 3; i++) { var mx = 250 + (r() - 0.5) * sp * 2, mw = 6 + r() * (my - HZ) * 0.12; g.fillRect(mx - mw / 2, my, mw, 1.2 + (my - HZ) / 220); } } });
+    on('key'); line(1.4, [[0, HZ], [W, HZ]]); hatch([0, 1150, 1000, 1500], 0, 5, function (x, y) { return 2.4 * clamp((y - 1180) / 260, 0, 1) * clamp(Math.abs(x - 250) / 180, 0, 1); });
+    // far headland
+    var land = [[0, 880], [60, 868], [150, 858], [230, 862], [280, 876], [310, HZ], [0, HZ]];
+    each(function () { carve(function () { path(land); g.fill(); }); }); on('key'); path(land); g.fill(); carve(function () { line(1.6, [[62, 871], [150, 861], [228, 865]]); });
+    if (s.friction) {
+      var cs = [[390, 872, 24], [422, 860, 30], [460, 854, 36], [496, 862, 28], [526, 872, 20]];
+      each(function () { carve(function () { cloud(cs); g.fill(); g.fillRect(368, 868, 180, 14); }); });
+      on('key'); hatch([360, 810, 560, 885], 0, 3.2, function (x, y) { return 0.7 + 1.6 * clamp((y - 830) / 50, 0, 1); }, function () { cloud(cs); g.rect(368, 868, 180, 14); });
+      for (k = 0; k < 16; k++) { x = 372 + k * 11; line(1, [[x, 884], [x - 12, HZ - 1]]); }
+      cartouche('Over the water', s.friction, 456, 830, 240);
+    }
+    if (s.witness) { tiny(150, 858); cartouche('Witnessing', s.witness, 150, 806, 220); }
+    // the rock in the tide, and the foam that glows
+    var rock = [[400, 1236], [480, 1214], [700, 1206], [860, 1196], [1000, 1176], [1000, 1500], [350, 1500], [370, 1300]];
+    each(function () { carve(function () { path(rock); g.fill(); }); });
+    on('key'); path(rock); g.fill(); carve(function () { hatch([350, 1176, 1000, 1500], -0.2, 7, function (x, y) { return clamp(2.4 - (y - 1220) / 26, 0, 2.4); }, function () { path(rock); }); line(2.4, [[402, 1239], [480, 1217], [700, 1209], [860, 1199]]); });
+    r = rand(23); on('a'); for (k = 0; k < 140; k++) { var t = r(), bx = 380 + t * 120 + r() * 30 - r() * 70, by = 1240 + t * 200 + (r() - 0.5) * 40; ball(bx, by, 1 + r() * 2.6); g.fill(); }
+    [[420, 1300, 120], [380, 1380, 160], [450, 1450, 140]].forEach(function (c) { g.beginPath(); g.ellipse(c[0], c[1], c[2], 10, 0.08, Math.PI * 0.9, Math.PI * 1.9); rim(2); });
+    being({ x: 610, y: 1206, s: 0.96, flip: true, cloak: 'a', tunic: 'b', skin: ['a', 'b'], trim: 'a' });
+  }
+
+  // ── III · GROVE :: tall flora and floating stone at first light. Key, terra, leaf green ──
+  function grove() {
+    var HZ = 1010;
+    on('b'); hatch([0, 380, 1000, HZ], 0, 6.5, function (x, y) { return 0.3 + 4.2 * Math.pow(clamp(1 - (y - 380) / (HZ - 380), 0, 1), 1.1); });
+    on('key'); hatch([0, 380, 1000, 600], 0, 6.5, function (x, y) { return 2.4 * clamp(1 - (y - 380) / 220, 0, 1); });
+    on('b'); stars(81, 90, 380, 560); on('key'); stars(81, 90, 380, 560);
+    constellation([[770, 450], [846, 492], [918, 568], [866, 630], [780, 610], [828, 545]]);
+    function isle(x, y, w, sd) {
+      var r = rand(sd), bot = function () { g.beginPath(); g.moveTo(x - w / 2, y); g.quadraticCurveTo(x - w * 0.3, y + w * 0.5, x + w * 0.05, y + w * 0.62); g.quadraticCurveTo(x + w * 0.35, y + w * 0.4, x + w / 2, y); g.closePath(); };
+      each(function () { carve(function () { bot(); g.fill(); g.beginPath(); g.ellipse(x, y, w / 2, w * 0.08, 0, 0, TAU); g.fill(); }); });
+      on('key'); for (var i = 0; i < 9; i++) { var rx = x - w * 0.4 + r() * w * 0.8; g.beginPath(); g.moveTo(rx, y + 10); g.quadraticCurveTo(rx + (r() - 0.5) * 20, y + 40 + r() * 30, rx + (r() - 0.5) * 30, y + 60 + r() * 60); rim(1.1); }
+      bot(); rim(1.8); hatch([x - w / 2, y, x + w / 2, y + w * 0.62], 1.2, 3.6, function (qx) { return 0.6 + 1.6 * clamp((x + w * 0.2 - qx) / w, 0, 1); }, bot);
+      on('b'); g.beginPath(); g.ellipse(x, y, w / 2, w * 0.08, 0, 0, TAU); g.fill(); on('key'); g.beginPath(); g.ellipse(x, y, w / 2, w * 0.08, 0, 0, TAU); rim(1.6);
+    }
+    isle(180, 786, 150, 3); isle(560, 640, 60, 9); isle(900, 760, 90, 6);
+    // three ridges of forest, mist cut between them
+    [0, 1, 2].forEach(function (li) {
+      var base = 900 + li * 40, r = rand(30 + li), ridge = [[0, HZ]]; for (var x = 0; x <= W; x += 18) ridge.push([x, base - r() * 30 - Math.abs(Math.sin(x / (70 + li * 30))) * (40 + li * 20)]); ridge.push([W, HZ]);
+      each(function () { carve(function () { path(ridge); g.fill(); }); });
+      on('b'); if (li === 0) dots([0, 760, 1000, HZ], 0.26, 6, function () { return 1.6; }, function () { path(ridge); }); else { path(ridge); g.fill(); }
+      on('key'); path(ridge.slice(1, -1), false); rim(1.2); if (li === 2) hatch([0, 800, 1000, HZ], 1.1, 4.4, function () { return 1.3; }, function () { path(ridge); });
+      on('b'); carve(function () { for (var j = 0; j < 3; j++) line(2.6 - j * 0.6, [[0, base + 8 + j * 8], [W, base + 8 + j * 8]]); });
+    });
+    // the sun, low, set behind the head as a halo, ringed by cut light
+    each(function () { carve(function () { for (var j = 0; j < 9; j++) { ball(475, 884, 84 + j * 14); rim(4.4 - j * 0.42); } }); });
+    each(function (n) { if (n !== 'a') carve(function () { ball(475, 884, 72); g.fill(); }); }); on('a'); ball(475, 884, 72); g.fill();
+    each(function () { carve(function () { g.fillRect(0, HZ, W, 500); }); }); on('b'); g.fillRect(0, HZ, W, 500);
+    on('key'); hatch([0, HZ, 1000, 1500], 0, 5, function (x, y) { return 0.4 + 3 * clamp((y - HZ) / 420, 0, 1); });
+    function stalk(x0, y0, x1, y1, bend, pod, sd) {
+      var r = rand(sd), st = function () { g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + bend, (y0 + y1) / 2, x1, y1); };
+      each(function () { carve(function () { st(); rim(10); ball(x1, y1, pod + 4); g.fill(); }); });
+      on('key'); st(); rim(5); on('b'); st(); rim(2);
+      for (var i = 0; i < 4; i++) (function (i) {
+        var t = 0.3 + i * 0.15, lx = x0 + (x1 - x0) * t + bend * 0.5 * Math.sin(t * Math.PI), ly = y0 + (y1 - y0) * t, sg = i % 2 ? 1 : -1, tip = 60 + r() * 30, leaf = function () { g.beginPath(); g.moveTo(lx, ly); g.quadraticCurveTo(lx + sg * 40, ly - 30, lx + sg * tip, ly - 6); g.quadraticCurveTo(lx + sg * 34, ly + 4, lx, ly); };
+        each(function () { carve(function () { leaf(); g.fill(); }); }); on('b'); leaf(); g.fill(); on('key'); leaf(); rim(1.4); line(1, [[lx, ly], [lx + sg * tip * 0.8, ly - 8]]);
+      })(i);
+      on('a'); ball(x1, y1, pod); g.fill(); carve(function () { g.beginPath(); g.arc(x1, y1, pod * 0.62, 3.6, 5.2); rim(2.2); }); on('key'); ball(x1, y1, pod); rim(1.8);
+    }
+    stalk(70, 1500, 96, 900, 50, 18, 1); stalk(300, 1500, 330, 880, -40, 15, 2); stalk(20, 1500, 40, 960, 30, 12, 3); stalk(950, 1500, 930, 680, -40, 16, 4); stalk(880, 1500, 820, 1010, 20, 11, 5);
+    if (s.friction) {
+      var cs = [[740, 1000, 30], [780, 990, 36], [826, 996, 30], [866, 1004, 24]];
+      each(function () { carve(function () { cloud(cs); g.fill(); }); }); on('key'); hatch([700, 950, 900, 1040], 0, 3.2, function () { return 1.4; }, function () { cloud(cs); }); cs.forEach(function (c) { g.beginPath(); g.arc(c[0], c[1], c[2], Math.PI * 1.05, Math.PI * 1.95); rim(1.6); });
+      cartouche('Passing through', s.friction, 810, 948, 240);
+    }
+    if (s.witness) { tiny(180, 786); cartouche('Witnessing', s.witness, 180, 734, 230); }
+    being({ x: 600, y: 1700, s: 1.38, cloak: 'b', tunic: 'a', skin: ['a', 'b'], trim: 'a' });
+  }
+
+  // ── the forme: type locked up around the picture ──
+  var COVERS = [{ name: 'Horizon', roman: 'I', paint: horizon, y0: 330, ink: '#D29440' }, { name: 'Tide', roman: 'II', paint: tide, y0: 330, ink: '#2B4A73' }, { name: 'Grove', roman: 'III', paint: grove, y0: 380, ink: '#3B6A4D' }];
+  function words(c) {
+    on('key'); g.lineWidth = 2; g.strokeRect(24, 24, W - 48, H - 48); g.lineWidth = 0.8; g.strokeRect(32, 32, W - 64, H - 64);
+    var series = 'Åction Figure' + (s.mins ? '  ::  ' + s.mins + ' minutes a day' : '');
+    on('a'); set(series.toUpperCase(), 500, 82, 820, 20, 14, SANS, { style: '600', track: 4.5, lines: 1 });
+    var verb = String(s.verb || '').trim().replace(/[.!]+$/, '');
+    on('key'); var t = set(verb ? 'To ' + verb : 'Becoming', 500, 0, 820, 158, 112, DISPLAY, { lines: 2, lead: 0.98, top: 104 });
+    set(s.witness ? 'with ' + s.witness + ' as witness' : 'a portrait in motion', 500, t.bottom + 22, 760, 26, 22, FELL, { style: 'italic', lines: 1 });
+    // a rule, with the Å as its ornament
+    var ry = PY - 20; line(0.8, [[110, ry], [470, ry]]); line(0.8, [[530, ry], [890, ry]]);
+    on('a'); set('Å', 500, ry - 1, 40, 30, 26, DISPLAY, { lines: 1 });
+    on('key'); g.lineWidth = 2.4; g.strokeRect(PX, PY, PW, PH);
+    // the foot, in two columns
+    var fy = PY + PH + 30;
+    on('a'); set('WITHIN THE HOUR', 70, fy, 360, 14, 11, SANS, { style: '600', track: 3.5, align: 'left', lines: 1 }); set('MY OWN KNOWING', 570, fy, 360, 14, 11, SANS, { style: '600', track: 3.5, align: 'left', lines: 1 });
+    // the cover's numeral stands between the columns, cut in outline, as the Exploratorium sets it
+    on('a'); g.lineWidth = 1.3; set(c.roman, 500, fy + 74, 120, 130, 118, DISPLAY, { outline: true, lines: 1 });
+    on('key'); line(0.8, [[500, fy - 8], [500, fy + 14]]); line(0.8, [[500, fy + 136], [500, fy + 150]]);
+    set(s.first || 'My first small move begins here.', 70, 0, 360, 132, 27, DISPLAY, { style: 'italic', align: 'left', lead: 1.18, top: fy + 18, min: 15 });
+    set('“' + (s.mind || 'What do I know today?') + '”', 570, 0, 360, 132, 26, FELL, { style: 'italic', align: 'left', lead: 1.18, top: fy + 18, min: 15 });
+    set('Geometry without movement is a cage. Movement within geometry is a dance.', 500, 1398, 860, 22, 18, FELL, { style: 'italic', lines: 1 });
+    line(0.8, [[70, 1420], [930, 1420]]);
+    var dayNo = Math.ceil((when - new Date(when.getFullYear(), 0, 0)) / 864e5);
+    set(['HDM Insights Academy', 'Vol. ' + dayNo, c.roman + ' · ' + c.name, when.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })].join('  ::  ').toUpperCase(), 500, 1446, 860, 14, 10.5, SANS, { style: '600', track: 3, lines: 1 });
+  }
+
+  // ── the press ──
+  var speck = (function () { var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d'), d = x.createImageData(256, 256), r = rand(9); for (var i = 0; i < d.data.length; i += 4) { var v = r(); d.data[i + 3] = v < 0.05 ? 150 + r() * 105 : v * 46; } x.putImageData(d, 0, 0); return c; })();
+  var fibre = (function () { var c = document.createElement('canvas'); c.width = c.height = 400; var x = c.getContext('2d'), r = rand(21); for (var i = 0; i < 1600; i++) { var a = r() * TAU, l = 3 + r() * 12, px = r() * 400, py = r() * 400; x.strokeStyle = r() > 0.5 ? 'rgba(120,100,70,.10)' : 'rgba(255,252,240,.35)'; x.lineWidth = 0.6 + r() * 0.6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); } return c; })();
+  function ink(n, color, dx, dy, seed) {
+    LY.setTransform(1, 0, 0, 1, 0, 0); LY.globalCompositeOperation = 'source-over'; LY.clearRect(0, 0, layer.width, layer.height);
+    LY.fillStyle = color; LY.fillRect(0, 0, layer.width, layer.height);
+    LY.globalCompositeOperation = 'destination-in'; LY.drawImage(PL[n].canvas, 0, 0);
+    LY.globalCompositeOperation = 'destination-out'; LY.translate(seed * 37 % 256, seed * 91 % 256); LY.fillStyle = LY.createPattern(speck, 'repeat'); LY.fillRect(-256, -256, layer.width + 512, layer.height + 512);
+    main.globalCompositeOperation = 'multiply'; main.drawImage(layer, dx, dy); main.globalCompositeOperation = 'source-over';
+  }
+  var KEYNAME = 'hia_action_card_cover', ask = /[?&]cover=([123])/.exec(location.search), turn;
+  try { turn = ask ? ask[1] - 1 : (Number(localStorage.getItem(KEYNAME)) || 0) % 3; if (!ask) localStorage.setItem(KEYNAME, String(turn + 1)); } catch (e) { turn = 0; }
+  function pull() {
+    var c = COVERS[turn];
+    NAMES.forEach(function (n) { var p = PL[n]; p.setTransform(S, 0, 0, S, 0, 0); p.globalCompositeOperation = 'source-over'; p.clearRect(0, 0, W, H); });
+    pic(c.y0, c.paint); words(c);
+    main.setTransform(1, 0, 0, 1, 0, 0); main.globalCompositeOperation = 'source-over'; main.fillStyle = PAPER; main.fillRect(0, 0, cv.width, cv.height);
+    main.fillStyle = main.createPattern(fibre, 'repeat'); main.fillRect(0, 0, cv.width, cv.height);
+    // three passes through the press, each a hair out of register
+    ink('b', c.ink, -2, 2.5, 1); ink('a', TERRA, 2.5, -1.5, 2); ink('key', KEY, 0, 0, 3);
+    cv.setAttribute('aria-label', 'Your Åction Card, printed in three inks, cover ' + c.roman + ', ' + c.name + ': a being in a cloak stands at peace, gazing toward the horizon. ' + [['First move, within the hour', s.first], ['Signature move', s.verb && 'to ' + s.verb], ['Daily micro-Åction', s.mins && s.mins + ' minutes a day'], ['Friction named', s.friction], ['Witness', s.witness], ['Fully present in my knowing', s.mind]].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1] + '.'; }).join(' '));
+  }
+  pull();
+  if (document.fonts) Promise.all([document.fonts.load('400 40px "Playfair Display"', 'Å'), document.fonts.load('italic 400 40px "Playfair Display"', 'Å'), document.fonts.load('italic 40px "IM Fell English"', 'Å'), document.fonts.load('600 20px Inter', 'Å')]).then(pull, function () {});
+
+  document.getElementById('another').addEventListener('click', function () {
+    turn = (turn + 1) % 3; try { localStorage.setItem(KEYNAME, String(turn + 1)); } catch (e) {}
+    cv.classList.remove('turn'); void cv.offsetWidth; cv.classList.add('turn'); pull();
+    document.getElementById('says').textContent = 'Cover ' + COVERS[turn].roman + ': ' + COVERS[turn].name + '.';
+  });
+  document.getElementById('save').addEventListener('click', function () {
+    cv.toBlob(function (b) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'action-card-' + COVERS[turn].name.toLowerCase() + '.png'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      document.getElementById('says').textContent = 'Saved as ' + a.download + '.';
+    }, 'image/png');
+  });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

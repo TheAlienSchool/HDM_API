@@ -253,15 +253,7 @@ window.PHI_OCEAN.initAudio = async function() {
     if (!this.ctx) {
       this.ctx = new (window.AudioContext || window.webkitAudioContext)();
     }
-    // Align Tone.js with the shared native AudioContext
-    if (typeof Tone !== 'undefined' && Tone.context && Tone.context.rawContext !== this.ctx) {
-      try {
-        Tone.setContext(this.ctx);
-        Tone.Destination.volume.value = 4.5;
-      } catch (err) {
-        console.warn('Tone.setContext error:', err);
-      }
-    }
+    // Tone.js keeps its own context: swapping it would strand Tone.Transport on the old one.
     if (this.ctx.state === 'suspended') {
       await this.ctx.resume();
     }

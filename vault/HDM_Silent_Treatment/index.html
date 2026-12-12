@@ -1177,6 +1177,21 @@ document.addEventListener('DOMContentLoaded', () => {
     let rootsIsPlaying = false;
     let rootsLoop = null;
 
+    // Writes four bars once, then loops them on the musical clock. Each event keeps its place
+    // in the bar, so a change of tempo (Earth 85, Mars 102) moves the whole band together.
+    // write(v) receives v(instrument, position of the time argument) and v.at(time, fn).
+    function fourBars(write) {
+        const ev = [], tps = Tone.Transport.PPQ * Tone.Transport.bpm.value / 60;
+        const put = (sec, fn) => ev.push({ time: Math.round(Number(sec) * tps) + 'i', fn: fn });
+        const v = (inst, ti) => ({ triggerAttackRelease: (...a) => put(a[ti], t => { const b = a.slice(); b[ti] = t; inst.triggerAttackRelease(...b); }) });
+        v.at = put;
+        write(v);
+        // One late or crowded note rests; the band plays on
+        const part = new Tone.Part((t, e) => { try { e.fn(t); } catch (err) {} }, ev);
+        part.loop = true; part.loopStart = 0; part.loopEnd = '4m';
+        return part;
+    }
+
     // Global audio references to allow seamless PJAX page transitions and teardowns
     let bassLFO = null;
     let bassSynth = null;
@@ -1283,17 +1298,13 @@ document.addEventListener('DOMContentLoaded', () => {
             melodySynth.volume.value = -100;
 
             // Define local aliases to maintain 100% compatibility with existing trigger patterns
-            const bass = bassSynth;
-            const kick = kickSynth;
-            const rimshot = rimshotSynth;
-            const hihat = hihatSynth;
-            const rhodes = rhodesSynth;
             const guitar = guitarSynth;
-            const horn = hornSynth;
-            const melody = melodySynth;
 
             // The Generative 4-Bar Flow
-            rootsLoop = new Tone.Loop((time) => {
+            rootsLoop = fourBars((v) => {
+                const time = 0;
+                const bass = v(bassSynth, 2), kick = v(kickSynth, 2), rimshot = v(rimshotSynth, 1), hihat = v(hihatSynth, 2);
+                const rhodes = v(rhodesSynth, 2), horn = v(hornSynth, 2), melody = v(melodySynth, 2);
                 const bar1 = time;
                 const bar2 = time + Tone.Time("1m");
                 const bar3 = time + Tone.Time("2m");
@@ -1310,10 +1321,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         rimshot.triggerAttackRelease("16n", bar4 + Tone.Time("2n") + Tone.Time("8n") + Tone.Time("16n"));
                     }
                     rimshot.triggerAttackRelease("16n", b + Tone.Time("2n") + Tone.Time("4n"));
-                    hihat.triggerAttackRelease("32n", b);
-                    hihat.triggerAttackRelease("32n", b + Tone.Time("8n"));
-                    hihat.triggerAttackRelease("32n", b + Tone.Time("4n"));
-                    hihat.triggerAttackRelease("32n", b + Tone.Time("4n") + Tone.Time("8n"));
+                    hihat.triggerAttackRelease(200, "32n", b);
+                    hihat.triggerAttackRelease(200, "32n", b + Tone.Time("8n"));
+                    hihat.triggerAttackRelease(200, "32n", b + Tone.Time("4n"));
+                    hihat.triggerAttackRelease(200, "32n", b + Tone.Time("4n") + Tone.Time("8n"));
                 }
                 kick.triggerAttackRelease("C1", "16n", bar4 + Tone.Time("2n") + Tone.Time("4n") + Tone.Time("8n"));
 
@@ -1352,8 +1363,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 bass.triggerAttackRelease("Db2", "8n", bar4 + Tone.Time("2n") + Tone.Time("8n"));
                 rhodes.triggerAttackRelease(["Bb2", "D3", "F3", "Ab3"], "2n", bar4, 0.4);
                 horn.triggerAttackRelease("F3", "2n", bar4);
-
-            }, "4m");
+            });
+            const bass = bassSynth, rhodes = rhodesSynth, horn = hornSynth, melody = melodySynth;
 
             // --- TACTILE SPATIAL ROUTING ---
             // Diamond Center Point :: Horns + Melody arrive when the Self is revealed
@@ -1567,21 +1578,24 @@ document.addEventListener('DOMContentLoaded', () => {
       var sweep = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 1.2, decay: 0.4, sustain: 0.5, release: 1.6 }, volume: -20 }).connect(sweepF);
       var beacon = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.005, decay: 0.25, sustain: 0, release: 0.4 }, volume: -24 }).connect(pong);
       m = { pong: pong, arp: arp, sub: sub, dub: dub, rim: rim, sweepF: sweepF, sweep: sweep, beacon: beacon };
-      loop = new Tone.Loop(function (time) {
-        if (!on || quiet()) return;
+      loop = fourBars(function (v) {
+        var sub = v(m.sub, 2), arp = v(m.arp, 2), rim = v(m.rim, 1), sweep = v(m.sweep, 1), beacon = v(m.beacon, 2);
         for (var b = 0; b < 4; b++) {
-          var t = time + Tone.Time(b + 'm');
-          m.sub.triggerAttackRelease(SUBS[b], '2n', t, 0.9);
-          for (var i = 0; i < 8; i++) m.arp.triggerAttackRelease(CHORDS[b][ARP[i]], '16n', t + Tone.Time('8n') * i, i % 4 === 0 ? 0.55 : 0.32);
-          if (b % 2 === 1) m.rim.triggerAttackRelease('16n', t + Tone.Time('4n'));
+          var t = 0 + Tone.Time(b + 'm');
+          sub.triggerAttackRelease(SUBS[b], '2n', t, 0.9);
+          for (var i = 0; i < 8; i++) arp.triggerAttackRelease(CHORDS[b][ARP[i]], '16n', t + Tone.Time('8n') * i, i % 4 === 0 ? 0.55 : 0.32);
+          if (b % 2 === 1) rim.triggerAttackRelease('16n', t + Tone.Time('4n'));
         }
-        var t4 = time + Tone.Time('3m');
-        m.sweepF.frequency.setValueAtTime(300, t4);
-        m.sweepF.frequency.exponentialRampToValueAtTime(3200, t4 + Tone.Time('1m'));
-        m.sweep.triggerAttackRelease('2n', t4);
-        m.beacon.triggerAttackRelease(1152, '32n', t4 + Tone.Time('2n') + Tone.Time('4n'));
-        m.beacon.triggerAttackRelease(1440, '32n', t4 + Tone.Time('2n') + Tone.Time('4n') + Tone.Time('8n'));
-      }, '4m');
+        var t4 = 0 + Tone.Time('3m');
+        v.at(t4, function (at) {
+          m.sweepF.frequency.cancelScheduledValues(at);
+          m.sweepF.frequency.setValueAtTime(300, at);
+          m.sweepF.frequency.exponentialRampToValueAtTime(3200, at + Tone.Time('1m'));
+        });
+        sweep.triggerAttackRelease('2n', t4);
+        beacon.triggerAttackRelease(1152, '32n', t4 + Tone.Time('2n') + Tone.Time('4n'));
+        beacon.triggerAttackRelease(1440, '32n', t4 + Tone.Time('2n') + Tone.Time('4n') + Tone.Time('8n'));
+      });
     } catch (e) { m = null; }
     return m;
   }
@@ -1599,7 +1613,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function message() {
     var calm = !!(window.HDMComfort && window.HDMComfort.calm);
     var parts = [];
-    if (!playing()) parts.push('Press the Synthesis above to hear it.');
+    if (!playing()) parts.push('Tap anywhere to start the music.');
     if (quiet()) parts.push('Quiet sound is on, so the Martian layers rest. The Earth band plays as it is.');
     if (calm) parts.push('Calm motion is on: the light holds steady.');
     note.textContent = parts.join(' ');
@@ -1634,7 +1648,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (m0) setTimeout(function () { Object.keys(m0).forEach(function (k) { try { m0[k].dispose(); } catch (e) {} }); }, 400);
   }
 
-  door.addEventListener('click', enter);
+  // Entering Mars starts the band
+  var starting = false;
+  function strike() {
+    if (playing() || starting || !document.body.contains(card)) return;
+    starting = true; setTimeout(function () { starting = false; }, 2500);
+    card.click();
+  }
+  door.addEventListener('click', function () { enter(); strike(); });
   document.getElementById('st-mars-earth').addEventListener('click', leave);
   // The Synthesis button: entering Mars first, then pressing play, starts at the Martian tempo
   card.addEventListener('click', function () {
@@ -1657,7 +1678,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   (window._originalAddEventListener ? function (t, ty, f) { window._originalAddEventListener.call(t, ty, f); } : function (t, ty, f) { t.addEventListener(ty, f); })(document, 'hdm:comfort', function () { if (window.__stMarsDoor !== door) return; if (on) message(); });
   window.__stMarsDoor = door;
-  if (location.hash === '#marstastic') enter();
+  if (location.hash === '#marstastic') {
+    enter();
+    // Browsers wait for a gesture before sound: the first tap starts the band
+    var firstTap = function (e) {
+      if ((e.type === 'pointerdown') !== (e.pointerType === 'mouse')) return;   // a finger wakes audio when it lifts
+      var t = e.target; if (t && t.closest && t.closest('#st-mars-earth, #engage-roots-synthesis, #st-mars-door, a, #hdm-comfort-btn, #hdm-comfort-panel')) return;
+      ['pointerdown', 'pointerup'].forEach(function (k) { window.removeEventListener(k, firstTap, true); });
+      if (on) strike();
+    };
+    ['pointerdown', 'pointerup'].forEach(function (k) { window.addEventListener(k, firstTap, true); });
+  }
   // Leaving the page releases the Martian layers too
   window.addEventListener('pagehide', release);
   var priorUnload = window.hdmPageUnload;

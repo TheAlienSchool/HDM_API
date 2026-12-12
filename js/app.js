@@ -189,17 +189,19 @@ class EcosystemApp {
             configurable: true
         });
 
-        // Bind global audio unlock properly to the first synchronous touch
-        const unlockAudio = () => {
-            if (!this.audioUnlocked) {
-                this.audioUnlocked = true;
-                this.ensureAudioReady();
+        // Wake the sound on a real gesture, and keep offering until the engine is running.
+        // (A finger wakes audio when it lifts, a mouse when it presses.)
+        const GESTURES = ['pointerdown', 'pointerup', 'keydown'];
+        const unlockAudio = async (e) => {
+            if (e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
+            if (e.type === 'pointerup' && e.pointerType === 'mouse') return;
+            this.audioUnlocked = true;
+            await this.ensureAudioReady();
+            if (window.Tone && window.Tone.getContext().state === 'running') {
+                GESTURES.forEach(t => document.removeEventListener(t, unlockAudio));
             }
-            document.removeEventListener('pointerdown', unlockAudio);
-            document.removeEventListener('keydown', unlockAudio);
         };
-        document.addEventListener('pointerdown', unlockAudio);
-        document.addEventListener('keydown', unlockAudio);
+        GESTURES.forEach(t => document.addEventListener(t, unlockAudio));
 
         // Global mouse & touch coordinate tracking
         window.addEventListener('mousemove', (e) => {
@@ -288,25 +290,25 @@ class EcosystemApp {
 
     async ensureAudioReady() {
         window._hasPinged = true;
-        if (this.toneReady) return;
 
-        // 1. Create native audio context synchronously to bypass autoplay policy
-        if (!this.audioCtx) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            this.audioCtx = new AudioContext();
-            if (this.audioCtx.state === 'suspended') {
-                this.audioCtx.resume();
-            }
-        }
+        // One engine only. Tone.js binds its clock (Tone.Transport) and its output
+        // (Tone.Destination) to the context it loads with, so the whole Academy uses that
+        // context. Swapping in another one leaves the clock and the instruments on
+        // different engines, and every score on the site falls silent.
+        let waking = null;
+        const wake = () => {
+            if (window.Tone && window.Tone.getContext().state !== 'running') waking = window.Tone.start();
+        };
+        wake();                                   // inside the gesture, when Tone is here already
+        if (!(await this.loadToneJS())) return null;
+        if (!waking) wake();
+        // Some browsers hold this promise open until a later gesture
+        await Promise.race([Promise.resolve(waking).catch(() => {}), new Promise(r => setTimeout(r, 800))]);
 
-        // 2. Safely load Tone.js
-        await this.loadToneJS();
-
-        if (window.Tone) {
-            window.Tone.setContext(this.audioCtx);
-            window.Tone.Destination.volume.value = 4.5; // preamp boost
-            await window.Tone.start();
+        this.audioCtx = window.Tone.getContext().rawContext;
+        if (!this.toneReady) {
             this.toneReady = true;
+            window.Tone.getDestination().volume.value = 4.5; // preamp boost
             console.log(":: Global Audio Context Awakened");
             this.buildSonicArchitecture();
         }
@@ -882,6 +884,15 @@ class EcosystemApp {
         const scripts = Array.from(document.body.querySelectorAll("script"));
         scripts.forEach(s => s.parentNode && s.parentNode.removeChild(s));
 
+        // A page that declares top-level let/const can run only once per visit. When a return
+        // trip meets its own names, a fresh load brings the page (and its sound) back whole.
+        const onClash = (e) => {
+            if (!/already been declared|redeclaration of|duplicate variable/i.test(e.message || '')) return;
+            (window._originalRemoveEventListener || EventTarget.prototype.removeEventListener).call(window, 'error', onClash);
+            window.location.reload();
+        };
+        (window._originalAddEventListener || EventTarget.prototype.addEventListener).call(window, 'error', onClash);
+
         for (const oldScript of scripts) {
             const newScript = document.createElement("script");
             if (oldScript.src) {
@@ -927,6 +938,8 @@ class EcosystemApp {
                 document.body.appendChild(newScript);
             }
         }
+
+        (window._originalRemoveEventListener || EventTarget.prototype.removeEventListener).call(window, 'error', onClash);
 
         // Restore scroll position
         const urlHash = window.location.hash;

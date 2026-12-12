@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>404 :: HDM Insights Academy</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="This address leads somewhere new. Find your page at the HDM Insights Academy.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- This page appears at any address, so every link here starts with a slash.
+       Self-contained on purpose: it works even when the rest of the site is having a day. -->
+  <script>
+    // The HIA's rooms: [address, name, words people may reach for].
+    // A new page joins through sitemap.xml on its own; add it here to give it its proper name.
+    var ROOMS = [
+      ["/dodecahedral-capstones.html", "Dodecahedral Capstones", ""],
+      ["/exploratorium-v4.html", "Recovered Science", ""],
+      ["/phase-state-laboratory.html", "The Phase-State Observatory", ""],
+      ["/resonance-library.html", "The Resonance Library", ""],
+      ["/resonance-map.html", "The Resonance Map", ""],
+      ["/the-crossover.html", "Two Portals, One Field", ""],
+      ["/explorers/architecture-of-resonance.html", "The Martian Stone Fruit Crumble", "architecture resonance crumble marstastic mars stone fruit"],
+      ["/explorers/atmospheric-records.html", "The Atmospheric Records", ""],
+      ["/explorers/becoming-an-action-figure.html", "Becoming an Åction Figure", "action card figure"],
+      ["/explorers/bloom-explorer.html", "BLOOM: An Inner Game", "bloom"],
+      ["/explorers/conscious-pause-timeline.html", "Conscious Pause Timeline", ""],
+      ["/explorers/dejong-attractor-explorer.html", "The De Jong Attractor", ""],
+      ["/explorers/disengendered-mathematics.html", "Disengendered Mathematics", ""],
+      ["/explorers/dodecahedron-explorer.html", "The Dodecahedron Explorer", ""],
+      ["/explorers/euclidiating-in-finity.html", "How to Euclidiate in Finity", ""],
+      ["/explorers/fractal-insights-explorer.html", "The Fractal Insights Explorer", ""],
+      ["/explorers/frequency-resonance-mandala.html", "The Frequency Resonance Mandala", ""],
+      ["/explorers/laboratory.html", "The Resonance Laboratory", ""],
+      ["/explorers/magnet-theater.html", "Magnetism Theater", ""],
+      ["/explorers/pain-creates-stories.html", "Pain Creates Stories", ""],
+      ["/explorers/phi-chamber-01.html", "Chamber 01 · The Conditional Gate", ""],
+      ["/explorers/phi-chamber-02.html", "Chamber 02 · The Fibonacci Fusion", ""],
+      ["/explorers/phi-chamber-03.html", "Chamber 03 · Positivity Selects", ""],
+      ["/explorers/phi-chamber-04.html", "Chamber 04 · The Gnomon Builder", ""],
+      ["/explorers/phi-chamber-05.html", "Chamber 05 · The Richer Structure", ""],
+      ["/explorers/phi-chamber-06.html", "Chamber 06 · The Braided History", ""],
+      ["/explorers/phi-chamber-07.html", "Chamber 07 · The Accessible Technology", ""],
+      ["/explorers/phi-chamber-08.html", "Chamber 08 · Re-membering", ""],
+      ["/explorers/many-thinks.html", "Many Things Can Be Triangle At Once", "triangle many things geometry game phi"],
+      ["/explorers/phi-explorer.html", "The φ Ocean", ""],
+      ["/explorers/phi-harmonic-lineage.html", "Lineage Hall", ""],
+      ["/explorers/phi-mirror.html", "The φ Mirror", ""],
+      ["/explorers/platonic-solids-lab.html", "The Transformation Lyre", "solids"],
+      ["/explorers/sovereign-modes.html", "The Sovereign Modes", ""],
+      ["/explorers/stoneware-builder.html", "The Stoneware Builder", ""],
+      ["/explorers/time-is-a-bloom.html", "Time is a Bloom", "bloom time"],
+      ["/explorers/twelve-faces.html", "The 12 Faces", ""],
+      ["/explorers/visceral-resonance-field.html", "The Visceral Resonance Field", ""],
+      ["/explorers/ping-tm-course-v4.html", "PING™", ""],
+      ["/vault/HDM_Silent_Treatment/index.html", "The Experiential Dynamics of The Silent Treatment", ""],
+      ["/what-were-revising.html", "What We're Revising", ""]
+    ];
+    var plain = function (t) { try { t = decodeURIComponent(t); } catch (e) {} return t.toLowerCase().replace(/\/index\.html?$/, '').replace(/^.*\//, '').replace(/\.html?\b.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var here = location.pathname.replace(/\/+$/, ''), want = plain(here);
+    // A near-perfect address (a stray quotation mark, a capital letter, a missing ending) goes straight to its page.
+    (function () {
+      if (!want) return;
+      var hit = ROOMS.filter(function (r) { return plain(r[0]) === want; })[0];
+      if (hit && hit[0] !== location.pathname) location.replace(hit[0] + location.search + location.hash);
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #0D0907; }
+    body { margin: 0; min-height: 100vh; padding: 32px 22px 64px; background: #0D0907; color: #F0E6D2; font: 400 18px/1.5 Inter, system-ui, sans-serif; text-align: center; overflow-x: hidden; }
+    main { max-width: 720px; margin: 0 auto; }
+    #mark { display: block; width: min(560px, 100%); height: auto; margin: 0 auto; overflow: visible; }
+    #mark .four { font: 400 260px 'Playfair Display', Georgia, serif; fill: #F0E6D2; }
+    #ring { cursor: pointer; }
+    #ring:focus { outline: none; }
+    #ring:focus-visible .halo { stroke: #F0E6D2; }
+    #ring .halo { fill: transparent; stroke: transparent; stroke-width: 3; }
+    #ring .o { fill: none; stroke: #E5A93B; stroke-width: 15; }
+    #gem { fill: #8A4A2A; transition: fill 1s; }
+    .home #gem { fill: #E58A55; }
+    .home #glow { opacity: 1; }
+    #glow { opacity: 0; transition: opacity 1.2s; }
+    h1 { margin: 10px 0 8px; font: 400 clamp(34px, 8vw, 58px)/1.06 'Playfair Display', Georgia, serif; text-wrap: balance; }
+    p { margin: 0 auto 22px; max-width: 34em; color: #D8C9B4; text-wrap: pretty; }
+    .found { display: grid; gap: 10px; margin: 0 auto 26px; max-width: 520px; }
+    .found a { display: block; padding: 16px 20px; border: 1px solid #6d4f2f; border-radius: 12px; color: #F0E6D2; text-decoration: none; font-size: 18px; }
+    .found a.best { border: 2px solid #E5A93B; background: rgba(229,169,59,.1); font-size: 21px; }
+    a:hover, a:focus-visible { border-color: #E5A93B; color: #fff; }
+    label { display: block; margin: 0 0 8px; font-size: 16px; color: #D8C9B4; }
+    input { width: min(520px, 100%); min-height: 52px; padding: 0 18px; border: 1px solid #C48C50; border-radius: 12px; background: #17110C; color: #F0E6D2; font: inherit; }
+    input::placeholder { color: #B8A890; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin-top: 30px; }
+    nav a { padding: 10px 0; color: #E5A93B; }
+    :focus-visible { outline: 3px solid #F0E6D2; outline-offset: 3px; }
+    .hint { min-height: 1.5em; margin: 4px auto 0; font-size: 15px; color: #B8A890; }
+  </style>
+</head>
+<body>
+<main>
+  <svg id="mark" viewBox="0 0 620 320" aria-labelledby="t404">
+    <title id="t404">404, with the letter Å in the middle</title>
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#E5A93B" stop-opacity=".4"/><stop offset="1" stop-color="#E5A93B" stop-opacity="0"/></radialGradient></defs>
+    <circle id="glow" cx="310" cy="170" r="190" fill="url(#g)"/>
+    <text class="four" x="20" y="280">4</text><text class="four" x="460" y="280">4</text>
+    <path d="M232 280 L310 112 L388 280" fill="none" stroke="#C48C50" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon id="gem" points="310,190 334,224 310,258 286,224"/>
+    <g id="ring" role="button" tabindex="0" aria-label="Bring the ring home to the top of the Å"><circle class="halo" r="46"/><circle class="o" r="30"/></g>
+  </svg>
+  <p class="hint" id="hint">Tap the gold ring to bring it home.</p>
+  <h1 id="say" aria-live="polite">The math ain&rsquo;t mathing.</h1>
+  <p id="lead">This address leads somewhere new. Your page may be right here.</p>
+  <div class="found" id="found"></div>
+  <label for="ask">What were you looking for?</label>
+  <input id="ask" type="search" autocomplete="off" placeholder="Try crumble, bloom or triangle">
+  <nav aria-label="Main rooms"><a href="/">Academy hub</a><a href="/explorers/index.html">Lab</a><a href="/resonance-library.html">Library</a><a href="/resonance-map.html">Map</a></nav>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  // ── Finding the page ──
+  function pairs(t) { t = ' ' + t + ' '; var o = {}; for (var i = 0; i < t.length - 1; i++) o[t.substr(i, 2)] = 1; return Object.keys(o); }
+  function alike(a, b) { var x = pairs(a), y = pairs(b), n = x.filter(function (p) { return y.indexOf(p) > -1; }).length; return 2 * n / (x.length + y.length || 1); }
+  function find(q) {
+    q = q.toLowerCase().replace(/[^a-z0-9φ]+/g, ' ').trim(); if (!q) return [];
+    return ROOMS.map(function (r) {
+      var name = plain(r[0]), all = (name + ' ' + r[1] + ' ' + (r[2] || '')).toLowerCase();
+      var score = Math.max(alike(q, name), alike(q, r[1].toLowerCase()));
+      var hits = q.split(' ').filter(function (w) { return w.length > 1 && (' ' + all).indexOf(' ' + w) > -1; }).length;
+      return { r: r, s: score + hits * .4 };
+    }).filter(function (m) { return m.s > .42; }).sort(function (a, b) { return b.s - a.s; }).filter(function (m, i, all) { return m.s > all[0].s * .6; }).slice(0, 3);
+  }
+  function show(q, empty) {
+    var m = find(q), box = $('found'); box.textContent = '';
+    m.forEach(function (x, i) { var a = document.createElement('a'); a.href = x.r[0]; a.textContent = x.r[1]; if (!i) a.className = 'best'; box.appendChild(a); });
+    $('lead').textContent = m.length ? 'This address leads somewhere new. Your page may be right here.' : empty;
+  }
+  var OPEN = 'This address leads somewhere new. Ask below, or choose a room.';
+  function begin() { show(want, OPEN); }
+  begin();
+  $('ask').addEventListener('input', function () { this.value.trim() ? show(this.value, 'Try another word, or choose a room below.') : begin(); });
+  $('ask').addEventListener('keydown', function (e) { var a = $('found').querySelector('a'); if (e.key === 'Enter' && a && this.value.trim()) location.href = a.href; });
+  // New pages announce themselves through the sitemap
+  fetch('/sitemap.xml').then(function (r) { return r.ok ? r.text() : ''; }).then(function (x) {
+    var added = false;
+    (x.match(/<loc>[^<]+/g) || []).forEach(function (l) {
+      var p; try { p = new URL(l.slice(5)).pathname; } catch (e) { return; }
+      if (!plain(p) || ROOMS.some(function (r) { return r[0] === p; })) return;
+      ROOMS.push([p, plain(p).replace(/\b\w/g, function (c) { return c.toUpperCase(); }), '']); added = true;
+      if (plain(p) === want && p !== location.pathname) location.replace(p);
+    });
+    if (added && !$('ask').value.trim()) begin();
+  }).catch(function () {});
+
+  // ── The ring of the Å has wandered off. Bring it home. ──
+  var ring = $('ring'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { calm = calm || document.documentElement.classList.contains('c-calm'); } catch (e) {}
+  var x = 548, y = 30, vx = 1.1, vy = 0, home = false, ease = 0, fx, fy;
+  function put() { ring.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'); }
+  function tick() {
+    if (home) { ease = Math.min(1, ease + .025); var e = 1 - Math.pow(1 - ease, 3); x = fx + (310 - fx) * e; y = fy + (62 - fy) * e - Math.sin(e * Math.PI) * 50; put(); if (ease < 1) requestAnimationFrame(tick); return; }
+    vy += .12; x += vx; y += vy;
+    if (y > 246) { y = 246; vy = -Math.max(5.2, Math.abs(vy) * .97); }
+    if (x < 46 || x > 574) { vx = -vx; x = Math.max(46, Math.min(574, x)); }
+    put(); requestAnimationFrame(tick);
+  }
+  function come() {
+    if (home) return; home = true; fx = x; fy = y;
+    document.body.classList.add('home'); $('say').textContent = 'The math is mathing.'; $('hint').textContent = 'You are not alone.';
+    ring.setAttribute('aria-label', 'The ring is home'); ring.style.cursor = 'default';
+    if (calm) { x = 310; y = 62; put(); } else if (ease === 0) tick();
+  }
+  ring.addEventListener('click', come);
+  ring.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); come(); } });
+  put(); if (!calm) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

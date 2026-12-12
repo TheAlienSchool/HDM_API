@@ -247,14 +247,14 @@
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
         @media (max-width: 920px) {
-            .facets-grid { grid-template-columns: 1fr; gap: 0; }
+            .facets-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
             .figure-dock { position: sticky; top: 0; z-index: 5; margin: 0 -24px 8px; order: -1; }
             .figure-card { border-radius: 0; border-left: 0; border-right: 0; padding: 10px 16px 10px 64px; display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; align-items: center; }
             #af-svg { grid-row: 1 / span 3; max-height: 96px; }
             .figure-label { margin: 0; }
             .figure-status { font-size: 14px; margin: 0; }
             .joint-list { grid-template-columns: repeat(7, auto); justify-content: start; gap: 2px 8px; margin: 0; }
-            .joint-list a { font-size: 0; padding: 4px; }
+            .joint-list a { font-size: 0; padding: 4px; gap: 0; }
             .joint-list a::before { width: 10px; height: 10px; }
         }
         @media (max-width: 600px) {
@@ -765,12 +765,9 @@
         document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
     }
     $('btn-download').addEventListener('click', function () {
-        var blob = new Blob([cardText()], { type: 'text/plain;charset=utf-8' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'action-card.txt';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-        carried('Downloaded as action-card.txt. The feet touch ground; your card now travels with you.');
+        // The card opens as a comic book cover, ready to save or print
+        if (!window.open('action-card.html', '_blank')) location.href = 'action-card.html';
+        carried('Your card is ready. The feet touch ground; your card now travels with you.');
     });
     $('btn-clear').addEventListener('click', function () {
         s = {}; save();
