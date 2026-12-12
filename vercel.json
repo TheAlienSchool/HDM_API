@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -38,8 +39,16 @@
     }
   ],
   "redirects": [
-    { "source": "/explorers", "destination": "/explorers/index.html", "permanent": false },
-    { "source": "/explorers/:page([a-z0-9-]+-[a-z0-9-]+|laboratory)", "destination": "/explorers/:page.html", "permanent": false }
+    {
+      "source": "/explorers",
+      "destination": "/explorers/",
+      "permanent": true
+    },
+    {
+      "source": "/vault/HDM_Silent_Treatment",
+      "destination": "/vault/HDM_Silent_Treatment/",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {

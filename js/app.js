@@ -734,7 +734,14 @@ class EcosystemApp {
             const html = results[0];
 
             if (!isPopState) {
-                window.history.pushState(null, "", url);
+                // The address bar shows the clean address; local servers keep the file name
+                let shown = url;
+                if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) {
+                    const u = new URL(url, window.location.href);
+                    u.pathname = u.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+                    shown = u.href;
+                }
+                window.history.pushState(null, "", shown);
             }
 
             await this.injectNewPage(html);
